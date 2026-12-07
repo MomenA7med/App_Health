@@ -23,8 +23,9 @@ import 'package:app_health/features/pharmacies_list/presentation/screens/pharmac
 import 'package:app_health/features/pharmacy_details/presentation/screens/pharmacy_details_screen.dart';
 import 'package:app_health/features/pharmacies_list/presentation/widgets/pharmacy_card_widget.dart';
 import 'package:app_health/features/pharmacies_list/presentation/widgets/pharmacy_sort_bottom_sheet_widget.dart';
-import 'package:app_health/features/widgets/app_search_bar_widget.dart';
-import 'package:app_health/features/widgets/filter_and_sort_row_widget.dart';
+import 'package:app_health/features/hospital_list/presentation/widgets/hospital_filter_sort_row_widget.dart';
+import 'package:app_health/features/hospital_list/presentation/widgets/hospital_search_bar_widget.dart';
+import 'package:app_health/features/send_prescription/presentation/screens/capture_prescription_screen.dart';
 import 'package:app_health/features/widgets/pagination_widgets/paging_swipe_to_refresh_list_widget.dart';
 import 'package:app_health/res/app_colors.dart';
 import 'package:app_health/utils/feedback/feedback_message.dart';
@@ -46,8 +47,9 @@ class PharmaciesListScreen extends StatelessWidget {
     final PharmaciesListRepository repository = PharmaciesListRepository(
       PharmaciesListApiManager(dioApiManager),
     );
-    final GetPharmaciesListUseCase useCase =
-        GetPharmaciesListUseCase(repository);
+    final GetPharmaciesListUseCase useCase = GetPharmaciesListUseCase(
+      repository,
+    );
 
     return BlocProvider<PharmaciesListsBloc>(
       create: (BuildContext context) =>
@@ -115,19 +117,18 @@ class _PharmaciesListScreenWithBlocState
     });
     sendModel.governorateId =
         (filter.governorateId != null && filter.governorateId!.isNotEmpty)
-            ? filter.governorateId
-            : null;
-    sendModel.areaId =
-        (filter.areaId != null && filter.areaId!.isNotEmpty)
-            ? filter.areaId
-            : null;
+        ? filter.governorateId
+        : null;
+    sendModel.areaId = (filter.areaId != null && filter.areaId!.isNotEmpty)
+        ? filter.areaId
+        : null;
     sendModel.locationStrategy = filter.locationStrategy;
     sendModel.workingHoursFilter = filter.workingHoursFilter;
     sendModel.insuranceCompanyId =
         (filter.insuranceCompanyId != null &&
-                filter.insuranceCompanyId!.isNotEmpty)
-            ? filter.insuranceCompanyId
-            : null;
+            filter.insuranceCompanyId!.isNotEmpty)
+        ? filter.insuranceCompanyId
+        : null;
     _resetPaging();
     _getPharmaciesListsApiEvent();
   }
@@ -157,39 +158,88 @@ class _PharmaciesListScreenWithBlocState
   }
 
   Widget _buildHeader(BuildContext context, int count) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          context.translate(LocalizationKeys.pharmacies),
-          style: TextStyle(
-            fontSize: 22.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.buttonBlackTextColor,
-          ),
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-          decoration: BoxDecoration(
-            color: AppColors.colorSecondary.withValues(alpha: 0.6),
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: Text(
-            '$count',
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.colorPrimary,
+    return SizedBox(
+      height: 44.h,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Text(
+              context.translate(LocalizationKeys.pharmacies),
+              style: TextStyle(
+                fontSize: 28.sp,
+                height: 44 / 28,
+                fontWeight: FontWeight.bold,
+                color: AppColors.hospitalTextPrimary,
+              ),
             ),
           ),
+          SizedBox(width: 12.w),
+          Container(
+            height: 32.h,
+            constraints: BoxConstraints(minWidth: 100.w),
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.lightBlue,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              context
+                  .translate(LocalizationKeys.pharmaciesCount)
+                  .replaceAll('{count}', '$count'),
+              style: TextStyle(
+                fontSize: 14.sp,
+                height: 24 / 14,
+                fontWeight: FontWeight.w500,
+                color: AppColors.emergencyBadgeText,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSendPrescriptionButton(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 52.h,
+      child: ElevatedButton(
+        onPressed: () => CapturePrescriptionScreen.open(context),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.colorPrimary,
+          foregroundColor: AppColors.white,
+          elevation: 0,
+          shape: const StadiumBorder(),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
         ),
-      ],
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.upload_file_outlined,
+              size: 20.r,
+              color: AppColors.white,
+            ),
+            SizedBox(width: 8.w),
+            Text(
+              context.translate(LocalizationKeys.sendPrescription),
+              style: TextStyle(
+                fontSize: 16.sp,
+                height: 26 / 16,
+                fontWeight: FontWeight.w500,
+                color: AppColors.white,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildFilterAndSortRow(BuildContext context) {
-    return FilterAndSortRowWidget(
+    return HospitalFilterSortRowWidget(
       onFilterTap: () async {
         final result = await PharmaciesListFilterScreen.open(
           context: context,
@@ -275,8 +325,8 @@ class _PharmaciesListScreenWithBlocState
                 children: [
                   SizedBox(height: 12.h),
                   _buildHeader(context, count),
-                  SizedBox(height: 16.h),
-                  AppSearchBarWidget(
+                  SizedBox(height: 12.h),
+                  HospitalSearchBarWidget(
                     controller: _searchController,
                     hintText: context.translate(
                       LocalizationKeys.searchPharmacies,
@@ -287,9 +337,8 @@ class _PharmaciesListScreenWithBlocState
                       _textChanged('');
                     },
                   ),
-                  SizedBox(height: 14.h),
+                  SizedBox(height: 12.h),
                   _buildFilterAndSortRow(context),
-                  SizedBox(height: 16.h),
                   Expanded(child: _buildContent(context, state)),
                 ],
               ),
@@ -356,22 +405,24 @@ class _PharmaciesListScreenWithBlocState
           lastPageCallback();
         }
       },
-      listPadding: EdgeInsets.only(bottom: 24.h),
+      listPadding: EdgeInsets.only(top: 16.h, bottom: 24.h),
+      widgetAboveList: Padding(
+        padding: EdgeInsets.only(top: 16.h),
+        child: _buildSendPrescriptionButton(context),
+      ),
       itemClickable: false,
       itemWidget: (int index) {
         final pharmacy = getUpdatedData[index];
         final isFav = (state is PharmaciesListsLoadedState)
             ? state.favoritePharmacyIds.contains(pharmacy.id) ||
-                pharmacy.isFavorite
+                  pharmacy.isFavorite
             : pharmacy.isFavorite;
 
         return PharmacyCardWidget(
           pharmacy: pharmacy,
           isFavorite: isFav,
           onFavoriteTap: () {
-            currentBloc.add(
-              ToggleFavoritePharmacyEvent(pharmacy.id),
-            );
+            currentBloc.add(ToggleFavoritePharmacyEvent(pharmacy.id));
           },
           onTap: () {
             PharmacyDetailsScreen.open(context, pharmacyId: pharmacy.id);

@@ -122,8 +122,9 @@ class _SelectPharmaciesBottomSheetState
                     context.translate(LocalizationKeys.selectPharmacies),
                     style: TextStyle(
                       fontSize: 18.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.buttonBlackTextColor,
+                      height: 30 / 18,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.hospitalTextPrimary,
                     ),
                   ),
                   IconButton(
@@ -142,21 +143,21 @@ class _SelectPharmaciesBottomSheetState
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
               child: Container(
-                height: 46.h,
+                height: 44.h,
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
-                  borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(color: AppColors.borderLight, width: 1.0),
+                  color: AppColors.hospitalSurfaceMuted,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: AppColors.cardBorder),
                 ),
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Row(
                   children: [
                     Icon(
                       Icons.search_rounded,
-                      size: 20.r,
-                      color: AppColors.textMuted,
+                      size: 24.r,
+                      color: AppColors.hospitalTextPrimary,
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 12.w),
                     Expanded(
                       child: TextField(
                         controller: _searchController,
@@ -170,8 +171,8 @@ class _SelectPharmaciesBottomSheetState
                             LocalizationKeys.searchPharmacy,
                           ),
                           hintStyle: TextStyle(
-                            fontSize: 14.sp,
-                            color: AppColors.textMuted,
+                            fontSize: 16.sp,
+                            color: AppColors.chatMutedText,
                           ),
                           border: InputBorder.none,
                           isDense: true,
@@ -230,11 +231,11 @@ class _SelectPharmaciesBottomSheetState
                                 .replaceAll('{distance}', item.formattedDistance)
                             : '';
 
-                        return InkWell(
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
                           onTap: () => _toggleSelection(item),
-                          borderRadius: BorderRadius.circular(16.r),
                           child: Container(
-                            height: 64.h,
+                            constraints: BoxConstraints(minHeight: 64.h),
                             padding: EdgeInsets.symmetric(
                               horizontal: 12.w,
                               vertical: 8.h,
@@ -242,31 +243,24 @@ class _SelectPharmaciesBottomSheetState
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? AppColors.lightBlue
-                                  : AppColors.cardBackground,
-                              borderRadius: BorderRadius.circular(16.r),
-                              border: Border.all(
-                                color: isSelected
-                                    ? AppColors.colorPrimary
-                                    : AppColors.borderLight,
-                                width: 1.0,
-                              ),
+                                  : AppColors.white,
+                              borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Row(
                               children: [
                                 // Checkbox
                                 Container(
-                                  width: 22.r,
-                                  height: 22.r,
+                                  width: 24.r,
+                                  height: 24.r,
                                   decoration: BoxDecoration(
                                     color: isSelected
                                         ? AppColors.colorPrimary
                                         : AppColors.white,
-                                    borderRadius: BorderRadius.circular(6.r),
+                                    borderRadius: BorderRadius.circular(8.r),
                                     border: Border.all(
                                       color: isSelected
                                           ? AppColors.colorPrimary
-                                          : AppColors.borderLight,
-                                      width: 1.2,
+                                          : AppColors.cardBorder,
                                     ),
                                   ),
                                   child: isSelected
@@ -290,20 +284,21 @@ class _SelectPharmaciesBottomSheetState
                                       Text(
                                         item.displayName,
                                         style: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.buttonBlackTextColor,
+                                          fontSize: 16.sp,
+                                          height: 26 / 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.hospitalTextPrimary,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
-                                      SizedBox(height: 2.h),
                                       Text(
                                         distanceText.isNotEmpty
                                             ? '${item.address} · $distanceText'
                                             : item.address,
                                         style: TextStyle(
                                           fontSize: 12.sp,
+                                          height: 20 / 12,
                                           color: AppColors.labelSubtitle,
                                         ),
                                         maxLines: 1,
@@ -327,14 +322,12 @@ class _SelectPharmaciesBottomSheetState
                 top: false,
                 child: SizedBox(
                   width: double.infinity,
-                  height: 50.h,
+                  height: 48.h,
                   child: AppElevatedButton.withTitle(
                     title: context.translate(LocalizationKeys.confirmSelection),
                     fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25.r),
-                    ),
+                    fontWeight: FontWeight.w500,
+                    shape: const StadiumBorder(),
                     color: AppColors.colorPrimary,
                     textColor: AppColors.buttonWhiteTextColor,
                     onPressed: () {

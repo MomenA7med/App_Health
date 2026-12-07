@@ -1,4 +1,6 @@
+import 'package:app_health/features/doctor_calls/presentation/screens/doctor_home_screen.dart';
 import 'package:app_health/features/home/presentation/screens/home_screen.dart';
+import 'package:app_health/local_storage/local_storage_manager.dart';
 import 'package:app_health/features/widgets/app_buttons/app_elevated_button.dart';
 import 'package:app_health/utils/locale/app_localization_keys.dart';
 import 'package:flutter/material.dart';
@@ -79,6 +81,16 @@ class _LoginScreenWithBlocState extends BaseScreenState<LoginScreenWithBloc>
     super.initState();
   }
 
+  Future<void> _openHomeForRole() async {
+    final bool isDoctor = await GetIt.I<LocalStorageManager>().isDoctor();
+    if (!mounted) return;
+    if (isDoctor) {
+      DoctorHomeScreen.open(context: context);
+    } else {
+      HomeScreen.open(context: context);
+    }
+  }
+
   @override
   Widget baseScreenBuild(BuildContext context) {
     return Scaffold(
@@ -104,7 +116,7 @@ class _LoginScreenWithBlocState extends BaseScreenState<LoginScreenWithBloc>
           } else if (state is SavedUserInfoState) {
             _setLoggedInUserEvent();
           } else if (state is SetLoggedInUserState) {
-            HomeScreen.open(context: context);
+            await _openHomeForRole();
           }
         },
         builder: (context, state) {

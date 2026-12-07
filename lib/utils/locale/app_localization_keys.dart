@@ -180,6 +180,7 @@ class LocalizationKeys {
 
   /// Hospitals
   static const hospitals = 'hospitals';
+  static const hospitalsCount = 'hospitals_count';
   static const searchHospitals = 'search_hospitals';
   static const noHospitalsFound = 'no_hospitals_found';
   static const sortHospitals = 'sort_hospitals';
@@ -204,6 +205,8 @@ class LocalizationKeys {
   /// Pharmacies
   static const pharmacies = 'pharmacies';
   static const searchPharmacies = 'search_pharmacies';
+  static const pharmaciesCount = 'pharmacies_count';
+  static const view = 'view';
   static const noPharmaciesFound = 'no_pharmacies_found';
   static const sortPharmacies = 'sort_pharmacies';
   static const openNow = 'open_now';
@@ -246,6 +249,8 @@ class LocalizationKeys {
   static const onePharmacySelected = 'one_pharmacy_selected';
   static const orderNotesOptional = 'order_notes_optional';
   static const orderNotesHint = 'order_notes_hint';
+  static const orderDetailsRequired = 'order_details_required';
+  static const orderDetailsRequiredHint = 'order_details_required_hint';
   static const sendToPharmacies = 'send_to_pharmacies';
   static const sendToTwoPharmacies = 'send_to_two_pharmacies';
   static const confirmSelection = 'confirm_selection';
@@ -281,4 +286,99 @@ class LocalizationKeys {
   static const instantConsultation = 'instant_consultation';
   static const talkToAvailableDoctor = 'talk_to_available_doctor';
   static const chooseSpecialty = 'choose_specialty';
+
+  /// Emergency Doctors
+  static const sort = 'sort';
+  static const emergencyDoctorsTitle = 'emergency_doctors_title';
+  static const specialtyDoctorsTitle = 'specialty_doctors_title';
+  static const generalDoctorsTitle = 'general_doctors_title';
+  static const generalDoctorsSubtitle = 'general_doctors_subtitle';
+  static const oneDoctorCount = 'one_doctor_count';
+  static const twoDoctorsCount = 'two_doctors_count';
+  static const fewDoctorsCount = 'few_doctors_count';
+  static const manyDoctorsCount = 'many_doctors_count';
+  static const noSpecialistAvailableTitle = 'no_specialist_available_title';
+  static const noSpecialistAvailableSubtitle = 'no_specialist_available_subtitle';
+  static const noEmergencyDoctorsTitle = 'no_emergency_doctors_title';
+  static const noEmergencyDoctorsSubtitle = 'no_emergency_doctors_subtitle';
+  static const chooseAnotherSpecialty = 'choose_another_specialty';
+  static const messages = 'messages';
+  static const unreadFilter = 'unread_filter';
+  static const unreadConversations = 'unread_conversations';
+  static const noUnreadConversations = 'no_unread_conversations';
+  static const noConversationsTitle = 'no_conversations_title';
+  static const noConversationsDescription = 'no_conversations_description';
+  static const startConversation = 'start_conversation';
+  static const writeYourMessage = 'write_your_message';
+  static const noMessagesYet = 'no_messages_yet';
+  static const messageNotSent = 'message_not_sent';
+  static const unsupportedMessage = 'unsupported_message';
+  static const yesterday = 'yesterday';
+  static const send = 'send';
+  static const loadMore = 'load_more';
+  static const availableNow = 'available_now';
+  static const videoCallInApp = 'video_call_in_app';
+  static const availableForInstantConsultation =
+      'available_for_instant_consultation';
+  static const notAvailableNow = 'not_available_now';
+  static const startVideoCall = 'start_video_call';
+  static const ratingsCount = 'ratings_count';
+  static const ratingsTab = 'ratings_tab';
+  static const inAppVideo = 'in_app_video';
+  static const callNow = 'call_now';
+  static const emergencyFilterTitle = 'emergency_filter_title';
+  static const chooseSpecialtyHint = 'choose_specialty_hint';
+  static const rating = 'rating';
+  static const ratingFourAndAbove = 'rating_four_and_above';
+  static const ratingFourAndHalfAndAbove = 'rating_four_and_half_and_above';
+  static const showDoctors = 'show_doctors';
+  static const sortEmergencyDoctors = 'sort_emergency_doctors';
+  static const suggested = 'suggested';
+  static const mostReviewed = 'most_reviewed';
+
+  /// Emergency Call
+  static const callingDoctor = 'calling_doctor';
+  static const connectingCall = 'connecting_call';
+  static const callWaitingHint = 'call_waiting_hint';
+  static const cancelCall = 'cancel_call';
+  static const cancelCallConfirm = 'cancel_call_confirm';
+  static const callFailedTitle = 'call_failed_title';
+  static const callRejectedMessage = 'call_rejected_message';
+  static const callMissedMessage = 'call_missed_message';
+  static const callCancelledMessage = 'call_cancelled_message';
+  static const callAlreadyActiveMessage = 'call_already_active_message';
+  static const doctorNotEligibleMessage = 'doctor_not_eligible_message';
+  static const callTokenUnavailableMessage = 'call_token_unavailable_message';
+  static const callConnectionFailedMessage = 'call_connection_failed_message';
+  static const tryAgain = 'try_again';
+  static const chooseAnotherDoctor = 'choose_another_doctor';
+  static const callPermissionTitle = 'call_permission_title';
+  static const callPermissionMessage = 'call_permission_message';
+  static const doctorDisconnectedMessage = 'doctor_disconnected_message';
+  static const callEndedTitle = 'call_ended_title';
+  static const callDuration = 'call_duration';
+  static const rateDoctorTitle = 'rate_doctor_title';
+  static const reviewCommentHint = 'review_comment_hint';
+  static const reviewCommentLengthError = 'review_comment_length_error';
+  static const submitReview = 'submit_review';
+  static const skip = 'skip';
+  static const done = 'done';
+  static const reviewSubmittedMessage = 'review_submitted_message';
+  static const reviewAlreadySubmittedMessage =
+      'review_already_submitted_message';
+
+  /// Doctor Calls
+  static const waitingForCalls = 'waiting_for_calls';
+  static const waitingForCallsHint = 'waiting_for_calls_hint';
+  static const callsPollingHint = 'calls_polling_hint';
+  static const incomingCallTitle = 'incoming_call_title';
+  static const ongoingCallTitle = 'ongoing_call_title';
+  static const acceptCall = 'accept_call';
+  static const rejectCall = 'reject_call';
+  static const rejoinCall = 'rejoin_call';
+  static const endCall = 'end_call';
+  static const doctorCallRejected = 'doctor_call_rejected';
+  static const doctorCallCancelled = 'doctor_call_cancelled';
+  static const doctorCallMissed = 'doctor_call_missed';
+  static const patientDisconnectedMessage = 'patient_disconnected_message';
 }

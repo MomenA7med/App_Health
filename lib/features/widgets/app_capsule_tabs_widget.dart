@@ -33,12 +33,16 @@ class AppCapsuleTabsWidget extends StatelessWidget {
           return Expanded(
             child: InkWell(
               onTap: () => onTabSelected(index),
+              splashFactory: NoSplash.splashFactory,
+              highlightColor: Colors.transparent,
               borderRadius: BorderRadius.circular(20.r),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isSelected ? AppColors.white : Colors.transparent,
+                  color: isSelected
+                      ? AppColors.white
+                      : AppColors.tabBackground,
                   borderRadius: BorderRadius.circular(20.r),
                   boxShadow: isSelected
                       ? [

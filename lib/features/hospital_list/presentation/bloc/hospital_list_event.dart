@@ -33,4 +33,3 @@ class ToggleFavoriteHospitalEvent extends HospitalListsEvent {
 
 // Aliases for compatibility
 typedef HospitalListEvent = HospitalListsEvent;
-

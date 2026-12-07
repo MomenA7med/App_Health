@@ -137,6 +137,10 @@ class LocalStorageManager {
     );
   }
 
+  Future<bool> isDoctor() async {
+    return await LocalStorageUtils.getBool(PreferencesKeys.isDoctor.name);
+  }
+
   Future<void> setUserPosition(String data) async {
     await LocalStorageUtils.setString(PreferencesKeys.position.name, data);
   }

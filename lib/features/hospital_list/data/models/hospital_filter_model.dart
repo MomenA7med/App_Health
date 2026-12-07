@@ -58,16 +58,17 @@ class HospitalFilterModel extends Equatable {
   }) {
     return HospitalFilterModel(
       governorate: clearGovernorate ? null : (governorate ?? this.governorate),
-      governorateId:
-          clearGovernorate ? null : (governorateId ?? this.governorateId),
+      governorateId: clearGovernorate
+          ? null
+          : (governorateId ?? this.governorateId),
       area: clearArea ? null : (area ?? this.area),
       areaId: clearArea ? null : (areaId ?? this.areaId),
       locationMode: locationMode ?? this.locationMode,
       specialty: clearSpecialty ? null : (specialty ?? this.specialty),
-      specialtyId:
-          clearSpecialty ? null : (specialtyId ?? this.specialtyId),
-      insuranceCompany:
-          clearInsurance ? null : (insuranceCompany ?? this.insuranceCompany),
+      specialtyId: clearSpecialty ? null : (specialtyId ?? this.specialtyId),
+      insuranceCompany: clearInsurance
+          ? null
+          : (insuranceCompany ?? this.insuranceCompany),
       insuranceCompanyId: clearInsurance
           ? null
           : (insuranceCompanyId ?? this.insuranceCompanyId),
@@ -95,16 +96,15 @@ class HospitalFilterModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        governorate,
-        governorateId,
-        area,
-        areaId,
-        locationMode,
-        specialty,
-        specialtyId,
-        insuranceCompany,
-        insuranceCompanyId,
-        searchQuery,
-      ];
+    governorate,
+    governorateId,
+    area,
+    areaId,
+    locationMode,
+    specialty,
+    specialtyId,
+    insuranceCompany,
+    insuranceCompanyId,
+    searchQuery,
+  ];
 }
-

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:app_health/core/extensions/extension_localization.dart';
 import 'package:app_health/features/hospital_details/data/models/hospital_profile_response_model.dart';
-import 'package:app_health/features/widgets/app_search_bar_widget.dart';
+import 'package:app_health/features/hospital_list/presentation/widgets/hospital_search_bar_widget.dart';
 import 'package:app_health/res/app_colors.dart';
 import 'package:app_health/utils/locale/app_localization_keys.dart';
 
@@ -43,7 +43,9 @@ class _HospitalSpecialtiesTabWidgetState
     if (lower.contains('عظام') || lower.contains('ortho')) {
       return Icons.airline_seat_legroom_extra_rounded;
     }
-    if (lower.contains('أطفال') || lower.contains('اطفال') || lower.contains('pediatric')) {
+    if (lower.contains('أطفال') ||
+        lower.contains('اطفال') ||
+        lower.contains('pediatric')) {
       return Icons.child_care_rounded;
     }
     if (lower.contains('جلد') || lower.contains('derma')) {
@@ -52,13 +54,19 @@ class _HospitalSpecialtiesTabWidgetState
     if (lower.contains('عيون') || lower.contains('ophthalm')) {
       return Icons.visibility_outlined;
     }
-    if (lower.contains('أسنان') || lower.contains('اسنان') || lower.contains('dental')) {
+    if (lower.contains('أسنان') ||
+        lower.contains('اسنان') ||
+        lower.contains('dental')) {
       return Icons.sentiment_very_satisfied_outlined;
     }
-    if (lower.contains('نساء') || lower.contains('توليد') || lower.contains('gynecol')) {
+    if (lower.contains('نساء') ||
+        lower.contains('توليد') ||
+        lower.contains('gynecol')) {
       return Icons.pregnant_woman_rounded;
     }
-    if (lower.contains('مخ') || lower.contains('أعصاب') || lower.contains('neuro')) {
+    if (lower.contains('مخ') ||
+        lower.contains('أعصاب') ||
+        lower.contains('neuro')) {
       return Icons.psychology_outlined;
     }
     return Icons.medical_services_outlined;
@@ -74,7 +82,7 @@ class _HospitalSpecialtiesTabWidgetState
     }).toList();
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 32.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -83,23 +91,26 @@ class _HospitalSpecialtiesTabWidgetState
             context.translate(LocalizationKeys.availableSpecialties),
             style: TextStyle(
               fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.buttonBlackTextColor,
+              height: 26 / 16,
+              fontWeight: FontWeight.w600,
+              color: AppColors.hospitalTextPrimary,
             ),
           ),
           SizedBox(height: 12.h),
 
           // Search Field
-          AppSearchBarWidget(
+          HospitalSearchBarWidget(
             controller: _searchController,
             hintText: context.translate(LocalizationKeys.searchSpecialtyHint),
+            hintColor: AppColors.labelSubtitle,
+            debounceDuration: Duration.zero,
             onChanged: (val) {
               setState(() {
                 _searchQuery = val;
               });
             },
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
 
           // Specialties Grid or Empty State
           if (filteredSpecialties.isEmpty)
@@ -117,13 +128,14 @@ class _HospitalSpecialtiesTabWidgetState
           else
             GridView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: filteredSpecialties.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12.w,
                 mainAxisSpacing: 12.h,
-                childAspectRatio: 1.5,
+                mainAxisExtent: 88.h,
               ),
               itemBuilder: (context, index) {
                 final specialty = filteredSpecialties[index];
@@ -131,11 +143,11 @@ class _HospitalSpecialtiesTabWidgetState
 
                 return InkWell(
                   onTap: () => widget.onSpecialtyTap?.call(specialty),
-                  borderRadius: BorderRadius.circular(16.r),
+                  borderRadius: BorderRadius.circular(20.r),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(16.r),
+                      color: AppColors.cardBackground,
+                      borderRadius: BorderRadius.circular(20.r),
                       border: Border.all(
                         color: AppColors.borderLight,
                         width: 1.0,
@@ -146,10 +158,10 @@ class _HospitalSpecialtiesTabWidgetState
                       children: [
                         Icon(
                           _getSpecialtyIcon(name),
-                          size: 28.r,
+                          size: 24.r,
                           color: AppColors.colorPrimary,
                         ),
-                        SizedBox(height: 8.h),
+                        SizedBox(height: 4.h),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8.w),
                           child: Text(
@@ -158,9 +170,10 @@ class _HospitalSpecialtiesTabWidgetState
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.buttonBlackTextColor,
+                              fontSize: 16.sp,
+                              height: 26 / 16,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.hospitalTextPrimary,
                             ),
                           ),
                         ),
@@ -176,4 +189,3 @@ class _HospitalSpecialtiesTabWidgetState
     );
   }
 }
-

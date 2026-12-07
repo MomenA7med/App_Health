@@ -12,7 +12,8 @@ class HospitalListRepository implements BaseHospitalListRepository {
 
   @override
   Future<HospitalListsApiModelSuccessfulResponse> getHospitalListsApi(
-      HospitalListSendModel sendModel) async {
+    HospitalListSendModel sendModel,
+  ) async {
     late HospitalListsApiModelSuccessfulResponse response;
 
     await hospitalListApiManager.getHospitalListsApi(
@@ -55,4 +56,3 @@ class HospitalListRepository implements BaseHospitalListRepository {
     return response;
   }
 }
-

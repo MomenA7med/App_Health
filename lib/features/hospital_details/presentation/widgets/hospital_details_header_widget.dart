@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:app_health/core/extensions/extension_localization.dart';
 import 'package:app_health/features/hospital_details/data/models/hospital_profile_response_model.dart';
-import 'package:app_health/features/widgets/app_badge_widget.dart';
-import 'package:app_health/features/widgets/app_capsule_tabs_widget.dart';
+import 'package:app_health/features/hospital_list/presentation/widgets/hospital_badges_widget.dart';
+import 'package:app_health/features/hospital_list/presentation/widgets/hospital_profile_tabs_widget.dart';
 import 'package:app_health/features/widgets/app_contact_actions_widget.dart';
 import 'package:app_health/features/widgets/app_rating_widget.dart';
 import 'package:app_health/res/app_asset_paths.dart';
@@ -41,7 +41,7 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
         imageUrl: cover,
         fit: BoxFit.cover,
         width: double.infinity,
-        height: 230.h,
+        height: 240.h,
         placeholder: (_, __) => _buildCoverPlaceholder(),
         errorWidget: (_, __, ___) => _buildCoverPlaceholder(),
       );
@@ -52,7 +52,7 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
   Widget _buildCoverPlaceholder() {
     return Container(
       width: double.infinity,
-      height: 230.h,
+      height: 240.h,
       decoration: BoxDecoration(
         color: AppColors.surfaceMuted,
         gradient: LinearGradient(
@@ -82,14 +82,7 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: AppColors.white,
-        border: Border.all(color: AppColors.white, width: 3.w),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowColor,
-            blurRadius: 6,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        border: Border.all(color: AppColors.white, width: 4),
       ),
       child: ClipOval(
         child: logo != null && logo.isNotEmpty
@@ -108,9 +101,25 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
     return Container(
       color: AppColors.white,
       padding: EdgeInsets.all(10.r),
-      child: SvgPicture.asset(
-        AppAssetPaths.clinicIcon,
-        fit: BoxFit.contain,
+      child: SvgPicture.asset(AppAssetPaths.clinicIcon, fit: BoxFit.contain),
+    );
+  }
+
+  Widget _buildCircleButton({
+    required VoidCallback onTap,
+    required IconData icon,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      customBorder: const CircleBorder(),
+      child: Container(
+        width: 44.r,
+        height: 44.r,
+        decoration: BoxDecoration(
+          color: AppColors.white.withValues(alpha: 0.5),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(icon, size: 24.r, color: AppColors.white),
       ),
     );
   }
@@ -126,167 +135,132 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
       if (hospital.governorateName.isNotEmpty) hospital.governorateName,
     ].join('، ');
 
+    final ratingStyle = TextStyle(
+      fontSize: 14.sp,
+      height: 24 / 14,
+      color: AppColors.hospitalTextPrimary,
+    );
+
     return Column(
       children: [
-        // Cover Image with Top Buttons and Overlapping Logo
+        // Cover image with top buttons and overlapping logo
         Stack(
           clipBehavior: Clip.none,
           children: [
-            // 1. Cover Image
             _buildCoverImage(),
 
-            // 2. Top Bar Buttons (Back & Favorite)
+            // Top contrast so the translucent buttons stay readable
             Positioned(
-              top: MediaQuery.paddingOf(context).top + 10.h,
-              left: 16.w,
-              right: 16.w,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Back button
-                  InkWell(
-                    onTap: onBackTap,
-                    borderRadius: BorderRadius.circular(20.r),
-                    child: Container(
-                      width: 40.r,
-                      height: 40.r,
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withValues(alpha: 0.9),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.shadowColor,
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        Icons.arrow_back_ios_rounded,
-                        size: 18.r,
-                        color: AppColors.buttonBlackTextColor,
-                      ),
-                    ),
-                  ),
-
-                  // Favorite button
-                  InkWell(
-                    onTap: onFavoriteTap,
-                    borderRadius: BorderRadius.circular(20.r),
-                    child: Container(
-                      width: 40.r,
-                      height: 40.r,
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withValues(alpha: 0.9),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.shadowColor,
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        isFavorite
-                            ? Icons.favorite_rounded
-                            : Icons.favorite_border_rounded,
-                        size: 20.r,
-                        color: isFavorite
-                            ? AppColors.errorRed
-                            : AppColors.buttonBlackTextColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // 3. Rounded top white container overlapping
-            Positioned(
+              top: 0,
               left: 0,
               right: 0,
-              bottom: 0,
-              child: Container(
-                height: 24.h,
+              height: 120.h,
+              child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(28.r),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.25),
+                      Colors.transparent,
+                    ],
                   ),
                 ),
               ),
             ),
 
-            // 4. Overlapping Avatar Logo
+            // Back & favorite buttons
             Positioned(
-              bottom: -16.h,
-              right: 20.w,
+              top: MediaQuery.paddingOf(context).top + 10.h,
+              left: 12.w,
+              right: 12.w,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildCircleButton(
+                    onTap: onBackTap,
+                    // chevron_left mirrors itself in RTL, giving "›".
+                    icon: Icons.chevron_left_rounded,
+                  ),
+                  _buildCircleButton(
+                    onTap: onFavoriteTap,
+                    icon: isFavorite
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                  ),
+                ],
+              ),
+            ),
+
+            // Rounded white sheet overlapping the cover
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                height: 31.h,
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(24.r),
+                  ),
+                ),
+              ),
+            ),
+
+            // Overlapping logo
+            PositionedDirectional(
+              bottom: -5.h,
+              start: 20.w,
               child: _buildLogoAvatar(),
             ),
           ],
         ),
 
-        // Hospital Info & Actions Section
+        // Hospital info & actions
         Container(
           color: AppColors.white,
           padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 24.h),
+              SizedBox(height: 17.h),
 
-              // Hospital Name
               Text(
                 hospital.name,
                 style: TextStyle(
                   fontSize: 20.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.buttonBlackTextColor,
+                  height: 32 / 20,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.hospitalTextPrimary,
                 ),
-              ),
-              SizedBox(height: 8.h),
-
-              // Rating
-              AppRatingWidget(
-                ratingAverage: hospital.ratingAverage,
-                totalReviews: hospital.totalReviews,
               ),
               SizedBox(height: 12.h),
 
-              // Badges Row
-              Wrap(
-                spacing: 8.w,
-                runSpacing: 6.h,
-                children: [
-                  if (hospital.acceptsPatientInsurance)
-                    AppBadgeWidget.insurance(context: context),
-                  if (hospital.workingHoursStatus.isNotEmpty)
-                    AppBadgeWidget.workingHours(
-                      status: hospital.workingHoursStatus,
-                    ),
-                  if (hospital.specialtiesCountLabel.isNotEmpty ||
-                      hospital.specialtiesCount > 0)
-                    AppBadgeWidget(
-                      text: hospital.specialtiesCountLabel.isNotEmpty
-                          ? hospital.specialtiesCountLabel
-                          : '${hospital.specialtiesCount} ${context.translate(LocalizationKeys.specialties)}',
-                      backgroundColor: AppColors.surfaceMuted,
-                      textColor: AppColors.labelSubtitle,
-                      fontWeight: FontWeight.w500,
-                    ),
-                ],
+              AppRatingWidget(
+                ratingAverage: hospital.ratingAverage,
+                totalReviews: hospital.totalReviews,
+                ratingStyle: ratingStyle,
+                reviewsStyle: ratingStyle,
               ),
-              SizedBox(height: 14.h),
+              SizedBox(height: 12.h),
 
-              // Location Row
+              HospitalBadgesWidget(
+                acceptsInsurance: hospital.acceptsPatientInsurance,
+                workingHoursStatus: hospital.workingHoursStatus,
+                specialtiesLabel: hospital.specialtiesCountLabel,
+                specialtiesCount: hospital.specialtiesCount,
+              ),
+              SizedBox(height: 12.h),
+
+              // Location row
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Icon(
                     Icons.location_on_outlined,
-                    size: 26.r,
-                    color: AppColors.buttonBlackTextColor,
+                    size: 24.r,
+                    color: AppColors.hospitalTextPrimary,
                   ),
                   SizedBox(width: 8.w),
                   Expanded(
@@ -298,8 +272,9 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
                             locationLine1,
                             style: TextStyle(
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.buttonBlackTextColor,
+                              height: 24 / 14,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.hospitalTextPrimary,
                             ),
                           ),
                         if (hospital.address.isNotEmpty)
@@ -307,31 +282,36 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
                             '${hospital.address}$distanceText',
                             style: TextStyle(
                               fontSize: 12.sp,
-                              color: AppColors.textSecondary,
+                              height: 20 / 12,
+                              color: AppColors.labelSubtitle,
                             ),
                           ),
                       ],
                     ),
                   ),
+                  SizedBox(width: 8.w),
                   Icon(
                     Icons.arrow_forward_ios_rounded,
-                    size: 14.r,
-                    color: AppColors.textSecondary,
+                    size: 20.r,
+                    color: AppColors.hospitalTextPrimary,
                   ),
                 ],
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 12.h),
 
-              // Action Buttons Row (اتصال / مراسلة)
+              // اتصال / مراسلة
               AppContactActionsWidget(
                 phoneNumber: hospital.phone,
                 onCall: onCallTap,
                 onMessage: onMessageTap,
+                borderWidth: 1,
+                borderRadius: 999,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 16.h),
 
-              // Capsule Tabs
-              AppCapsuleTabsWidget(
+              HospitalProfileTabsWidget(
                 tabs: [
                   context.translate(LocalizationKeys.specialties),
                   context.translate(LocalizationKeys.insurance),

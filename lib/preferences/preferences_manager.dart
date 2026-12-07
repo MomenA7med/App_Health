@@ -148,6 +148,10 @@ class PreferencesManager {
     );
   }
 
+  Future<void> setIsDoctor(bool value) async {
+    await PreferencesUtils.setBool(PreferencesKeys.isDoctor.name, value);
+  }
+
   Future<void> setUserPosition(String data) async {
     await PreferencesUtils.setString(PreferencesKeys.position.name, data);
   }

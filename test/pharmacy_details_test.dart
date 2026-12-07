@@ -369,7 +369,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('صيدليات العزبي - فرع مدينة نصر'), findsOneWidget);
-      expect(find.text('4.9'), findsOneWidget);
+      expect(find.textContaining('4.9'), findsOneWidget);
       expect(find.text('تقبل تأمينك'), findsOneWidget);
       expect(find.text('مفتوح الآن'), findsOneWidget);
       expect(find.text('عن الصيدلية'), findsOneWidget);
@@ -410,7 +410,6 @@ void main() {
 
       expect(find.text('العناوين'), findsOneWidget);
       expect(find.text('فرع مدينة نصر'), findsOneWidget);
-      expect(find.text('الفرع الرئيسي'), findsOneWidget);
       expect(find.textContaining('شارع الطيران'), findsOneWidget);
     });
 

@@ -13,34 +13,48 @@ class PharmacyAboutTabWidget extends StatelessWidget {
     required this.pharmacy,
   });
 
+  Widget _title(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 16.sp,
+        height: 26 / 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.hospitalTextPrimary,
+      ),
+    );
+  }
+
   Widget _buildScheduleRow({
     required String days,
     required String hours,
   }) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
       child: Row(
         children: [
-          Expanded(
+          SizedBox(
+            width: 118.w,
             child: Text(
               days,
               style: TextStyle(
                 fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.buttonBlackTextColor,
+                height: 24 / 14,
+                fontWeight: FontWeight.w500,
+                color: AppColors.hospitalHoursTitle,
               ),
             ),
           ),
           SizedBox(width: 8.w),
-          Flexible(
+          Expanded(
             child: Text(
               hours,
-              style: TextStyle(
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w500,
-                color: AppColors.labelSubtitle,
-              ),
               textAlign: TextAlign.end,
+              style: TextStyle(
+                fontSize: 14.sp,
+                height: 24 / 14,
+                color: AppColors.pharmacyScheduleText,
+              ),
             ),
           ),
         ],
@@ -57,49 +71,36 @@ class PharmacyAboutTabWidget extends StatelessWidget {
             : context.translate(LocalizationKeys.openNow));
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. About Pharmacy
+          // About pharmacy
           if (pharmacy.aboutText.isNotEmpty) ...[
-            Text(
-              context.translate(LocalizationKeys.aboutPharmacy),
-              style: TextStyle(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.buttonBlackTextColor,
-              ),
-            ),
+            _title(context.translate(LocalizationKeys.aboutPharmacy)),
             SizedBox(height: 8.h),
             Text(
               pharmacy.aboutText,
               style: TextStyle(
                 fontSize: 14.sp,
-                height: 1.6,
+                height: 24 / 14,
                 color: AppColors.labelSubtitle,
               ),
             ),
-            SizedBox(height: 20.h),
-            const Divider(color: AppColors.borderSubtle, thickness: 1),
+            SizedBox(height: 16.h),
+            Container(height: 1, color: AppColors.cardBorder),
             SizedBox(height: 16.h),
           ],
 
-          // 2. Working Hours Schedule
-          Text(
-            context.translate(LocalizationKeys.workingHours),
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.buttonBlackTextColor,
-            ),
-          ),
-          SizedBox(height: 12.h),
+          // Working hours
+          _title(context.translate(LocalizationKeys.workingHours)),
+          SizedBox(height: 8.h),
           Container(
+            width: double.infinity,
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
-              borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: AppColors.borderLight, width: 1.0),
+              color: AppColors.hospitalHoursBg,
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: AppColors.hospitalHoursBorder),
             ),
             child: Column(
               children: [
@@ -107,10 +108,10 @@ class PharmacyAboutTabWidget extends StatelessWidget {
                   days: context.translate(LocalizationKeys.saturdayToThursday),
                   hours: effectiveHours,
                 ),
-                const Divider(
-                  color: AppColors.borderLight,
-                  thickness: 1,
+                Container(
                   height: 1,
+                  margin: EdgeInsets.symmetric(horizontal: 12.w),
+                  color: AppColors.pharmacyScheduleDivider,
                 ),
                 _buildScheduleRow(
                   days: context.translate(LocalizationKeys.friday),
@@ -119,7 +120,6 @@ class PharmacyAboutTabWidget extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 24.h),
         ],
       ),
     );

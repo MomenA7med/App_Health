@@ -24,6 +24,7 @@ class AppContactActionsWidget extends StatelessWidget {
   final double horizontalSpacing;
   final double verticalPadding;
   final double fontSize;
+  final FontWeight fontWeight;
 
   const AppContactActionsWidget({
     super.key,
@@ -41,6 +42,7 @@ class AppContactActionsWidget extends StatelessWidget {
     this.horizontalSpacing = 12.0,
     this.verticalPadding = 10.0,
     this.fontSize = 13.0,
+    this.fontWeight = FontWeight.bold,
   });
 
   /// Factory constructor specialized for clinics with the "اتصال بالعيادة" title
@@ -60,6 +62,7 @@ class AppContactActionsWidget extends StatelessWidget {
     this.horizontalSpacing = 12.0,
     this.verticalPadding = 10.0,
     this.fontSize = 13.0,
+    this.fontWeight = FontWeight.bold,
   });
 
   Future<void> _makeCall(BuildContext context) async {
@@ -98,16 +101,13 @@ class AppContactActionsWidget extends StatelessWidget {
             onPressed: () => _makeCall(context),
             icon: SvgPicture.asset(
               AppAssetPaths.phoneIcon,
-              colorFilter: ColorFilter.mode(
-                textColor,
-                BlendMode.srcIn,
-              ),
+              colorFilter: ColorFilter.mode(textColor, BlendMode.srcIn),
             ),
             label: Text(
               callTitle ?? context.translate(callLocalizationKey),
               style: TextStyle(
                 fontSize: fontSize.sp,
-                fontWeight: FontWeight.bold,
+                fontWeight: fontWeight,
                 color: textColor,
               ),
               maxLines: 1,
@@ -115,10 +115,7 @@ class AppContactActionsWidget extends StatelessWidget {
             ),
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.symmetric(vertical: verticalPadding.h),
-              side: BorderSide(
-                color: borderColor,
-                width: borderWidth,
-              ),
+              side: BorderSide(color: borderColor, width: borderWidth),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(borderRadius.r),
               ),
@@ -133,16 +130,13 @@ class AppContactActionsWidget extends StatelessWidget {
             onPressed: () => _sendMessage(context),
             icon: SvgPicture.asset(
               AppAssetPaths.messageIcon,
-              colorFilter: ColorFilter.mode(
-                textColor,
-                BlendMode.srcIn,
-              ),
+              colorFilter: ColorFilter.mode(textColor, BlendMode.srcIn),
             ),
             label: Text(
               messageTitle ?? context.translate(messageLocalizationKey),
               style: TextStyle(
                 fontSize: fontSize.sp,
-                fontWeight: FontWeight.bold,
+                fontWeight: fontWeight,
                 color: textColor,
               ),
               maxLines: 1,
@@ -150,10 +144,7 @@ class AppContactActionsWidget extends StatelessWidget {
             ),
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.symmetric(vertical: verticalPadding.h),
-              side: BorderSide(
-                color: borderColor,
-                width: borderWidth,
-              ),
+              side: BorderSide(color: borderColor, width: borderWidth),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(borderRadius.r),
               ),
@@ -166,4 +157,3 @@ class AppContactActionsWidget extends StatelessWidget {
 }
 
 typedef ContactActionsRowWidget = AppContactActionsWidget;
-

@@ -10,7 +10,7 @@ import 'package:app_health/features/medical_specialties/data/datasources/medical
 import 'package:app_health/features/medical_specialties/data/repository/medical_specialties_repository.dart';
 import 'package:app_health/features/medical_specialties/domain/usecases/get_medical_specialties_usecase.dart';
 import 'package:app_health/features/medical_specialties/presentation/bloc/medical_specialties_bloc.dart';
-import 'package:app_health/features/doctor_list/presentation/screens/doctor_list_screen.dart';
+import 'package:app_health/features/emergency_doctors/presentation/screens/emergency_doctors_screen.dart';
 import 'package:app_health/features/medical_specialties/presentation/widgets/medical_specialties_search_bar_widget.dart';
 import 'package:app_health/features/medical_specialties/presentation/widgets/emergency_specialty_list_item_widget.dart';
 import 'package:app_health/features/widgets/app_error_widget.dart';
@@ -233,10 +233,10 @@ class _EmergencySpecialtiesScreenState
           return EmergencySpecialtyListItemWidget(
             specialty: specialty,
             onTap: () {
-              DoctorListScreen.open(
+              EmergencyDoctorsScreen.open(
                 context: context,
                 specialtyId: specialty.id,
-                specialtyTitle: specialty.getName(context),
+                specialtyName: specialty.getName(context),
               );
             },
           );

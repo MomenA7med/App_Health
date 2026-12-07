@@ -8,15 +8,20 @@ class ErrorApiModel extends Failure {
   final String message;
   final List<String> messageList;
   final int code;
+
+  /// The backend `code` field, e.g. `CALL_ALREADY_ACTIVE`, when present.
+  final String? apiErrorCode;
   ErrorApiModel({
     required this.isMessageLocalizationKey,
     required this.message,
     required this.code,
     this.messageList = const [],
+    this.apiErrorCode,
   });
 
   factory ErrorApiModel.fromDioException(DioException dioError) {
     String? errorMessage;
+    String? apiErrorCode;
     late int codeError;
     switch (dioError.type) {
       case DioExceptionType.cancel:
@@ -36,6 +41,8 @@ class ErrorApiModel extends Failure {
         try {
           var data = dioError.response?.data as Map<String, dynamic>?;
           errorMessage = data?["message"];
+          final dynamic code = data?["code"];
+          apiErrorCode = code is String ? code : null;
         } catch (exception) {
           errorMessage = null;
         }
@@ -59,6 +66,7 @@ class ErrorApiModel extends Failure {
       code: codeError,
       isMessageLocalizationKey: errorMessage == null,
       message: errorMessage ?? LocaleDioExceptions.getLocaleMessage(codeError),
+      apiErrorCode: apiErrorCode,
     );
   }
 

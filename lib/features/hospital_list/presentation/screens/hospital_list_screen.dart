@@ -22,9 +22,9 @@ import 'package:app_health/features/hospital_list/presentation/bloc/hospital_lis
 import 'package:app_health/features/hospital_list/presentation/bloc/hospital_list_state.dart';
 import 'package:app_health/features/hospital_list/presentation/screens/hospital_list_filter_screen.dart';
 import 'package:app_health/features/hospital_list/presentation/widgets/hospital_card_widget.dart';
+import 'package:app_health/features/hospital_list/presentation/widgets/hospital_filter_sort_row_widget.dart';
 import 'package:app_health/features/hospital_list/presentation/widgets/hospital_search_bar_widget.dart';
 import 'package:app_health/features/hospital_list/presentation/widgets/hospital_sort_bottom_sheet_widget.dart';
-import 'package:app_health/features/widgets/filter_and_sort_row_widget.dart';
 import 'package:app_health/features/widgets/pagination_widgets/paging_swipe_to_refresh_list_widget.dart';
 import 'package:app_health/res/app_colors.dart';
 import 'package:app_health/utils/feedback/feedback_message.dart';
@@ -121,8 +121,8 @@ class _HospitalListScreenWithBlocState
         : null;
     sendModel.specialtyId =
         (filter.specialtyId != null && filter.specialtyId!.isNotEmpty)
-            ? filter.specialtyId
-            : null;
+        ? filter.specialtyId
+        : null;
     sendModel.insuranceCompanyId =
         (filter.insuranceCompanyId != null &&
             filter.insuranceCompanyId!.isNotEmpty)
@@ -157,39 +157,51 @@ class _HospitalListScreenWithBlocState
   }
 
   Widget _buildHeader(BuildContext context, int count) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          context.translate(LocalizationKeys.hospitals),
-          style: TextStyle(
-            fontSize: 22.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.buttonBlackTextColor,
-          ),
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-          decoration: BoxDecoration(
-            color: AppColors.colorSecondary.withValues(alpha: 0.6),
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: Text(
-            '$count',
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.colorPrimary,
+    return SizedBox(
+      height: 44.h,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Text(
+              context.translate(LocalizationKeys.hospitals),
+              style: TextStyle(
+                fontSize: 28.sp,
+                height: 44 / 28,
+                fontWeight: FontWeight.bold,
+                color: AppColors.hospitalTextPrimary,
+              ),
             ),
           ),
-        ),
-      ],
+          SizedBox(width: 12.w),
+          Container(
+            height: 32.h,
+            constraints: BoxConstraints(minWidth: 100.w),
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.lightBlue,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              context
+                  .translate(LocalizationKeys.hospitalsCount)
+                  .replaceAll('{count}', '$count'),
+              style: TextStyle(
+                fontSize: 14.sp,
+                height: 24 / 14,
+                fontWeight: FontWeight.w500,
+                color: AppColors.emergencyBadgeText,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildFilterAndSortRow(BuildContext context) {
-    return FilterAndSortRowWidget(
+    return HospitalFilterSortRowWidget(
       onFilterTap: () async {
         final result = await HospitalListFilterScreen.open(
           context: context,
@@ -275,16 +287,19 @@ class _HospitalListScreenWithBlocState
                 children: [
                   SizedBox(height: 12.h),
                   _buildHeader(context, count),
-                  SizedBox(height: 16.h),
+                  SizedBox(height: 12.h),
                   HospitalSearchBarWidget(
                     controller: _searchController,
+                    hintText: context.translate(
+                      LocalizationKeys.searchHospitals,
+                    ),
                     onChanged: _textChanged,
                     onClear: () {
                       _searchController.clear();
                       _textChanged('');
                     },
                   ),
-                  SizedBox(height: 14.h),
+                  SizedBox(height: 12.h),
                   _buildFilterAndSortRow(context),
                   SizedBox(height: 16.h),
                   Expanded(child: _buildContent(context, state)),

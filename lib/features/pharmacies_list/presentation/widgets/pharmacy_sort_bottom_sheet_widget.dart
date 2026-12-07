@@ -56,67 +56,70 @@ class _PharmacySortBottomSheetWidgetState
   }) {
     final bool isSelected = _selectedSort == option;
 
-    return InkWell(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         setState(() {
           _selectedSort = option;
         });
       },
-      borderRadius: BorderRadius.circular(26.r),
       child: Container(
         height: 52.h,
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.colorSecondary.withValues(alpha: 0.3)
-              : AppColors.white,
-          borderRadius: BorderRadius.circular(26.r),
+          color: isSelected ? AppColors.colorSecondary : AppColors.white,
+          borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: isSelected ? AppColors.colorPrimary : AppColors.borderLight,
-            width: isSelected ? 1.5 : 1.0,
+            color: isSelected ? AppColors.colorPrimary : AppColors.cardBorder,
           ),
         ),
         child: Row(
           children: [
-            icon,
-            SizedBox(width: 10.w),
-            Expanded(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontSize: 15.sp,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                  color: isSelected
-                      ? AppColors.buttonBlackTextColor
-                      : AppColors.textHeader,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            SizedBox(width: 8.w),
+            // Radio (right in RTL)
             Container(
               width: 22.r,
               height: 22.r,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
+                color: AppColors.white,
                 border: Border.all(
                   color: isSelected
                       ? AppColors.colorPrimary
-                      : AppColors.borderLight,
+                      : AppColors.bottomSheetDragHandle,
                   width: 2,
                 ),
-                color: isSelected ? AppColors.colorPrimary : Colors.transparent,
               ),
               child: isSelected
-                  ? Icon(
-                      Icons.check,
-                      size: 14.r,
-                      color: AppColors.buttonWhiteTextColor,
+                  ? Container(
+                      width: 10.r,
+                      height: 10.r,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.colorPrimary,
+                      ),
                     )
                   : null,
             ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  height: 24 / 14,
+                  fontWeight: FontWeight.w500,
+                  color: isSelected
+                      ? AppColors.chatBrandText
+                      : AppColors.hospitalTextPrimary,
+                ),
+              ),
+            ),
+            SizedBox(width: 8.w),
+            icon,
           ],
         ),
       ),
@@ -127,73 +130,69 @@ class _PharmacySortBottomSheetWidgetState
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 16.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Drag handle
             Center(
               child: Container(
                 width: 44.w,
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: AppColors.borderSubtle,
+                  color: AppColors.bottomSheetDragHandle,
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
             ),
             SizedBox(height: 16.h),
-
-            // Title
             Text(
               context.translate(LocalizationKeys.sortPharmacies),
               style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.buttonBlackTextColor,
+                fontSize: 20.sp,
+                height: 32 / 20,
+                fontWeight: FontWeight.w600,
+                color: AppColors.hospitalTextPrimary,
               ),
-              textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20.h),
-
-            // Highest Rated Option
+            SizedBox(height: 16.h),
+            _buildOptionTile(
+              option: PharmacySortOption.nearest,
+              title: context.translate(LocalizationKeys.nearestToYou),
+              icon: Icon(
+                Icons.location_on_outlined,
+                color: AppColors.chatBrandText,
+                size: 24.r,
+              ),
+            ),
             _buildOptionTile(
               option: PharmacySortOption.highestRated,
               title: context.translate(LocalizationKeys.highestRated),
               icon: Icon(
                 Icons.star_rounded,
-                color: AppColors.starFilled,
+                color: AppColors.badgeYellow,
                 size: 24.r,
               ),
             ),
-
-            // Nearest Option
-            _buildOptionTile(
-              option: PharmacySortOption.nearest,
-              title: context.translate(LocalizationKeys.nearestToYou),
-              icon: Icon(
-                Icons.near_me_rounded,
+            SizedBox(height: 4.h),
+            SizedBox(
+              height: 48.h,
+              child: AppElevatedButton.withTitle(
+                title: context.translate(LocalizationKeys.applySorting),
+                textColor: AppColors.buttonWhiteTextColor,
                 color: AppColors.colorPrimary,
-                size: 22.r,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w500,
+                shape: const StadiumBorder(),
+                onPressed: () {
+                  widget.onApply(_selectedSort);
+                  Navigator.of(context).pop();
+                },
               ),
             ),
-
-            SizedBox(height: 16.h),
-
-            // Apply Button
-            AppElevatedButton.withTitle(
-              title: context.translate(LocalizationKeys.showResults),
-              onPressed: () {
-                widget.onApply(_selectedSort);
-                Navigator.of(context).pop();
-              },
-            ),
-            SizedBox(height: 8.h),
           ],
         ),
       ),
     );
   }
 }
-

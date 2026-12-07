@@ -7,6 +7,30 @@ class ApiUrls {
   /// Medical Specialties
   static const medicalSpecialties = "/api/medical-specialties";
   static const emergencySpecialties = "/api/emergency/specialties";
+  static const emergencyDoctors = "/api/emergency/doctors";
+
+  /// Calls
+  static const calls = "/api/calls";
+  static String callDetails(String callId) => "/api/calls/$callId";
+  static String callToken(String callId) => "/api/calls/$callId/token";
+  static String callJoin(String callId) => "/api/calls/$callId/join";
+  static String callLeave(String callId) => "/api/calls/$callId/leave";
+  static String callEnd(String callId) => "/api/calls/$callId/end";
+  static String callCancel(String callId) => "/api/calls/$callId/cancel";
+  static String callAccept(String callId) => "/api/calls/$callId/accept";
+  static String callReject(String callId) => "/api/calls/$callId/reject";
+  static const myCalls = "/api/calls/my-calls";
+  static const callsHub = "/hubs/calls";
+
+  /// Chat
+  static const chatConversations = "/api/chat/conversations";
+  static const chatStart = "/api/chat/conversations/start";
+  static String chatMessages(String conversationId) =>
+      "/api/chat/conversations/$conversationId/messages";
+  static const chatHub = "/hubs/chat";
+
+  /// Push device tokens (proposed to the backend, not yet confirmed)
+  static const devices = "/api/devices";
   static String specialtyDoctors(String specialtyId) =>
       "/api/medical-specialties/$specialtyId/doctors";
 

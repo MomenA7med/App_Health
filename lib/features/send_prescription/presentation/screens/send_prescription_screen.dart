@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:app_health/features/core/presentation/widgets/custom_app_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
@@ -155,36 +156,9 @@ class _SendPrescriptionScreenContentState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          context.translate(LocalizationKeys.orderDetailsTitle),
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.buttonBlackTextColor,
-          ),
-        ),
-        leading: Padding(
-          padding: EdgeInsets.all(8.r),
-          child: InkWell(
-            onTap: () => Navigator.of(context).maybePop(),
-            borderRadius: BorderRadius.circular(22.r),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderLight, width: 1.0),
-              ),
-              child: Icon(
-                Icons.arrow_back_ios_rounded,
-                size: 18.r,
-                color: AppColors.buttonBlackTextColor,
-              ),
-            ),
-          ),
-        ),
+      appBar: CustomAppBar(
+        showLocation: false,
+        screenTitle: context.translate(LocalizationKeys.orderDetailsTitle),
       ),
       body: BlocConsumer<SendPrescriptionBloc, SendPrescriptionState>(
         listener: (context, state) {
@@ -287,11 +261,12 @@ class _SendPrescriptionScreenContentState
                         context.translate(LocalizationKeys.sendTo),
                         style: TextStyle(
                           fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.buttonBlackTextColor,
+                          height: 26 / 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.hospitalTextPrimary,
                         ),
                       ),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 8.h),
 
                       // Trigger dropdown container
                       InkWell(
@@ -320,19 +295,18 @@ class _SendPrescriptionScreenContentState
                             },
                           );
                         },
-                        borderRadius: BorderRadius.circular(24.r),
+                        borderRadius: BorderRadius.circular(999),
+                        splashFactory: NoSplash.splashFactory,
+                        highlightColor: Colors.transparent,
                         child: Container(
                           height: 52.h,
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           decoration: BoxDecoration(
                             color: selectedPharmacies.isNotEmpty
                                 ? AppColors.white
-                                : AppColors.cardBackground,
-                            borderRadius: BorderRadius.circular(24.r),
-                            border: Border.all(
-                              color: AppColors.borderLight,
-                              width: 1.0,
-                            ),
+                                : AppColors.hospitalSurfaceMuted,
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(color: AppColors.cardBorder),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -355,18 +329,19 @@ class _SendPrescriptionScreenContentState
                                           )),
                                 style: TextStyle(
                                   fontSize: 14.sp,
+                                  height: 24 / 14,
                                   fontWeight: selectedPharmacies.isNotEmpty
-                                      ? FontWeight.bold
-                                      : FontWeight.w500,
+                                      ? FontWeight.w500
+                                      : FontWeight.w400,
                                   color: selectedPharmacies.isNotEmpty
-                                      ? AppColors.buttonBlackTextColor
-                                      : AppColors.textMuted,
+                                      ? AppColors.hospitalTextPrimary
+                                      : AppColors.chatMutedText,
                                 ),
                               ),
                               Icon(
                                 Icons.keyboard_arrow_down_rounded,
-                                size: 22.r,
-                                color: AppColors.textMuted,
+                                size: 24.r,
+                                color: AppColors.hospitalTextPrimary,
                               ),
                             ],
                           ),
@@ -381,18 +356,27 @@ class _SendPrescriptionScreenContentState
                           runSpacing: 8.h,
                           children: selectedPharmacies.map((pharmacy) {
                             return Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 6.h,
-                              ),
+                              height: 40.h,
+                              padding: EdgeInsets.symmetric(horizontal: 16.w),
                               decoration: BoxDecoration(
-                                color: AppColors.pharmacyChipBg,
-                                borderRadius: BorderRadius.circular(20.r),
+                                color: AppColors.lightBlue,
+                                borderRadius: BorderRadius.circular(999),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  InkWell(
+                                  Text(
+                                    pharmacy.displayName,
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      height: 24 / 14,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.emergencyBadgeText,
+                                    ),
+                                  ),
+                                  SizedBox(width: 8.w),
+                                  GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
                                     onTap: () {
                                       context
                                           .read<SendPrescriptionBloc>()
@@ -401,16 +385,7 @@ class _SendPrescriptionScreenContentState
                                     child: Icon(
                                       Icons.close_rounded,
                                       size: 16.r,
-                                      color: AppColors.pharmacyChipText,
-                                    ),
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Text(
-                                    pharmacy.displayName,
-                                    style: TextStyle(
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.pharmacyChipText,
+                                      color: AppColors.emergencyBadgeText,
                                     ),
                                   ),
                                 ],
@@ -423,14 +398,19 @@ class _SendPrescriptionScreenContentState
 
                       // 4. Notes Section ("ملاحظات (اختياري)")
                       Text(
-                        context.translate(LocalizationKeys.orderNotesOptional),
+                        context.translate(
+                          state.isWithoutPrescription
+                              ? LocalizationKeys.orderDetailsRequired
+                              : LocalizationKeys.orderNotesOptional,
+                        ),
                         style: TextStyle(
                           fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.buttonBlackTextColor,
+                          height: 26 / 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.hospitalTextPrimary,
                         ),
                       ),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: 8.h),
                       Container(
                         height: 96.h,
                         padding: EdgeInsets.symmetric(
@@ -439,11 +419,8 @@ class _SendPrescriptionScreenContentState
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.white,
-                          borderRadius: BorderRadius.circular(20.r),
-                          border: Border.all(
-                            color: AppColors.borderLight,
-                            width: 1.0,
-                          ),
+                          borderRadius: BorderRadius.circular(24.r),
+                          border: Border.all(color: AppColors.cardBorder),
                         ),
                         child: TextField(
                           controller: _notesController,
@@ -455,11 +432,14 @@ class _SendPrescriptionScreenContentState
                           },
                           decoration: InputDecoration(
                             hintText: context.translate(
-                              LocalizationKeys.orderNotesHint,
+                              state.isWithoutPrescription
+                                  ? LocalizationKeys.orderDetailsRequiredHint
+                                  : LocalizationKeys.orderNotesHint,
                             ),
                             hintStyle: TextStyle(
                               fontSize: 14.sp,
-                              color: AppColors.textMuted,
+                              height: 24 / 14,
+                              color: AppColors.chatMutedText,
                             ),
                             border: InputBorder.none,
                             isDense: true,
@@ -475,16 +455,10 @@ class _SendPrescriptionScreenContentState
 
               // Sticky Bottom Action CTA
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                decoration: BoxDecoration(
+                padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
+                decoration: const BoxDecoration(
                   color: AppColors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      offset: const Offset(0, -2),
-                      blurRadius: 8,
-                    ),
-                  ],
+                  border: Border(top: BorderSide(color: AppColors.cardBorder)),
                 ),
                 child: SafeArea(
                   top: false,
@@ -492,17 +466,15 @@ class _SendPrescriptionScreenContentState
                       ? const Center(child: LoaderWidget())
                       : SizedBox(
                           width: double.infinity,
-                          height: 50.h,
+                          height: 48.h,
                           child: AppElevatedButton.withTitle(
                             title: _getSubmitButtonTitle(
                               context,
                               selectedPharmacies.length,
                             ),
                             fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25.r),
-                            ),
+                            fontWeight: FontWeight.w500,
+                            shape: const StadiumBorder(),
                             color: state.canSubmit
                                 ? AppColors.colorPrimary
                                 : AppColors.cardBorder,

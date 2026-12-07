@@ -13,24 +13,25 @@ class GetHospitalListsUseCase
 
   @override
   Future<Either<ErrorApiModel, HospitalListsUiResponse>> call(
-      HospitalListSendModel params) async {
+    HospitalListSendModel params,
+  ) async {
     late Either<ErrorApiModel, HospitalListsUiResponse> state;
 
     await hospitalListRepository
         .getHospitalListsApi(params)
         .then((hospitalList) {
-      HospitalListsUiResponse hospitalListResponse =
-          HospitalListsUiResponse.fromApiModel(hospitalList);
+          HospitalListsUiResponse hospitalListResponse =
+              HospitalListsUiResponse.fromApiModel(hospitalList);
 
-      state = Right(hospitalListResponse);
-    }).catchError((onError) {
-      ErrorApiModel errorApiModel = onError is ErrorApiModel
-          ? onError
-          : ErrorApiModel.identifyError(error: onError);
-      state = Left(errorApiModel);
-    });
+          state = Right(hospitalListResponse);
+        })
+        .catchError((onError) {
+          ErrorApiModel errorApiModel = onError is ErrorApiModel
+              ? onError
+              : ErrorApiModel.identifyError(error: onError);
+          state = Left(errorApiModel);
+        });
 
     return state;
   }
 }
-

@@ -41,4 +41,5 @@ enum PreferencesKeys {
   nationalityEn,
   nationalityAr,
   address,
+  isDoctor,
 }

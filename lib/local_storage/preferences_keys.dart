@@ -13,5 +13,6 @@ enum PreferencesKeys {
   refreshToken,
   position,
   gender,
-  address
+  address,
+  isDoctor,
 }

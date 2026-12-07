@@ -1,3 +1,5 @@
+import 'package:app_health/features/chat/data/models/chat_enums.dart';
+import 'package:app_health/features/chat/presentation/start_chat.dart';
 import 'package:app_health/features/widgets/app_error_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,15 +22,22 @@ import 'package:app_health/features/doctor_details/presentation/widgets/doctor_d
 import 'package:app_health/features/doctor_details/presentation/widgets/doctor_details_tabs_widget.dart';
 import 'package:app_health/features/doctor_details/presentation/widgets/doctor_reviews_tab_widget.dart';
 import 'package:app_health/utils/feedback/feedback_message.dart';
+import 'package:app_health/features/doctor_details/presentation/widgets/emergency_doctor_profile_view.dart';
+import 'package:app_health/features/emergency_call/presentation/screens/emergency_call_screen.dart';
+import 'package:app_health/features/emergency_doctors/data/models/emergency_doctors_response_model.dart';
 
 class DoctorDetailsScreen extends StatelessWidget {
   final String doctorId;
   final double? consultationFee;
 
+  /// Set when opened from the emergency list; switches to the emergency design.
+  final EmergencyDoctorModel? emergencyDoctor;
+
   const DoctorDetailsScreen({
     super.key,
     required this.doctorId,
     this.consultationFee,
+    this.emergencyDoctor,
   });
 
   static const String routeName = '/doctor-details';
@@ -37,10 +46,15 @@ class DoctorDetailsScreen extends StatelessWidget {
     BuildContext context, {
     required String doctorId,
     double? consultationFee,
+    EmergencyDoctorModel? emergencyDoctor,
   }) {
     context.push(
       routeName,
-      extra: {'doctorId': doctorId, 'consultationFee': consultationFee},
+      extra: {
+        'doctorId': doctorId,
+        'consultationFee': consultationFee,
+        'emergencyDoctor': emergencyDoctor,
+      },
     );
   }
 
@@ -65,6 +79,7 @@ class DoctorDetailsScreen extends StatelessWidget {
       child: DoctorDetailsScreenContent(
         doctorId: doctorId,
         consultationFee: consultationFee,
+        emergencyDoctor: emergencyDoctor,
       ),
     );
   }
@@ -73,11 +88,13 @@ class DoctorDetailsScreen extends StatelessWidget {
 class DoctorDetailsScreenContent extends BaseStatefulScreenWidget {
   final String doctorId;
   final double? consultationFee;
+  final EmergencyDoctorModel? emergencyDoctor;
 
   const DoctorDetailsScreenContent({
     super.key,
     required this.doctorId,
     this.consultationFee,
+    this.emergencyDoctor,
   });
 
   @override
@@ -115,6 +132,23 @@ class _DoctorDetailsScreenContentState
                   FetchDoctorDetailsEvent(doctorId: widget.doctorId),
                 );
               },
+            );
+          }
+
+          final emergencyDoctor = widget.emergencyDoctor;
+          if (state is DoctorDetailsLoadedState && emergencyDoctor != null) {
+            final bloc = context.read<DoctorDetailsBloc>();
+            return EmergencyDoctorProfileView(
+              state: state,
+              emergencyDoctor: emergencyDoctor,
+              onBackTap: () => context.pop(),
+              onFavoriteTap: () => bloc.add(const ToggleDoctorFavoriteEvent()),
+              onTabChanged: (tabIndex) =>
+                  bloc.add(ChangeDoctorDetailsTabEvent(tabIndex: tabIndex)),
+              onStartCall: () => EmergencyCallScreen.open(
+                context: context,
+                doctor: emergencyDoctor,
+              ),
             );
           }
 
@@ -163,6 +197,11 @@ class _DoctorDetailsScreenContentState
                                 // Clinic info & action buttons
                                 DoctorDetailsClinicCardWidget(
                                   doctor: state.doctor,
+                                  onMessageTap: () => startChat(
+                                    context,
+                                    targetType: ChatTargetType.doctor,
+                                    targetId: widget.doctorId,
+                                  ),
                                 ),
                                 SizedBox(height: 20.h),
 

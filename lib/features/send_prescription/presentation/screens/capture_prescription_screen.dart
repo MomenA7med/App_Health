@@ -1,5 +1,6 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:app_health/features/core/presentation/widgets/custom_app_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -270,48 +271,24 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          context.translate(LocalizationKeys.capturePrescription),
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.buttonBlackTextColor,
-          ),
-        ),
-        leading: Padding(
-          padding: EdgeInsets.all(8.r),
-          child: InkWell(
-            onTap: () => Navigator.of(context).maybePop(),
-            borderRadius: BorderRadius.circular(22.r),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderLight, width: 1.0),
-              ),
-              child: Icon(
-                Icons.arrow_back_ios_rounded,
-                size: 18.r,
-                color: AppColors.buttonBlackTextColor,
-              ),
-            ),
-          ),
-        ),
+      appBar: CustomAppBar(
+        showLocation: false,
+        screenTitle: context.translate(LocalizationKeys.capturePrescription),
       ),
       body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-              child: Text(
-                context.translate(LocalizationKeys.prescriptionCaptureHint),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: AppColors.labelSubtitle,
+              padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  context.translate(LocalizationKeys.prescriptionCaptureHint),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    height: 24 / 14,
+                    color: AppColors.labelSubtitle,
+                  ),
                 ),
               ),
             ),
@@ -325,15 +302,11 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
                   child: Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: AppColors.cardBackground,
-                      borderRadius: BorderRadius.circular(24.r),
-                      border: Border.all(
-                        color: AppColors.borderLight,
-                        width: 1.5,
-                      ),
+                      color: AppColors.hospitalSurfaceMuted,
+                      borderRadius: BorderRadius.circular(32.r),
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(22.r),
+                      borderRadius: BorderRadius.circular(32.r),
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
@@ -354,7 +327,7 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
                             )
                           else
                             Container(
-                              color: AppColors.cardBackground,
+                              color: AppColors.hospitalSurfaceMuted,
                               child: Center(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -409,36 +382,14 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
               ),
             ),
 
-            // Camera Controls Row
+            // Camera Controls Row: capture centered, gallery on the left
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 12.h),
+              padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 16.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Open Gallery
-                  InkWell(
-                    onTap: _onOpenGallery,
-                    borderRadius: BorderRadius.circular(24.r),
-                    child: Container(
-                      width: 48.r,
-                      height: 48.r,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppColors.borderLight,
-                          width: 1.0,
-                        ),
-                      ),
-                      padding: EdgeInsets.all(12.r),
-                      child: SvgPicture.asset(
-                        AppAssetPaths.galleryIcon,
-                        colorFilter: const ColorFilter.mode(
-                          AppColors.colorPrimary,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    ),
-                  ),
+                  // Spacer to balance
+                  SizedBox(width: 44.r),
 
                   // Center Big Capture Button
                   GestureDetector(
@@ -466,38 +417,58 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
                                   strokeWidth: 2.5,
                                 ),
                               )
-                            : Icon(
-                                Icons.camera_alt_rounded,
-                                size: 32.r,
-                                color: AppColors.white,
-                              ),
+                            : null,
                       ),
                     ),
                   ),
 
-                  // Spacer to balance
-                  SizedBox(width: 48.r),
+                  // Open Gallery
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _onOpenGallery,
+                    child: Container(
+                      width: 44.r,
+                      height: 44.r,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      padding: EdgeInsets.all(10.r),
+                      child: SvgPicture.asset(
+                        AppAssetPaths.galleryIcon,
+                        colorFilter: const ColorFilter.mode(
+                          AppColors.chatBrandText,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
 
             // Bottom CTA: Continue without prescription
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+            Container(
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                border: Border(top: BorderSide(color: AppColors.cardBorder)),
+              ),
               child: InkWell(
                 onTap: _onContinueWithoutPrescription,
-                borderRadius: BorderRadius.circular(24.r),
+                splashFactory: NoSplash.splashFactory,
+                highlightColor: Colors.transparent,
                 child: Container(
-                  height: 48.h,
+                  height: 64.h,
                   alignment: Alignment.center,
                   child: Text(
                     context.translate(
                       LocalizationKeys.continueWithoutPrescription,
                     ),
                     style: TextStyle(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.colorPrimary,
+                      fontSize: 16.sp,
+                      height: 26 / 16,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.chatBrandText,
                     ),
                   ),
                 ),

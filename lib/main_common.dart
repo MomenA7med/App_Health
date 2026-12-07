@@ -1,4 +1,9 @@
+import 'package:app_health/features/call_push/data/datasources/call_push_service.dart';
+import 'package:app_health/features/call_push/data/datasources/call_push_store.dart';
+import 'package:app_health/features/call_push/data/datasources/call_ringer.dart';
+import 'package:app_health/features/call_push/data/datasources/device_token_api_manager.dart';
 import 'package:app_health/preferences/preferences_manager.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,7 +19,10 @@ import 'package:app_health/my_app.dart';
 import 'package:app_health/utils/bloc_observer/app_bloc_observer.dart';
 import 'package:requests_inspector/requests_inspector.dart';
 
-void mainCommon(BaseFlavorConfig flavorConfig) async {
+void mainCommon(
+  BaseFlavorConfig flavorConfig, {
+  FirebaseOptions? firebaseOptions,
+}) async {
   flavorConfig.setFlavorConfig();
 
   /// to fix Orientation problem
@@ -51,6 +59,24 @@ void mainCommon(BaseFlavorConfig flavorConfig) async {
           // AppRouter.mainNavigatorKey.currentContext?.go(LoginScreen.routeName);
         },
       ),
+    );
+
+    final CallPushStore callPushStore = CallPushStore(
+      GetIt.I<LocalStorageManager>(),
+    );
+    GetIt.I.registerLazySingleton<BaseCallRinger>(
+      () => CallKitRinger(callPushStore),
+    );
+    GetIt.I.registerLazySingleton<CallPushService>(
+      () => CallPushService(
+        store: callPushStore,
+        ringer: GetIt.I<BaseCallRinger>(),
+        apiManager: DeviceTokenApiManager(GetIt.I<DioApiManager>()),
+      ),
+    );
+    await GetIt.I<CallPushService>().start(
+      baseUrl: AppConfigUtils.baseUrl,
+      firebaseOptions: firebaseOptions,
     );
 
     if (AppConfigUtils.showBlocLog) {

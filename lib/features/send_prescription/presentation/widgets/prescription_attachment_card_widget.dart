@@ -84,59 +84,12 @@ class PrescriptionAttachmentCardWidget extends StatelessWidget {
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderLight, width: 1.0),
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(color: AppColors.cardBorder),
       ),
       child: Row(
         children: [
-          // Remove button
-          InkWell(
-            onTap: onRemove,
-            borderRadius: BorderRadius.circular(18.r),
-            child: Container(
-              width: 36.r,
-              height: 36.r,
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderLight, width: 1.0),
-              ),
-              child: Icon(
-                Icons.close_rounded,
-                size: 18.r,
-                color: AppColors.textBody,
-              ),
-            ),
-          ),
-          SizedBox(width: 12.w),
-
-          // Attachment Text Info
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.translate(LocalizationKeys.attachedPrescription),
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.buttonBlackTextColor,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  '$countLabel · ${context.translate(LocalizationKeys.readyToSend)}',
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    color: AppColors.labelSubtitle,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: 12.w),
-
-          // Prescription Thumbnail(s) / Preview
+          // Prescription thumbnail(s) (right in RTL)
           if (count > 1)
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -150,9 +103,56 @@ class PrescriptionAttachmentCardWidget extends StatelessWidget {
             _buildSingleThumbnail(
               effectiveImages.isNotEmpty ? effectiveImages.first : (imagePath ?? ''),
             ),
+          SizedBox(width: 12.w),
+
+          // Attachment text info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.translate(LocalizationKeys.attachedPrescription),
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    height: 26 / 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.hospitalTextPrimary,
+                  ),
+                ),
+                Text(
+                  '$countLabel · ${context.translate(LocalizationKeys.readyToSend)}',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    height: 20 / 12,
+                    color: AppColors.labelSubtitle,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: 12.w),
+
+          // Remove button (left in RTL)
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onRemove,
+            child: Container(
+              width: 36.r,
+              height: 36.r,
+              decoration: BoxDecoration(
+                color: AppColors.cardBackground,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.cardBorder),
+              ),
+              child: Icon(
+                Icons.close_rounded,
+                size: 20.r,
+                color: AppColors.chatBrandText,
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 }
-

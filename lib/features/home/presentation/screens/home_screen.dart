@@ -63,7 +63,7 @@ class HomeScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Text(
-                        '3 ${context.translate(LocalizationKeys.healthServices)}',
+                        '4 ${context.translate(LocalizationKeys.healthServices)}',
                         style: TextStyle(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.bold,
@@ -98,7 +98,7 @@ class HomeScreen extends StatelessWidget {
                       iconBackgroundColor: AppColors.colorSecondary,
                       accentColor: AppColors.colorPrimary,
                       onTap: () {
-                        EmergencySpecialtiesScreen.open(context: context);
+                        MedicalSpecialtiesScreen.open(context: context);
                       },
                     ),
                     SizedBox(height: 14.h),
@@ -139,6 +139,25 @@ class HomeScreen extends StatelessWidget {
                       accentColor: AppColors.colorPrimary,
                       onTap: () {
                         PharmaciesListScreen.open(context: context);
+                      },
+                    ),
+                    SizedBox(height: 14.h),
+
+                    HomeCategoryCardWidget(
+                      title: context.translate(LocalizationKeys.emergency),
+                      description: context.translate(
+                        LocalizationKeys.emergency,
+                      ),
+                      badge: context.translate(LocalizationKeys.doctors),
+                      icon: Icon(
+                        Icons.medical_services_rounded,
+                        size: 28.r,
+                        color: AppColors.colorPrimary,
+                      ),
+                      iconBackgroundColor: AppColors.colorSecondary,
+                      accentColor: AppColors.colorPrimary,
+                      onTap: () {
+                        EmergencySpecialtiesScreen.open(context: context);
                       },
                     ),
                   ],

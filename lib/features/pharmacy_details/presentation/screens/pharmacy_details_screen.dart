@@ -1,3 +1,5 @@
+import 'package:app_health/features/chat/data/models/chat_enums.dart';
+import 'package:app_health/features/chat/presentation/start_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -88,14 +90,6 @@ class _PharmacyDetailsScreenContentState
     }
   }
 
-  void _sendMessage(String? phone) async {
-    if (phone == null || phone.trim().isEmpty) return;
-    final Uri uri = Uri(scheme: 'sms', path: phone.trim());
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
-  }
-
   @override
   Widget baseScreenBuild(BuildContext context) {
     return Scaffold(
@@ -153,7 +147,11 @@ class _PharmacyDetailsScreenContentState
                                 .add(const TogglePharmacyFavoriteEvent());
                           },
                           onCallTap: () => _makePhoneCall(pharmacy.phone),
-                          onMessageTap: () => _sendMessage(pharmacy.phone),
+                          onMessageTap: () => startChat(
+                            context,
+                            targetType: ChatTargetType.pharmacy,
+                            targetId: pharmacy.id,
+                          ),
                           onTabSelected: (tab) {
                             context
                                 .read<PharmacyDetailsBloc>()
@@ -178,31 +176,37 @@ class _PharmacyDetailsScreenContentState
                   ),
                 ),
 
-                // Sticky Bottom CTA: Send Prescription ("إرسال روشتة")
+                // Sticky bottom CTA: Send Prescription ("إرسال روشتة")
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: AppColors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        offset: const Offset(0, -2),
-                        blurRadius: 8,
-                      ),
-                    ],
+                    border: Border(
+                      top: BorderSide(color: AppColors.cardBorder),
+                    ),
                   ),
                   child: SafeArea(
                     top: false,
-                    child: AppElevatedButton.withTitle(
-                      title: context.translate(LocalizationKeys.sendPrescription),
-                      textColor: AppColors.buttonWhiteTextColor,
-                      color: AppColors.colorPrimary,
-                      onPressed: () {
-                        CapturePrescriptionScreen.open(
-                          context,
-                          preselectedPharmacyId: pharmacy.id,
-                        );
-                      },
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(20.w, 13.h, 20.w, 12.h),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 48.h,
+                        child: AppElevatedButton.withTitle(
+                          title: context
+                              .translate(LocalizationKeys.sendPrescription),
+                          textColor: AppColors.buttonWhiteTextColor,
+                          color: AppColors.colorPrimary,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w500,
+                          shape: const StadiumBorder(),
+                          onPressed: () {
+                            CapturePrescriptionScreen.open(
+                              context,
+                              preselectedPharmacyId: pharmacy.id,
+                            );
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),

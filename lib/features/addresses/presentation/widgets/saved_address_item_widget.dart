@@ -66,14 +66,11 @@ class SavedAddressItemWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.colorSecondary.withValues(alpha: 0.3)
-              : AppColors.tabBackground,
+              ? AppColors.colorSecondary
+              : AppColors.cardBackground,
           borderRadius: BorderRadius.circular(24.r),
           border: Border.all(
-            color: isSelected
-                ? AppColors.colorPrimary
-                : AppColors.borderSubtle,
-            width: isSelected ? 1.5 : 1.0,
+            color: isSelected ? AppColors.colorPrimary : AppColors.cardBorder,
           ),
         ),
         child: Row(
@@ -84,15 +81,15 @@ class SavedAddressItemWidget extends StatelessWidget {
               height: 36.r,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.chipSelectedBg,
+                color: AppColors.hospitalBrandTint,
               ),
               alignment: Alignment.center,
               child: Icon(
                 _isHomeAddress()
                     ? Icons.home_outlined
                     : Icons.location_on_outlined,
-                size: 20.r,
-                color: AppColors.colorPrimary,
+                size: 24.r,
+                color: AppColors.hospitalTextPrimary,
               ),
             ),
             SizedBox(width: 12.w),
@@ -108,21 +105,21 @@ class SavedAddressItemWidget extends StatelessWidget {
                         ? address.addressName
                         : context.translate(LocalizationKeys.savedAddress),
                     style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textDark,
+                      fontSize: 16.sp,
+                      height: 26 / 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.hospitalTextPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (subtitle.isNotEmpty) ...[
-                    SizedBox(height: 2.h),
                     Text(
                       subtitle,
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: AppColors.textBody,
-                        fontWeight: FontWeight.w400,
+                        height: 20 / 12,
+                        color: AppColors.labelSubtitle,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -138,8 +135,9 @@ class SavedAddressItemWidget extends StatelessWidget {
               context.translate(LocalizationKeys.selectAction),
               style: TextStyle(
                 fontSize: 12.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textSecondaryColor,
+                height: 20 / 12,
+                fontWeight: FontWeight.w500,
+                color: AppColors.chatBrandText,
               ),
             ),
           ],

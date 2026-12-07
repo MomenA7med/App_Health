@@ -143,8 +143,8 @@ class _HospitalListFilterScreenState
 
       final govResponse = results[0] as GovernoratesResponseModel;
       final insResponse = results[1] as InsuranceCompaniesResponseModel;
-      final specEither = results[2]
-          as Either<ErrorApiModel, MedicalSpecialtiesResponseModel>;
+      final specEither =
+          results[2] as Either<ErrorApiModel, MedicalSpecialtiesResponseModel>;
 
       setState(() {
         if (govResponse.data.isNotEmpty) {
@@ -185,22 +185,19 @@ class _HospitalListFilterScreenState
           }
         }
 
-        specEither.fold(
-          (_) {},
-          (specResponse) {
-            if (specResponse.data.isNotEmpty) {
-              _specialties = specResponse.data;
-              if (_selectedSpecialtyId != null) {
-                final matchSpec = _specialties.where(
-                  (s) => s.id == _selectedSpecialtyId,
-                );
-                if (matchSpec.isNotEmpty) {
-                  _selectedSpecialty = matchSpec.first.getName(context);
-                }
+        specEither.fold((_) {}, (specResponse) {
+          if (specResponse.data.isNotEmpty) {
+            _specialties = specResponse.data;
+            if (_selectedSpecialtyId != null) {
+              final matchSpec = _specialties.where(
+                (s) => s.id == _selectedSpecialtyId,
+              );
+              if (matchSpec.isNotEmpty) {
+                _selectedSpecialty = matchSpec.first.getName(context);
               }
             }
-          },
-        );
+          }
+        });
       });
     } catch (_) {}
   }
@@ -311,8 +308,9 @@ class _HospitalListFilterScreenState
                             ),
                             style: TextStyle(
                               fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textDark,
+                              height: 30 / 18,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.hospitalTextPrimary,
                             ),
                           ),
                         ),
@@ -327,8 +325,9 @@ class _HospitalListFilterScreenState
                             context.translate(LocalizationKeys.clearAll),
                             style: TextStyle(
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.colorPrimary,
+                              height: 24 / 14,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.chatBrandText,
                             ),
                           ),
                         ),
@@ -393,8 +392,9 @@ class _HospitalListFilterScreenState
                       context.translate(LocalizationKeys.healthInsurance),
                       style: TextStyle(
                         fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                        height: 26 / 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.hospitalTextPrimary,
                       ),
                     ),
                     SizedBox(height: 12.h),
@@ -407,22 +407,23 @@ class _HospitalListFilterScreenState
 
             // Bottom Apply Button
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-              decoration: BoxDecoration(
+              padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
+              decoration: const BoxDecoration(
                 color: AppColors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    offset: const Offset(0, -2),
-                    blurRadius: 8,
-                  ),
-                ],
+                border: Border(top: BorderSide(color: AppColors.cardBorder)),
               ),
-              child: AppElevatedButton.withTitle(
-                title: context.translate(LocalizationKeys.showResults),
-                textColor: AppColors.buttonWhiteTextColor,
-                color: AppColors.colorPrimary,
-                onPressed: _applyFilters,
+              child: SizedBox(
+                width: double.infinity,
+                //height: 48.h,
+                child: AppElevatedButton.withTitle(
+                  title: context.translate(LocalizationKeys.showResults),
+                  textColor: AppColors.buttonWhiteTextColor,
+                  color: AppColors.colorPrimary,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w500,
+                  shape: const StadiumBorder(),
+                  onPressed: _applyFilters,
+                ),
               ),
             ),
           ],
@@ -456,8 +457,7 @@ class _HospitalListFilterScreenState
           value: company.id,
           child: Row(
             children: [
-              if (company.logoUrl != null &&
-                  company.logoUrl!.isNotEmpty) ...[
+              if (company.logoUrl != null && company.logoUrl!.isNotEmpty) ...[
                 ClipRRect(
                   borderRadius: BorderRadius.circular(6.r),
                   child: SizedBox(

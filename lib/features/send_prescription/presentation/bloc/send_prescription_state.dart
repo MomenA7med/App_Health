@@ -52,6 +52,8 @@ class SendPrescriptionState extends Equatable {
 
   bool get canSubmit {
     if (selectedPharmacies.isEmpty) return false;
+    // Without a prescription image the written order details are required.
+    if (isWithoutPrescription && orderDetails.trim().isEmpty) return false;
     if (locationStrategy == 1 && selectedSavedAddress == null) return false;
     if (locationStrategy == 0 &&
         (selectedGovernorate == null || selectedArea == null)) {

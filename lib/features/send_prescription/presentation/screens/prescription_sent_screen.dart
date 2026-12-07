@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:app_health/features/core/presentation/widgets/custom_app_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:app_health/core/widgets/base_stateless_widget.dart';
@@ -45,36 +46,9 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          context.translate(LocalizationKeys.sendOrder),
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.buttonBlackTextColor,
-          ),
-        ),
-        leading: Padding(
-          padding: EdgeInsets.all(8.r),
-          child: InkWell(
-            onTap: () => Navigator.of(context).maybePop(),
-            borderRadius: BorderRadius.circular(22.r),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderLight, width: 1.0),
-              ),
-              child: Icon(
-                Icons.arrow_back_ios_rounded,
-                size: 18.r,
-                color: AppColors.buttonBlackTextColor,
-              ),
-            ),
-          ),
-        ),
+      appBar: CustomAppBar(
+        showLocation: false,
+        screenTitle: context.translate(LocalizationKeys.sendOrder),
       ),
       body: SafeArea(
         child: Column(
@@ -90,13 +64,13 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                       width: 88.r,
                       height: 88.r,
                       decoration: const BoxDecoration(
-                        color: AppColors.colorSecondary,
+                        color: AppColors.hospitalBrandTint,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.check_rounded,
                         size: 46.r,
-                        color: AppColors.colorPrimary,
+                        color: AppColors.chatBrandText,
                       ),
                     ),
                     SizedBox(height: 20.h),
@@ -108,26 +82,27 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                       ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 22.sp,
+                        fontSize: 28.sp,
+                        height: 44 / 28,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.buttonBlackTextColor,
+                        color: AppColors.hospitalTextPrimary,
                       ),
                     ),
                     SizedBox(height: 8.h),
 
                     // Subtitle
-                    Text(
+                    SizedBox(width: double.infinity, child: Text(
                       context.translate(
                         LocalizationKeys.waitingPharmaciesResponse,
                       ),
-                      textAlign: TextAlign.center,
+                      textAlign: TextAlign.start,
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 16.sp,
+                        height: 28 / 16,
                         color: AppColors.labelSubtitle,
-                        height: 1.5,
                       ),
-                    ),
-                    SizedBox(height: 28.h),
+                    )),
+                    SizedBox(height: 24.h),
 
                     // Recipient Pharmacies Summary Card
                     Container(
@@ -135,11 +110,8 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                       padding: EdgeInsets.all(16.r),
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          color: AppColors.borderLight,
-                          width: 1.0,
-                        ),
+                        borderRadius: BorderRadius.circular(24.r),
+                        border: Border.all(color: AppColors.cardBorder),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,12 +119,13 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                           Text(
                             _getSentSummaryTitle(context, pharmacies.length),
                             style: TextStyle(
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.buttonBlackTextColor,
+                              fontSize: 18.sp,
+                              height: 30 / 18,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.hospitalTextPrimary,
                             ),
                           ),
-                          SizedBox(height: 14.h),
+                          SizedBox(height: 12.h),
                           ListView.separated(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
@@ -169,9 +142,9 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                                     child: Text(
                                       item.displayName,
                                       style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.buttonBlackTextColor,
+                                        fontSize: 16.sp,
+                                        height: 26 / 16,
+                                        color: AppColors.hospitalTextPrimary,
                                       ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -180,21 +153,22 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                                   SizedBox(width: 8.w),
                                   Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 10.w,
+                                      horizontal: 12.w,
                                       vertical: 4.h,
                                     ),
                                     decoration: BoxDecoration(
                                       color: AppColors.pendingWarningBg,
                                       borderRadius:
-                                          BorderRadius.circular(16.r),
+                                          BorderRadius.circular(999),
                                     ),
                                     child: Text(
                                       context.translate(
                                         LocalizationKeys.waitingForReply,
                                       ),
                                       style: TextStyle(
-                                        fontSize: 11.sp,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 12.sp,
+                                        height: 20 / 12,
+                                        fontWeight: FontWeight.w500,
                                         color: AppColors.pendingWarningText,
                                       ),
                                     ),
@@ -218,11 +192,8 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.white,
-                          borderRadius: BorderRadius.circular(20.r),
-                          border: Border.all(
-                            color: AppColors.borderLight,
-                            width: 1.0,
-                          ),
+                          borderRadius: BorderRadius.circular(24.r),
+                          border: Border.all(color: AppColors.cardBorder),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -239,9 +210,10 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                             Text(
                               order.orderNumber,
                               style: TextStyle(
-                                fontSize: 15.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.colorPrimary,
+                                fontSize: 14.sp,
+                                height: 24 / 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.chatBrandText,
                               ),
                             ),
                           ],
@@ -253,18 +225,20 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
             ),
 
             // Bottom CTA: Back to Pharmacies
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+            Container(
+              padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                border: Border(top: BorderSide(color: AppColors.cardBorder)),
+              ),
               child: SizedBox(
                 width: double.infinity,
-                height: 50.h,
+                height: 48.h,
                 child: AppElevatedButton.withTitle(
                   title: context.translate(LocalizationKeys.backToPharmacies),
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(25.r),
-                  ),
+                  fontWeight: FontWeight.w500,
+                  shape: const StadiumBorder(),
                   color: AppColors.colorPrimary,
                   textColor: AppColors.buttonWhiteTextColor,
                   onPressed: () {

@@ -1,3 +1,5 @@
+import 'package:app_health/features/chat/data/models/chat_enums.dart';
+import 'package:app_health/features/chat/presentation/start_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -85,14 +87,6 @@ class _HospitalDetailsScreenContentState
     }
   }
 
-  void _sendMessage(String? phone) async {
-    if (phone == null || phone.trim().isEmpty) return;
-    final Uri uri = Uri(scheme: 'sms', path: phone.trim());
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
-  }
-
   @override
   Widget baseScreenBuild(BuildContext context) {
     return Scaffold(
@@ -147,7 +141,11 @@ class _HospitalDetailsScreenContentState
                           .add(const ToggleHospitalFavoriteEvent());
                     },
                     onCallTap: () => _makePhoneCall(hospital.phone),
-                    onMessageTap: () => _sendMessage(hospital.phone),
+                    onMessageTap: () => startChat(
+                      context,
+                      targetType: ChatTargetType.hospital,
+                      targetId: hospital.id,
+                    ),
                     onTabSelected: (tab) {
                       context
                           .read<HospitalDetailsBloc>()

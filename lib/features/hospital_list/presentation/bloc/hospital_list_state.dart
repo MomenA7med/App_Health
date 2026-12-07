@@ -61,4 +61,3 @@ class NoMoreHospitalDataToLoadState extends HospitalListsState {
 
 // Aliases for compatibility
 typedef HospitalListState = HospitalListsState;
-

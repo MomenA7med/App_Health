@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "513998123148",
+    "project_id": "via-health",
+    "storage_bucket": "via-health.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:513998123148:android:8859fc58c5b66f4a9c0ba9",
+        "android_client_info": {
+          "package_name": "xyz.bs.app_health.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQUcbxYbhqzhIosec8JBmn3eLNtCFmPyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

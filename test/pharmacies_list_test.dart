@@ -59,6 +59,7 @@ class _FakePharmacyLocalizations extends AppLocalizations {
     LocalizationKeys.filter: 'فلترة',
     LocalizationKeys.clearAll: 'مسح الكل',
     LocalizationKeys.showResults: 'عرض النتائج',
+    LocalizationKeys.applySorting: 'تطبيق الترتيب',
     LocalizationKeys.searchLocation: 'موقع البحث',
     LocalizationKeys.locationMethod: 'طريقة تحديد الموقع',
     LocalizationKeys.savedAddress: 'عنوان محفوظ',
@@ -437,7 +438,7 @@ void main() {
       await tester.tap(find.text('الأقرب إليك'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('عرض النتائج'));
+      await tester.tap(find.text('تطبيق الترتيب'));
       await tester.pumpAndSettle();
 
       expect(selected, PharmacySortOption.nearest);

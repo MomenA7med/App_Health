@@ -20,4 +20,10 @@ abstract final class AppAssetPaths {
   static const locationIcon = "assets/icons/location_ic.svg";
   static const phoneIcon = "assets/icons/phone.svg";
   static const messageIcon = "assets/icons/message.svg";
+  static const doubleCheckIcon = "assets/icons/chat_double_check_ic.svg";
+  static const emptyConversations = "assets/images/empty_conversations.svg";
+  static const videoIcon = "assets/icons/video_ic.svg";
+
+  static const emergencyDoctorPattern =
+      "assets/images/emergency_doctor_pattern.png";
 }

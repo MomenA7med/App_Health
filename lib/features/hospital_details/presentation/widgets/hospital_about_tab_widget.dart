@@ -8,29 +8,35 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class HospitalAboutTabWidget extends StatelessWidget {
   final HospitalProfileModel hospital;
 
-  const HospitalAboutTabWidget({
-    super.key,
-    required this.hospital,
-  });
+  const HospitalAboutTabWidget({super.key, required this.hospital});
+
+  Widget _title(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 16.sp,
+        height: 26 / 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.hospitalTextPrimary,
+      ),
+    );
+  }
+
+  Widget _divider() {
+    return Container(height: 1, color: AppColors.cardBorder);
+  }
 
   @override
   Widget build(BuildContext context) {
     final services = hospital.services;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 32.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section 1: "نبذة عن المستشفى"
-          Text(
-            context.translate(LocalizationKeys.aboutTheHospital),
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.buttonBlackTextColor,
-            ),
-          ),
+          // نبذة عن المستشفى
+          _title(context.translate(LocalizationKeys.aboutTheHospital)),
           SizedBox(height: 8.h),
           Text(
             hospital.aboutText.isNotEmpty
@@ -38,148 +44,124 @@ class HospitalAboutTabWidget extends StatelessWidget {
                 : context.translate(LocalizationKeys.aboutTheHospital),
             style: TextStyle(
               fontSize: 14.sp,
-              height: 1.6,
-              color: AppColors.textBody,
+              height: 24 / 14,
+              color: AppColors.labelSubtitle,
             ),
           ),
-          SizedBox(height: 18.h),
+          SizedBox(height: 16.h),
+          _divider(),
+          SizedBox(height: 16.h),
 
-          const Divider(color: AppColors.borderLight, thickness: 1),
-          SizedBox(height: 18.h),
-
-          // Section 2: "مواعيد العمل"
-          Text(
-            context.translate(LocalizationKeys.workingHours),
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.buttonBlackTextColor,
-            ),
-          ),
-          SizedBox(height: 12.h),
-
+          // مواعيد العمل
+          _title(context.translate(LocalizationKeys.workingHours)),
+          SizedBox(height: 8.h),
           Container(
-            padding: EdgeInsets.all(14.r),
+            width: double.infinity,
+            padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(
-                color: AppColors.borderLight,
-                width: 1.0,
-              ),
+              color: AppColors.hospitalHoursBg,
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: AppColors.hospitalHoursBorder),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.translate(LocalizationKeys.receptionAndEmergency),
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.buttonBlackTextColor,
-                        ),
-                      ),
+                Expanded(
+                  child: Text(
+                    context.translate(LocalizationKeys.receptionAndEmergency),
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      height: 24 / 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.hospitalHoursTitle,
                     ),
-                    SizedBox(width: 8.w),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.colorSecondary.withValues(alpha: 0.35),
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: Text(
-                        hospital.workingHoursStatus.isNotEmpty
-                            ? hospital.workingHoursStatus
-                            : context.translate(LocalizationKeys.available24Hours),
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.colorPrimary,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-                SizedBox(height: 8.h),
-                Text(
-                  context.translate(LocalizationKeys.clinicsHoursVaryBySpecialty),
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    color: AppColors.textSecondary,
+                SizedBox(width: 8.w),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 4.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.hospitalOpenBadgeBg,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: Text(
+                    hospital.workingHoursStatus.isNotEmpty
+                        ? hospital.workingHoursStatus
+                        : context.translate(LocalizationKeys.available24Hours),
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      height: 20 / 12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.hospitalOpenBadgeText,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 18.h),
-
-          const Divider(color: AppColors.borderLight, thickness: 1),
-          SizedBox(height: 18.h),
-
-          // Section 3: "الخدمات والمرافق"
+          SizedBox(height: 8.h),
           Text(
-            context.translate(LocalizationKeys.servicesAndFacilities),
+            context.translate(LocalizationKeys.clinicsHoursVaryBySpecialty),
             style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.buttonBlackTextColor,
+              fontSize: 12.sp,
+              height: 20 / 12,
+              color: AppColors.hospitalHoursNote,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 16.h),
+          _divider(),
+          SizedBox(height: 16.h),
 
+          // الخدمات والمرافق
+          _title(context.translate(LocalizationKeys.servicesAndFacilities)),
+          SizedBox(height: 8.h),
           if (services.isNotEmpty)
             GridView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: services.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 10.w,
-                mainAxisSpacing: 10.h,
-                childAspectRatio: 2.8,
+                mainAxisSpacing: 8.h,
+                mainAxisExtent: 40.h,
               ),
               itemBuilder: (context, index) {
-                final service = services[index];
                 return Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 8.h,
+                    horizontal: 10.w,
+                    vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: AppColors.borderLight,
-                      width: 1.0,
-                    ),
+                    color: AppColors.hospitalFacilityBg,
+                    borderRadius: BorderRadius.circular(11.r),
+                    border: Border.all(color: AppColors.hospitalFacilityBorder),
                   ),
                   child: Row(
                     children: [
                       Container(
-                        width: 7.r,
-                        height: 7.r,
+                        width: 8.r,
+                        height: 8.r,
                         decoration: const BoxDecoration(
                           color: AppColors.colorPrimary,
                           shape: BoxShape.circle,
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: 7.w),
                       Expanded(
                         child: Text(
-                          service.getName(context),
+                          services[index].getName(context),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.buttonBlackTextColor,
+                            fontSize: 12.sp,
+                            height: 20 / 12,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.hospitalFacilityText,
                           ),
                         ),
                       ),
@@ -191,12 +173,8 @@ class HospitalAboutTabWidget extends StatelessWidget {
           else
             Text(
               context.translate(LocalizationKeys.servicesAndFacilities),
-              style: TextStyle(
-                fontSize: 13.sp,
-                color: AppColors.textSecondary,
-              ),
+              style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
             ),
-          SizedBox(height: 32.h),
         ],
       ),
     );

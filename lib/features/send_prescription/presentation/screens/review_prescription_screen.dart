@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:app_health/features/core/presentation/widgets/custom_app_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -164,40 +165,53 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
     );
   }
 
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        height: 44.h,
+        padding: EdgeInsets.symmetric(horizontal: 12.w),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.cardBorder),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 24.r, color: AppColors.chatBrandText),
+            SizedBox(width: 6.w),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  height: 24 / 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.chatBrandText,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          context.translate(LocalizationKeys.reviewPrescription),
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.buttonBlackTextColor,
-          ),
-        ),
-        leading: Padding(
-          padding: EdgeInsets.all(8.r),
-          child: InkWell(
-            onTap: () => Navigator.of(context).maybePop(),
-            borderRadius: BorderRadius.circular(22.r),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderLight, width: 1.0),
-              ),
-              child: Icon(
-                Icons.arrow_back_ios_rounded,
-                size: 18.r,
-                color: AppColors.buttonBlackTextColor,
-              ),
-            ),
-          ),
-        ),
+      appBar: CustomAppBar(
+        showLocation: false,
+        screenTitle: context.translate(LocalizationKeys.reviewPrescription),
       ),
       body: SafeArea(
         child: Column(
@@ -214,8 +228,9 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
                       ),
                       style: TextStyle(
                         fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.buttonBlackTextColor,
+                        height: 26 / 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.hospitalTextPrimary,
                       ),
                     ),
                     SizedBox(height: 16.h),
@@ -223,14 +238,10 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
                     // Document Preview Card
                     Container(
                       width: double.infinity,
-                      height: 380.h,
+                      height: 420.h,
                       decoration: BoxDecoration(
-                        color: AppColors.cardBackground,
+                        color: AppColors.hospitalSurfaceMuted,
                         borderRadius: BorderRadius.circular(24.r),
-                        border: Border.all(
-                          color: AppColors.borderLight,
-                          width: 1.0,
-                        ),
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(24.r),
@@ -298,108 +309,39 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
                       children: [
                         Icon(
                           Icons.image_outlined,
-                          size: 20.r,
-                          color: AppColors.labelSubtitle,
+                          size: 24.r,
+                          color: AppColors.chatBrandText,
                         ),
                         SizedBox(width: 8.w),
                         Text(
                           _getImageCountText(context),
                           style: TextStyle(
                             fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
+                            height: 24 / 14,
                             color: AppColors.labelSubtitle,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 20.h),
+                    SizedBox(height: 16.h),
 
-                    // Actions: Retake & Add photo
+                    // Actions: Add photo (right in RTL) & Retake
                     Row(
                       children: [
                         Expanded(
-                          child: InkWell(
-                            onTap: _onRetake,
-                            borderRadius: BorderRadius.circular(24.r),
-                            child: Container(
-                              height: 48.h,
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                borderRadius: BorderRadius.circular(24.r),
-                                border: Border.all(
-                                  color: AppColors.borderLight,
-                                  width: 1.0,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.camera_alt_outlined,
-                                    size: 19.r,
-                                    color: AppColors.colorPrimary,
-                                  ),
-                                  SizedBox(width: 8.w),
-                                  Flexible(
-                                    child: Text(
-                                      context.translate(
-                                        LocalizationKeys.retakePhoto,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.colorPrimary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          child: _buildActionButton(
+                            icon: Icons.add_rounded,
+                            label: context.translate(LocalizationKeys.addPhoto),
+                            onTap: _onAddPhoto,
                           ),
                         ),
                         SizedBox(width: 12.w),
                         Expanded(
-                          child: InkWell(
-                            onTap: _onAddPhoto,
-                            borderRadius: BorderRadius.circular(24.r),
-                            child: Container(
-                              height: 48.h,
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                borderRadius: BorderRadius.circular(24.r),
-                                border: Border.all(
-                                  color: AppColors.borderLight,
-                                  width: 1.0,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.add_photo_alternate_outlined,
-                                    size: 19.r,
-                                    color: AppColors.colorPrimary,
-                                  ),
-                                  SizedBox(width: 8.w),
-                                  Flexible(
-                                    child: Text(
-                                      context.translate(
-                                        LocalizationKeys.addPhoto,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.colorPrimary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          child: _buildActionButton(
+                            icon: Icons.camera_alt_outlined,
+                            label:
+                                context.translate(LocalizationKeys.retakePhoto),
+                            onTap: _onRetake,
                           ),
                         ),
                       ],
@@ -410,18 +352,20 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
             ),
 
             // Bottom CTA: Continue
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+            Container(
+              padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                border: Border(top: BorderSide(color: AppColors.cardBorder)),
+              ),
               child: SizedBox(
                 width: double.infinity,
-                height: 50.h,
+                height: 48.h,
                 child: AppElevatedButton.withTitle(
                   title: context.translate(LocalizationKeys.continueAction),
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(25.r),
-                  ),
+                  fontWeight: FontWeight.w500,
+                  shape: const StadiumBorder(),
                   color: AppColors.colorPrimary,
                   textColor: AppColors.buttonWhiteTextColor,
                   onPressed: () {

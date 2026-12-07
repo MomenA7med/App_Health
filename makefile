@@ -44,13 +44,15 @@ update_launcher_icon:
 
 #  Make Firebase config with FlutterFire
 configure_firebase_development:
-	 flutterfire configure  --project=app_health-dev --out=lib/development_firebase_options.dart --android-app-id= xyz.bs.app_health.dev --ios-bundle-id= xyz.bs.app_health.dev
+	 for config in Debug-development Release-development Profile-development; do \
+		flutterfire configure --project=via-health --out=lib/development_firebase_options.dart --platforms=android,ios --android-package-name=xyz.bs.app_health.dev --ios-bundle-id=xyz.bs.apphealth.dev --android-out=android/app/src/development/google-services.json --ios-build-config=$$config --ios-out=ios/flavors/development/GoogleService-Info.plist --yes --overwrite-firebase-options || exit 1; \
+	 done
 configure_firebase_qc:
-	 flutterfire configure --project=app_health-qc --out=lib/qc_firebase_options.dart --android-app-id= xyz.bs.app_health.qc --ios-bundle-id= xyz.bs.app_health.qc
+	 flutterfire configure --project=via-health --out=lib/qc_firebase_options.dart --android-app-id= xyz.bs.app_health.qc --ios-bundle-id= xyz.bs.app_health.qc
 configure_firebase_staging:
-	 flutterfire configure --project=app_health-staging --out=lib/staging_firebase_options.dart --android-app-id= xyz.bs.app_health.staging --ios-bundle-id= xyz.bs.app_health.staging
+	 flutterfire configure --project=via-health --out=lib/staging_firebase_options.dart --android-app-id= xyz.bs.app_health.staging --ios-bundle-id= xyz.bs.app_health.staging
 configure_firebase_production:
-	 flutterfire configure --project=hh-jawaher-unified-platform --out=lib/production_firebase_options.dart --android-app-id= xyz.bs.app_health --ios-bundle-id= xyz.bs.app_health
+	 flutterfire configure --project=via-health --out=lib/production_firebase_options.dart --android-app-id= xyz.bs.app_health --ios-bundle-id= xyz.bs.app_health
 
 
 #  Make keystore files

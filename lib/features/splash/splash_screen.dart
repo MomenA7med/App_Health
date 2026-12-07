@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_health/features/doctor_calls/presentation/screens/doctor_home_screen.dart';
 import 'package:app_health/features/home/presentation/screens/home_screen.dart';
 import 'package:app_health/features/login/presentation/screen/login_screen.dart';
 import 'package:flutter/material.dart';
@@ -72,7 +73,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (isLoggedIn) {
       GetIt.I<UserMangers>().fetchUserInfoFromLocal();
-      return _openHomeScreen();
+      final bool isDoctor = await localStorageManager.isDoctor();
+      if (!mounted) return;
+      return isDoctor ? _openDoctorHomeScreen() : _openHomeScreen();
     } else {
       return _openLoginScreen();
     }
@@ -80,6 +83,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _openLoginScreen() async {
     LoginScreen.open(context: context);
+  }
+
+  Future<void> _openDoctorHomeScreen() async {
+    DoctorHomeScreen.open(context: context);
   }
 
   Future<void> _openHomeScreen() async {

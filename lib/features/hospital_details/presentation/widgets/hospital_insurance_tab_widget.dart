@@ -17,7 +17,7 @@ class HospitalInsuranceTabWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 32.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -26,11 +26,12 @@ class HospitalInsuranceTabWidget extends StatelessWidget {
             context.translate(LocalizationKeys.acceptedInsuranceCompanies),
             style: TextStyle(
               fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.buttonBlackTextColor,
+              height: 26 / 16,
+              fontWeight: FontWeight.w600,
+              color: AppColors.hospitalTextPrimary,
             ),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
 
           if (insuranceCompanies.isEmpty)
             Container(
@@ -55,13 +56,10 @@ class HospitalInsuranceTabWidget extends StatelessWidget {
                 final logo = company.logoUrl?.trim();
 
                 return Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 14.h,
-                  ),
+                  padding: EdgeInsets.all(8.r),
                   decoration: BoxDecoration(
                     color: AppColors.cardBackground,
-                    borderRadius: BorderRadius.circular(16.r),
+                    borderRadius: BorderRadius.circular(24.r),
                     border: Border.all(
                       color: AppColors.borderLight,
                       width: 1.0,
@@ -69,7 +67,30 @@ class HospitalInsuranceTabWidget extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
+                      // Logo Container
+                      Container(
+                        width: 64.r,
+                        height: 64.r,
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12.r),
+                          child: logo != null && logo.isNotEmpty
+                              ? CachedNetworkImage(
+                                  imageUrl: logo,
+                                  fit: BoxFit.contain,
+                                  placeholder: (_, __) =>
+                                      _buildLogoFallback(company.nameAr),
+                                  errorWidget: (_, __, ___) =>
+                                      _buildLogoFallback(company.nameAr),
+                                )
+                              : _buildLogoFallback(company.nameAr),
+                        ),
+                      ),
                       // Text Info (Arabic & English name)
+                      SizedBox(width: 12.w),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,46 +99,23 @@ class HospitalInsuranceTabWidget extends StatelessWidget {
                               company.nameAr,
                               style: TextStyle(
                                 fontSize: 16.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.buttonBlackTextColor,
+                                height: 26 / 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.hospitalTextPrimary,
                               ),
                             ),
                             if (company.nameEn.isNotEmpty) ...[
-                              SizedBox(height: 2.h),
+                              SizedBox(height: 4.h),
                               Text(
                                 company.nameEn,
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.textSecondary,
+                                  height: 20 / 12,
+                                  color: AppColors.labelSubtitle,
                                 ),
                               ),
                             ],
                           ],
-                        ),
-                      ),
-
-                      // Logo Container
-                      Container(
-                        width: 52.r,
-                        height: 52.r,
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(
-                            color: AppColors.borderLight,
-                            width: 1.0,
-                          ),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12.r),
-                          child: logo != null && logo.isNotEmpty
-                              ? CachedNetworkImage(
-                                  imageUrl: logo,
-                                  fit: BoxFit.contain,
-                                  placeholder: (_, __) => _buildLogoFallback(company.nameAr),
-                                  errorWidget: (_, __, ___) => _buildLogoFallback(company.nameAr),
-                                )
-                              : _buildLogoFallback(company.nameAr),
                         ),
                       ),
                     ],
@@ -147,4 +145,3 @@ class HospitalInsuranceTabWidget extends StatelessWidget {
     );
   }
 }
-

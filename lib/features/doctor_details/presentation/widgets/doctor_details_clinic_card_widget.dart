@@ -12,7 +12,13 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class DoctorDetailsClinicCardWidget extends StatelessWidget {
   final DoctorProfileModel doctor;
 
-  const DoctorDetailsClinicCardWidget({super.key, required this.doctor});
+  final VoidCallback? onMessageTap;
+
+  const DoctorDetailsClinicCardWidget({
+    super.key,
+    required this.doctor,
+    this.onMessageTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -105,6 +111,7 @@ class DoctorDetailsClinicCardWidget extends StatelessWidget {
         // Action Buttons Row: Call Clinic & Message
         AppContactActionsWidget.clinic(
           phoneNumber: doctor.phoneNumber,
+          onMessage: onMessageTap,
         ),
       ],
     );

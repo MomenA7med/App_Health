@@ -45,6 +45,9 @@ class LoginDataModel {
   final List<String> missingFields;
   final UserProfileModel? profile;
 
+  /// Present only when the account is a doctor.
+  final LoginDoctorModel? doctor;
+
   LoginDataModel({
     required this.accessToken,
     this.expiresAt,
@@ -53,7 +56,10 @@ class LoginDataModel {
     required this.requiresProfileCompletion,
     required this.missingFields,
     this.profile,
+    this.doctor,
   });
+
+  bool get isDoctor => doctor != null;
 
   factory LoginDataModel.fromJson(Map<String, dynamic> json) {
     return LoginDataModel(
@@ -72,6 +78,9 @@ class LoginDataModel {
       profile: json['profile'] != null
           ? UserProfileModel.fromJson(json['profile'] as Map<String, dynamic>)
           : null,
+      doctor: json['doctor'] != null
+          ? LoginDoctorModel.fromJson(json['doctor'] as Map<String, dynamic>)
+          : null,
     );
   }
 
@@ -84,7 +93,32 @@ class LoginDataModel {
       'requiresProfileCompletion': requiresProfileCompletion,
       'missingFields': missingFields,
       'profile': profile?.toJson(),
+      'doctor': doctor?.toJson(),
     };
+  }
+}
+
+class LoginDoctorModel {
+  final String doctorId;
+  final String name;
+  final String title;
+
+  LoginDoctorModel({
+    required this.doctorId,
+    required this.name,
+    required this.title,
+  });
+
+  factory LoginDoctorModel.fromJson(Map<String, dynamic> json) {
+    return LoginDoctorModel(
+      doctorId: json['doctorId'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'doctorId': doctorId, 'name': name, 'title': title};
   }
 }
 

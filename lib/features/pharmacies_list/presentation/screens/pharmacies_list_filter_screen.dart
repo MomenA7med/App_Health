@@ -249,36 +249,37 @@ class _PharmaciesListFilterScreenState
     required String title,
   }) {
     final bool isSelected = _selectedWorkingHours == filterValue;
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          setState(() {
-            _selectedWorkingHours = filterValue;
-          });
-        },
-        borderRadius: BorderRadius.circular(24.r),
-        child: Container(
-          height: 46.h,
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.chipSelectedBg : AppColors.white,
-            borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(
-              color: isSelected
-                  ? AppColors.chipSelectedBg
-                  : AppColors.borderSubtle,
-              width: 1.2,
-            ),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        setState(() {
+          _selectedWorkingHours = filterValue;
+        });
+      },
+      child: Container(
+        height: 44.h,
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.colorSecondary : AppColors.white,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: isSelected ? AppColors.colorPrimary : AppColors.cardBorder,
           ),
-          alignment: Alignment.center,
+        ),
+        child: Center(
+          widthFactor: 1,
           child: Text(
             title,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-              color: isSelected ? AppColors.colorPrimary : AppColors.textBody,
-            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14.sp,
+              height: 24 / 14,
+              fontWeight: FontWeight.w500,
+              color: isSelected
+                  ? AppColors.chatBrandText
+                  : AppColors.labelSubtitle,
+            ),
           ),
         ),
       ),
@@ -415,8 +416,9 @@ class _PharmaciesListFilterScreenState
                             ),
                             style: TextStyle(
                               fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textDark,
+                              height: 30 / 18,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.hospitalTextPrimary,
                             ),
                           ),
                         ),
@@ -431,8 +433,8 @@ class _PharmaciesListFilterScreenState
                             context.translate(LocalizationKeys.clearAll),
                             style: TextStyle(
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.colorPrimary,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.chatBrandText,
                             ),
                           ),
                         ),
@@ -476,7 +478,7 @@ class _PharmaciesListFilterScreenState
                     ),
 
                     SizedBox(height: 20.h),
-                    const Divider(color: AppColors.borderSubtle, thickness: 1),
+                    Container(height: 1, color: AppColors.cardBorder),
                     SizedBox(height: 16.h),
 
                     // Section 2: Working Hours
@@ -484,12 +486,15 @@ class _PharmaciesListFilterScreenState
                       context.translate(LocalizationKeys.pharmacyWorkingHours),
                       style: TextStyle(
                         fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                        height: 26 / 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.hospitalTextPrimary,
                       ),
                     ),
                     SizedBox(height: 12.h),
-                    Row(
+                    Wrap(
+                      spacing: 8.w,
+                      runSpacing: 8.h,
                       children: [
                         _buildWorkingHoursChip(
                           filterValue: null,
@@ -497,12 +502,10 @@ class _PharmaciesListFilterScreenState
                             LocalizationKeys.allWorkingHours,
                           ),
                         ),
-                        SizedBox(width: 8.w),
                         _buildWorkingHoursChip(
                           filterValue: 1,
                           title: context.translate(LocalizationKeys.openNow),
                         ),
-                        SizedBox(width: 8.w),
                         _buildWorkingHoursChip(
                           filterValue: 2,
                           title: context.translate(
@@ -513,7 +516,7 @@ class _PharmaciesListFilterScreenState
                     ),
 
                     SizedBox(height: 20.h),
-                    const Divider(color: AppColors.borderSubtle, thickness: 1),
+                    Container(height: 1, color: AppColors.cardBorder),
                     SizedBox(height: 16.h),
 
                     // Section 3: Health Insurance
@@ -521,8 +524,9 @@ class _PharmaciesListFilterScreenState
                       context.translate(LocalizationKeys.healthInsurance),
                       style: TextStyle(
                         fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                        height: 26 / 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.hospitalTextPrimary,
                       ),
                     ),
                     SizedBox(height: 12.h),
@@ -535,22 +539,23 @@ class _PharmaciesListFilterScreenState
 
             // Bottom Apply Button
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-              decoration: BoxDecoration(
+              padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
+              decoration: const BoxDecoration(
                 color: AppColors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    offset: const Offset(0, -2),
-                    blurRadius: 8,
-                  ),
-                ],
+                border: Border(top: BorderSide(color: AppColors.cardBorder)),
               ),
-              child: AppElevatedButton.withTitle(
-                title: context.translate(LocalizationKeys.showResults),
-                textColor: AppColors.buttonWhiteTextColor,
-                color: AppColors.colorPrimary,
-                onPressed: _applyFilters,
+              child: SizedBox(
+                width: double.infinity,
+                height: 48.h,
+                child: AppElevatedButton.withTitle(
+                  title: context.translate(LocalizationKeys.showResults),
+                  textColor: AppColors.buttonWhiteTextColor,
+                  color: AppColors.colorPrimary,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w500,
+                  shape: const StadiumBorder(),
+                  onPressed: _applyFilters,
+                ),
               ),
             ),
           ],
@@ -559,4 +564,3 @@ class _PharmaciesListFilterScreenState
     );
   }
 }
-

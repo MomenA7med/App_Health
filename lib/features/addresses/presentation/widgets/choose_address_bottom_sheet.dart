@@ -114,7 +114,7 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
         decoration: BoxDecoration(
           color: AppColors.lightBlue,
           borderRadius: BorderRadius.circular(24.r),
-          border: Border.all(color: AppColors.borderSubtle),
+          border: Border.all(color: AppColors.cardBorder),
         ),
         child: Row(
           children: [
@@ -126,10 +126,10 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                 color: AppColors.white,
               ),
               alignment: Alignment.center,
-              child: const Icon(
-                Icons.my_location_rounded,
-                size: 20,
-                color: AppColors.colorPrimary,
+              child: Icon(
+                Icons.location_on_outlined,
+                size: 24.r,
+                color: AppColors.hospitalTextPrimary,
               ),
             ),
             SizedBox(width: 12.w),
@@ -141,21 +141,21 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                   Text(
                     context.translate(LocalizationKeys.useCurrentLocation),
                     style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textDark,
+                      fontSize: 16.sp,
+                      height: 26 / 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.hospitalTextPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 2.h),
                   Text(
                     context
                         .translate(LocalizationKeys.detectLocationAutomatically),
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.textBody,
-                      fontWeight: FontWeight.w400,
+                      height: 20 / 12,
+                      color: AppColors.labelSubtitle,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -168,8 +168,9 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
               context.translate(LocalizationKeys.determineAction),
               style: TextStyle(
                 fontSize: 12.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textSecondaryColor,
+                height: 20 / 12,
+                fontWeight: FontWeight.w500,
+                color: AppColors.chatBrandText,
               ),
             ),
           ],
@@ -207,9 +208,10 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
             Text(
               context.translate(LocalizationKeys.chooseAddress),
               style: TextStyle(
-                fontSize: 20.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textDark,
+                fontSize: 24.sp,
+                height: 36 / 24,
+                fontWeight: FontWeight.w600,
+                color: AppColors.hospitalTextPrimary,
               ),
             ),
             SizedBox(height: 6.h),
@@ -219,8 +221,8 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
               context.translate(LocalizationKeys.chooseAddressHelper),
               style: TextStyle(
                 fontSize: 14.sp,
-                color: AppColors.textBody,
-                fontWeight: FontWeight.w400,
+                height: 24 / 14,
+                color: AppColors.labelSubtitle,
               ),
             ),
             SizedBox(height: 18.h),
@@ -229,9 +231,10 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
             Text(
               context.translate(LocalizationKeys.savedAddresses),
               style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textDark,
+                fontSize: 16.sp,
+                height: 26 / 16,
+                fontWeight: FontWeight.w600,
+                color: AppColors.hospitalTextPrimary,
               ),
             ),
             SizedBox(height: 12.h),
@@ -327,15 +330,21 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
             SizedBox(height: 12.h),
 
             // Button: Add New Address
-            AppElevatedButton.withTitle(
-              onPressed: () => _navigateToAddAddress(context),
-              title: context.translate(LocalizationKeys.addNewAddress),
-              color: AppColors.colorPrimary,
+            SizedBox(
+              height: 48.h,
+              child: AppElevatedButton.withTitle(
+                onPressed: () => _navigateToAddAddress(context),
+                title: context.translate(LocalizationKeys.addNewAddress),
+                color: AppColors.colorPrimary,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w500,
+                shape: const StadiumBorder(),
+              ),
             ),
             SizedBox(height: 16.h),
 
             // Divider
-            const Divider(color: AppColors.borderLight, height: 1),
+            Container(height: 1, color: AppColors.cardBorder),
             SizedBox(height: 16.h),
 
             // Use Current Location Option Card

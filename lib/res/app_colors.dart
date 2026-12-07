@@ -78,6 +78,12 @@ abstract final class AppColors {
   static const Color _pirateGold = Color(0xFF92580D);
   static const Color _pattensBlue = Color(0xFFC3E1F0);
   static const Color _eden = Color(0xFF306A6D);
+  static const Color _steelBlueSoft = Color(0xCC4794BB);
+  static const Color _mintGreen = Color(0xFFDCF3E4);
+  static const Color _bigStone = Color(0xFF244256);
+  static const Color _chathamsBlue = Color(0xFF234D93);
+  static const Color _blackSqueeze = Color(0xFFF0FAF8);
+  static const Color _manatee = Color(0xFF858E99);
 
   /// app main theme ...
   static const colorSchemeSeed = _hippieBlue;
@@ -127,6 +133,36 @@ abstract final class AppColors {
   static const Color pendingWarningText = _pirateGold;
   static const Color pharmacyChipBg = _pattensBlue;
   static const Color pharmacyChipText = _eden;
+  static const Color emergencyProfileHeader = _steelBlueSoft;
+  static const Color emergencyTopRatedBg = _mintGreen;
+  static const Color emergencyBadgeText = _bigStone;
+  static const Color emergencyAvailabilityText = _chathamsBlue;
+  static const Color emergencyTabSelectedText = _eden;
+  static const Color chatUnreadRow = _blackSqueeze;
+  static const Color chatMutedText = _manatee;
+  static const Color chatBrandText = _eden;
+  static const Color hospitalTextPrimary = Color(0xFF41464C);
+  static const Color hospitalSurfaceMuted = Color(0xFFF1F2F3);
+  static const Color hospitalBrandTint = Color(0xFFDEF2F1);
+  static const Color hospitalHoursBg = Color(0xFFF4F9F8);
+  static const Color hospitalHoursBorder = Color(0xFFE2EDEA);
+  static const Color hospitalHoursTitle = Color(0xFF34484E);
+  static const Color hospitalHoursNote = Color(0xFF75828A);
+  static const Color hospitalOpenBadgeBg = Color(0xFFDDF2EB);
+  static const Color hospitalOpenBadgeText = Color(0xFF1E736B);
+  static const Color hospitalFacilityBg = Color(0xFFF5F9F8);
+  static const Color hospitalFacilityBorder = Color(0xFFE5EEEC);
+  static const Color hospitalFacilityText = Color(0xFF3B5158);
+
+  // Pharmacy flow (Figma "Pharmacy Flow / Client Review")
+  static const Color pharmacyOpenBadgeBg = _mintGreen; // status/success strong
+  static const Color pharmacyHoursChipText = _blueDianne; // text/ontint
+  static const Color pharmacyLinkText = _chathamsBlue; // text/link
+  static const Color pharmacyIconCardBg = Color(0xFFFAFBFC); // surface/iconcard
+  static const Color pharmacyScheduleText = Color(0xFF546B71);
+  static const Color pharmacyScheduleDivider = Color(0xFFE0E9E7);
+  static const Color warningBannerBg = _linenOrange;
+  static const Color warningBannerIconBg = _derby;
   static const buttonBackground = colorPrimary;
   static const verifyEmailText = colorPrimary;
   static const verifyEmailDescriptionText = _black;

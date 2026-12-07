@@ -9,14 +9,13 @@ class HospitalListsUiResponse {
   HospitalListsUiResponse(this.hospitalList, this.metaUiModel);
 
   HospitalListsUiResponse.fromApiModel(
-      HospitalListsApiModelSuccessfulResponse model)
-      : hospitalList = model.data.items,
-        metaUiModel = MetaUiModel(
-          currentPage: model.data.page,
-          totalPages: model.data.pageSize > 0
-              ? (model.data.totalCount / model.data.pageSize).ceil()
-              : 1,
-          total: model.data.totalCount,
-        );
+    HospitalListsApiModelSuccessfulResponse model,
+  ) : hospitalList = model.data.items,
+      metaUiModel = MetaUiModel(
+        currentPage: model.data.page,
+        totalPages: model.data.pageSize > 0
+            ? (model.data.totalCount / model.data.pageSize).ceil()
+            : 1,
+        total: model.data.totalCount,
+      );
 }
-

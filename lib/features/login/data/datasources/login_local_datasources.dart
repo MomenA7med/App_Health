@@ -34,6 +34,19 @@ class LoginLocaleManager {
       userMangers.setUserId(userId);
     }
 
+    // Decides which home screen opens, now and on the next launch.
+    await preferencesManager.setIsDoctor(data.isDoctor);
+
+    final doctor = data.doctor;
+    if (doctor != null && doctor.name.isNotEmpty) {
+      await preferencesManager.setUserFullNameEn(doctor.name);
+      await preferencesManager.setUserFullNameAr(doctor.name);
+      userMangers.setUserName(
+        userNameEn: doctor.name,
+        userNameAr: doctor.name,
+      );
+    }
+
     final profile = data.profile;
     if (profile != null) {
       // Save full name

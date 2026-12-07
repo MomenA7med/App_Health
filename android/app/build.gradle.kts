@@ -4,7 +4,7 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
-    // id("com.google.gms.google-services")
+    id("com.google.gms.google-services")
     // id("com.google.firebase.firebase-perf")
     // id("com.google.firebase.crashlytics")
     // END: FlutterFire Configuration
@@ -19,6 +19,12 @@ if (keystorePropertiesFile.exists()) {
     FileInputStream(keystorePropertiesFile).use { stream ->
         keystoreProperties.load(stream)
     }
+}
+
+// Flavors without a Firebase project yet have no google-services.json.
+googleServices {
+    missingGoogleServicesStrategy =
+        com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
 }
 
 android {
@@ -77,6 +83,11 @@ android {
         getByName("release") {
             // If you want to use the release signing when properties exist:
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Keeps ZegoCloud classes from being stripped by R8.
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 

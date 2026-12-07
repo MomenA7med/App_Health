@@ -1,3 +1,4 @@
+import 'package:app_health/features/chat/presentation/screens/conversations_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
@@ -98,6 +99,30 @@ class HomeHeaderWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
+                ),
+              ),
+              SizedBox(width: 8.w),
+
+              // Messages Button
+              InkWell(
+                onTap: () => ConversationsScreen.open(context),
+                customBorder: const CircleBorder(),
+                child: Tooltip(
+                  message: context.translate(LocalizationKeys.messages),
+                  child: Container(
+                    width: 40.r,
+                    height: 40.r,
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceMuted,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.borderLight),
+                    ),
+                    child: Icon(
+                      Icons.chat_bubble_outline_rounded,
+                      size: 18.r,
+                      color: AppColors.colorPrimary,
+                    ),
+                  ),
                 ),
               ),
               SizedBox(width: 8.w),

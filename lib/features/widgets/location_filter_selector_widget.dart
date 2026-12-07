@@ -91,6 +91,8 @@ class LocationFilterSelectorWidget extends StatelessWidget {
           Expanded(
             child: InkWell(
               onTap: () => onLocationModeChanged('area'),
+              splashFactory: NoSplash.splashFactory,
+              highlightColor: Colors.transparent,
               borderRadius: BorderRadius.circular(20.r),
               child: Container(
                 decoration: BoxDecoration(
@@ -125,6 +127,8 @@ class LocationFilterSelectorWidget extends StatelessWidget {
           Expanded(
             child: InkWell(
               onTap: () => onLocationModeChanged('saved'),
+              splashFactory: NoSplash.splashFactory,
+              highlightColor: Colors.transparent,
               borderRadius: BorderRadius.circular(20.r),
               child: Container(
                 decoration: BoxDecoration(

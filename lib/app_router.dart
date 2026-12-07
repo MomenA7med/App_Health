@@ -1,6 +1,13 @@
+import 'package:app_health/features/chat/data/models/chat_conversation_model.dart';
+import 'package:app_health/features/chat/presentation/screens/chat_screen.dart';
+import 'package:app_health/features/chat/presentation/screens/conversations_screen.dart';
 import 'package:app_health/features/addresses/presentation/screens/add_address_screen.dart';
+import 'package:app_health/features/doctor_calls/presentation/screens/doctor_home_screen.dart';
 import 'package:app_health/features/doctor_details/presentation/screens/doctor_details_screen.dart';
 import 'package:app_health/features/doctor_list/presentation/screens/doctor_list_screen.dart';
+import 'package:app_health/features/emergency_call/presentation/screens/emergency_call_screen.dart';
+import 'package:app_health/features/emergency_doctors/data/models/emergency_doctors_response_model.dart';
+import 'package:app_health/features/emergency_doctors/presentation/screens/emergency_doctors_screen.dart';
 import 'package:app_health/features/home/presentation/screens/home_screen.dart';
 import 'package:app_health/features/hospital_details/presentation/screens/hospital_details_screen.dart';
 import 'package:app_health/features/hospital_list/presentation/screens/hospital_list_screen.dart';
@@ -47,12 +54,36 @@ class AppRouter {
         builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
+        path: DoctorHomeScreen.routeName,
+        builder: (context, state) => const DoctorHomeScreen(),
+      ),
+      GoRoute(
         path: MedicalSpecialtiesScreen.routeName,
         builder: (context, state) => const MedicalSpecialtiesScreen(),
       ),
       GoRoute(
         path: EmergencySpecialtiesScreen.routeName,
         builder: (context, state) => const EmergencySpecialtiesScreen(),
+      ),
+      GoRoute(
+        path: EmergencyDoctorsScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final specialtyId = extra['specialtyId'] as String? ?? '';
+          final specialtyName = extra['specialtyName'] as String? ?? '';
+          return EmergencyDoctorsScreen(
+            specialtyId: specialtyId,
+            specialtyName: specialtyName,
+          );
+        },
+      ),
+      GoRoute(
+        path: EmergencyCallScreen.routeName,
+        // The doctor comes from the list; without it there is nothing to call.
+        redirect: (context, state) =>
+            state.extra is EmergencyDoctorModel ? null : HomeScreen.routeName,
+        builder: (context, state) =>
+            EmergencyCallScreen(doctor: state.extra! as EmergencyDoctorModel),
       ),
       GoRoute(
         path: DoctorListScreen.routeName,
@@ -75,8 +106,23 @@ class AppRouter {
           return DoctorDetailsScreen(
             doctorId: doctorId,
             consultationFee: consultationFee,
+            emergencyDoctor: extra['emergencyDoctor'] as EmergencyDoctorModel?,
           );
         },
+      ),
+      GoRoute(
+        path: ConversationsScreen.routeName,
+        builder: (context, state) => ConversationsScreen(
+          canStartConversation: state.extra as bool? ?? true,
+        ),
+      ),
+      GoRoute(
+        path: ChatScreen.routeName,
+        redirect: (context, state) => state.extra is ChatConversationModel
+            ? null
+            : ConversationsScreen.routeName,
+        builder: (context, state) =>
+            ChatScreen(conversation: state.extra! as ChatConversationModel),
       ),
       GoRoute(
         path: AddAddressScreen.routeName,
