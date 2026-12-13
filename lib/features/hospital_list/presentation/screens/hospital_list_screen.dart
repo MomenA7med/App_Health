@@ -233,22 +233,22 @@ class _HospitalListScreenWithBlocState
         onLocationTap: () async {
           await ChooseAddressBottomSheet.show(
             context: context,
-            onSelectAddress: (selected) {
-              setState(() {
-                sendModel.governorateId = selected.governorate;
-                sendModel.areaId = selected.area;
-              });
-              resetPagination();
-              _getHospitalListsApiEvent();
-            },
-            onSelectCurrentLocation: () {
-              setState(() {
-                sendModel.governorateId = null;
-                sendModel.areaId = null;
-              });
-              resetPagination();
-              _getHospitalListsApiEvent();
-            },
+            // onSelectAddress: (selected) {
+            //   setState(() {
+            //     sendModel.governorateId = selected.effectiveGovernorateId;
+            //     sendModel.areaId = selected.effectiveAreaId;
+            //   });
+            //   _resetPaging();
+            //   _getHospitalListsApiEvent();
+            // },
+            // onSelectCurrentLocation: () {
+            //   setState(() {
+            //     sendModel.governorateId = null;
+            //     sendModel.areaId = null;
+            //   });
+            //   _resetPaging();
+            //   _getHospitalListsApiEvent();
+            // },
           );
         },
       ),

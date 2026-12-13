@@ -43,18 +43,22 @@ class SendPrescriptionBloc
     InitSendPrescriptionEvent event,
     Emitter<SendPrescriptionState> emit,
   ) async {
-    final initialImages = event.imagePaths ??
+    final initialImages =
+        event.imagePaths ??
         (event.imagePath != null && event.imagePath!.isNotEmpty
             ? [event.imagePath!]
             : const <String>[]);
 
-    emit(state.copyWith(
-      status: SendPrescriptionStatus.loading,
-      imagePath: event.imagePath ??
-          (initialImages.isNotEmpty ? initialImages.first : null),
-      imagePaths: initialImages,
-      isWithoutPrescription: event.isWithoutPrescription,
-    ));
+    emit(
+      state.copyWith(
+        status: SendPrescriptionStatus.loading,
+        imagePath:
+            event.imagePath ??
+            (initialImages.isNotEmpty ? initialImages.first : null),
+        imagePaths: initialImages,
+        isWithoutPrescription: event.isWithoutPrescription,
+      ),
+    );
 
     List<GovernorateModel> governorates = [];
     List<UserAddressModel> addresses = [];
@@ -70,110 +74,206 @@ class SendPrescriptionBloc
       addresses = addrResult;
     } catch (_) {}
 
-    try {
-      final pharmResult = await getPharmaciesUseCase(
-        PharmacyListSendModel(
-          pagination: PagingListSendModel(pageNumber: 1, pageSize: 30),
-        ),
-      );
-      pharmacies = pharmResult.data.items;
-    } catch (_) {}
-
     final defaultAddress = addresses.isNotEmpty ? addresses.first : null;
+
+    // Pharmacies of the default saved address. Without one the user picks
+    // a governorate/area first, which triggers the fetch.
+    if (defaultAddress != null) {
+      try {
+        final pharmResult = await getPharmaciesUseCase(
+          _buildPharmaciesSendModel(
+            governorateId: defaultAddress.effectiveGovernorateId,
+            areaId: defaultAddress.effectiveAreaId,
+          ),
+        );
+        pharmacies = pharmResult.data.items;
+      } catch (_) {}
+    }
     final List<PharmacyModel> initialSelected = [];
 
     if (event.preselectedPharmacyId != null) {
-      final matches =
-          pharmacies.where((p) => p.id == event.preselectedPharmacyId);
+      var matches = pharmacies.where(
+        (p) => p.id == event.preselectedPharmacyId,
+      );
+      if (matches.isEmpty) {
+        // Opened from a pharmacy outside the default location: look it up
+        // without the location filter so it stays preselected.
+        try {
+          final all = await getPharmaciesUseCase(
+            PharmacyListSendModel(
+              pagination: PagingListSendModel(pageNumber: 1, pageSize: 30),
+            ),
+          );
+          matches = all.data.items.where(
+            (p) => p.id == event.preselectedPharmacyId,
+          );
+          if (matches.isNotEmpty) {
+            pharmacies = [...pharmacies, matches.first];
+          }
+        } catch (_) {}
+      }
       if (matches.isNotEmpty) {
         initialSelected.add(matches.first);
       }
     }
 
-    emit(state.copyWith(
-      status: SendPrescriptionStatus.loaded,
-      governorates: governorates,
-      savedAddresses: addresses,
-      selectedSavedAddress: defaultAddress,
-      availablePharmacies: pharmacies,
-      selectedPharmacies: initialSelected,
-      locationStrategy: defaultAddress != null ? 1 : 0,
-    ));
+    emit(
+      state.copyWith(
+        status: SendPrescriptionStatus.loaded,
+        governorates: governorates,
+        savedAddresses: addresses,
+        selectedSavedAddress: defaultAddress,
+        availablePharmacies: pharmacies,
+        selectedPharmacies: initialSelected,
+        locationStrategy: defaultAddress != null ? 1 : 0,
+        isDirectPharmacy: initialSelected.isNotEmpty,
+      ),
+    );
   }
 
   void _onSetImage(
     SetPrescriptionImageEvent event,
     Emitter<SendPrescriptionState> emit,
   ) {
-    final paths = event.imagePaths ??
+    final paths =
+        event.imagePaths ??
         (event.imagePath != null && event.imagePath!.isNotEmpty
             ? [event.imagePath!]
             : null);
 
     if (paths == null || paths.isEmpty) {
-      emit(state.copyWith(
-        clearImage: true,
-        imagePaths: const [],
-        isWithoutPrescription: true,
-      ));
+      emit(
+        state.copyWith(
+          clearImage: true,
+          imagePaths: const [],
+          isWithoutPrescription: true,
+        ),
+      );
     } else {
-      emit(state.copyWith(
-        imagePath: paths.first,
-        imagePaths: paths,
-        isWithoutPrescription: false,
-      ));
+      emit(
+        state.copyWith(
+          imagePath: paths.first,
+          imagePaths: paths,
+          isWithoutPrescription: false,
+        ),
+      );
     }
   }
 
-  void _onChangeLocationStrategy(
+  /// Increments on every location change so only the latest pharmacies
+  /// request is applied when the user switches location quickly.
+  int _pharmaciesRequestId = 0;
+
+  PharmacyListSendModel _buildPharmaciesSendModel({
+    String? governorateId,
+    String? areaId,
+  }) {
+    return PharmacyListSendModel(
+      pagination: PagingListSendModel(pageNumber: 1, pageSize: 30),
+      // Filter by the chosen governorate/area, whether they come from the
+      // area selector or from a saved address.
+      locationStrategy: 0,
+      governorateId: governorateId,
+      areaId: areaId,
+    );
+  }
+
+  Future<void> _onChangeLocationStrategy(
     ChangeLocationStrategyEvent event,
     Emitter<SendPrescriptionState> emit,
-  ) {
+  ) async {
     emit(state.copyWith(locationStrategy: event.strategy));
-    _refreshPharmacies(emit);
+    await _refreshPharmacies(emit);
   }
 
-  void _onSelectSavedAddress(
+  Future<void> _onSelectSavedAddress(
     SelectSavedAddressEvent event,
     Emitter<SendPrescriptionState> emit,
-  ) {
+  ) async {
     emit(state.copyWith(selectedSavedAddress: event.address));
-    _refreshPharmacies(emit);
+    await _refreshPharmacies(emit);
   }
 
-  void _onSelectGovernorate(
+  Future<void> _onSelectGovernorate(
     SelectGovernorateEvent event,
     Emitter<SendPrescriptionState> emit,
-  ) {
-    emit(state.copyWith(
-      selectedGovernorate: event.governorate,
-      clearArea: true,
-    ));
+  ) async {
+    emit(
+      state.copyWith(selectedGovernorate: event.governorate, clearArea: true),
+    );
+    await _refreshPharmacies(emit);
   }
 
-  void _onSelectArea(
+  Future<void> _onSelectArea(
     SelectAreaEvent event,
     Emitter<SendPrescriptionState> emit,
-  ) {
+  ) async {
     emit(state.copyWith(selectedArea: event.area));
-    _refreshPharmacies(emit);
+    await _refreshPharmacies(emit);
   }
 
+  /// Reloads the pharmacies of the current location (area selector or saved
+  /// address) and drops selected pharmacies that are not in that location.
   Future<void> _refreshPharmacies(Emitter<SendPrescriptionState> emit) async {
-    try {
-      final sendModel = PharmacyListSendModel(
-        pagination: PagingListSendModel(pageNumber: 1, pageSize: 30),
-        locationStrategy: state.locationStrategy,
-        governorateId: state.locationStrategy == 0
-            ? state.selectedGovernorate?.id
-            : null,
-        areaId:
-            state.locationStrategy == 0 ? state.selectedArea?.id : null,
-      );
+    final requestId = ++_pharmaciesRequestId;
 
-      final result = await getPharmaciesUseCase(sendModel);
-      emit(state.copyWith(availablePharmacies: result.data.items));
-    } catch (_) {}
+    final String? governorateId;
+    final String? areaId;
+    if (state.locationStrategy == 1) {
+      final address = state.selectedSavedAddress;
+      if (address == null) {
+        emit(
+          state.copyWith(
+            availablePharmacies: const [],
+            selectedPharmacies: const [],
+          ),
+        );
+        return;
+      }
+      governorateId = address.effectiveGovernorateId;
+      areaId = address.effectiveAreaId;
+    } else {
+      if (state.selectedGovernorate == null) {
+        emit(
+          state.copyWith(
+            availablePharmacies: const [],
+            selectedPharmacies: const [],
+          ),
+        );
+        return;
+      }
+      governorateId = state.selectedGovernorate?.id;
+      areaId = state.selectedArea?.id;
+    }
+
+    emit(state.copyWith(isLoadingPharmacies: true));
+    try {
+      final result = await getPharmaciesUseCase(
+        _buildPharmaciesSendModel(governorateId: governorateId, areaId: areaId),
+      );
+      if (requestId != _pharmaciesRequestId) return;
+
+      final pharmacies = result.data.items;
+      final stillAvailable = state.selectedPharmacies
+          .where((selected) => pharmacies.any((p) => p.id == selected.id))
+          .toList();
+      emit(
+        state.copyWith(
+          availablePharmacies: pharmacies,
+          selectedPharmacies: stillAvailable,
+          isLoadingPharmacies: false,
+        ),
+      );
+    } catch (_) {
+      if (requestId != _pharmaciesRequestId) return;
+      emit(
+        state.copyWith(
+          availablePharmacies: const [],
+          selectedPharmacies: const [],
+          isLoadingPharmacies: false,
+        ),
+      );
+    }
   }
 
   void _onToggleSelectPharmacy(
@@ -213,30 +313,40 @@ class SendPrescriptionBloc
     Emitter<SendPrescriptionState> emit,
   ) async {
     if (state.selectedPharmacies.isEmpty) {
-      emit(state.copyWith(
-        status: SendPrescriptionStatus.error,
-        errorMessage: LocalizationKeys.pleaseSelectPharmacy,
-        isErrorLocalizationKey: true,
-      ));
+      emit(
+        state.copyWith(
+          status: SendPrescriptionStatus.error,
+          errorMessage: LocalizationKeys.pleaseSelectPharmacy,
+          isErrorLocalizationKey: true,
+        ),
+      );
       return;
     }
 
-    if (state.locationStrategy == 1 && state.selectedSavedAddress == null) {
-      emit(state.copyWith(
-        status: SendPrescriptionStatus.error,
-        errorMessage: LocalizationKeys.pleaseSelectAddress,
-        isErrorLocalizationKey: true,
-      ));
+    // Direct order to one pharmacy: no location step in the UI.
+    if (!state.isDirectPharmacy &&
+        state.locationStrategy == 1 &&
+        state.selectedSavedAddress == null) {
+      emit(
+        state.copyWith(
+          status: SendPrescriptionStatus.error,
+          errorMessage: LocalizationKeys.pleaseSelectAddress,
+          isErrorLocalizationKey: true,
+        ),
+      );
       return;
     }
 
-    if (state.locationStrategy == 0 &&
+    if (!state.isDirectPharmacy &&
+        state.locationStrategy == 0 &&
         (state.selectedGovernorate == null || state.selectedArea == null)) {
-      emit(state.copyWith(
-        status: SendPrescriptionStatus.error,
-        errorMessage: LocalizationKeys.pleaseSelectAddress,
-        isErrorLocalizationKey: true,
-      ));
+      emit(
+        state.copyWith(
+          status: SendPrescriptionStatus.error,
+          errorMessage: LocalizationKeys.pleaseSelectAddress,
+          isErrorLocalizationKey: true,
+        ),
+      );
       return;
     }
 
@@ -246,29 +356,42 @@ class SendPrescriptionBloc
       final effectiveImages = state.isWithoutPrescription
           ? const <String>[]
           : (state.imagePaths.isNotEmpty
-              ? state.imagePaths
-              : (state.imagePath != null ? [state.imagePath!] : const <String>[]));
+                ? state.imagePaths
+                : (state.imagePath != null
+                      ? [state.imagePath!]
+                      : const <String>[]));
+
+      // Direct order: send the user's default saved address when there is
+      // one, otherwise the pharmacy's own governorate/area.
+      final directPharmacy =
+          state.isDirectPharmacy ? state.selectedPharmacies.first : null;
+      final useSavedAddress = directPharmacy != null
+          ? state.selectedSavedAddress != null
+          : state.locationStrategy == 1;
 
       final sendModel = SendPrescriptionSendModel(
         prescriptionImages: effectiveImages,
-        locationStrategy: state.locationStrategy,
-        savedAddressId: state.locationStrategy == 1
-            ? state.selectedSavedAddress?.id
-            : null,
-        governorateId: state.locationStrategy == 0
-            ? state.selectedGovernorate?.id
-            : null,
-        areaId: state.locationStrategy == 0 ? state.selectedArea?.id : null,
+        locationStrategy: useSavedAddress ? 1 : 0,
+        savedAddressId:
+            useSavedAddress ? state.selectedSavedAddress?.id : null,
+        governorateId: useSavedAddress
+            ? null
+            : (directPharmacy?.governorateId ?? state.selectedGovernorate?.id),
+        areaId: useSavedAddress
+            ? null
+            : (directPharmacy?.areaId ?? state.selectedArea?.id),
         pharmacyIds: state.selectedPharmacies.map((p) => p.id).toList(),
         orderDetails: state.orderDetails,
       );
 
       final response = await sendPrescriptionUseCase(sendModel);
 
-      emit(state.copyWith(
-        status: SendPrescriptionStatus.success,
-        submittedOrder: response.data,
-      ));
+      emit(
+        state.copyWith(
+          status: SendPrescriptionStatus.success,
+          submittedOrder: response.data,
+        ),
+      );
     } catch (e) {
       String errorMsg = LocalizationKeys.sendPrescriptionError;
       bool isKey = true;
@@ -280,12 +403,13 @@ class SendPrescriptionBloc
         }
       }
 
-      emit(state.copyWith(
-        status: SendPrescriptionStatus.error,
-        errorMessage: errorMsg,
-        isErrorLocalizationKey: isKey,
-      ));
+      emit(
+        state.copyWith(
+          status: SendPrescriptionStatus.error,
+          errorMessage: errorMsg,
+          isErrorLocalizationKey: isKey,
+        ),
+      );
     }
   }
 }
-

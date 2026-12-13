@@ -102,6 +102,8 @@ class _PharmaciesListScreenWithBlocState
   }
 
   void _resetPaging() {
+    // pageNumber starts at 0: _getPharmaciesListsApiEvent() increments it
+    // to 1 before sending.
     sendModel.pagination = PagingListSendModel(pageSize: 10);
     resetPagination();
   }
@@ -271,22 +273,22 @@ class _PharmaciesListScreenWithBlocState
         onLocationTap: () async {
           await ChooseAddressBottomSheet.show(
             context: context,
-            onSelectAddress: (selected) {
-              setState(() {
-                sendModel.governorateId = selected.governorate;
-                sendModel.areaId = selected.area;
-              });
-              resetPagination();
-              _getPharmaciesListsApiEvent();
-            },
-            onSelectCurrentLocation: () {
-              setState(() {
-                sendModel.governorateId = null;
-                sendModel.areaId = null;
-              });
-              resetPagination();
-              _getPharmaciesListsApiEvent();
-            },
+            // onSelectAddress: (selected) {
+            //   setState(() {
+            //     sendModel.governorateId = selected.effectiveGovernorateId;
+            //     sendModel.areaId = selected.effectiveAreaId;
+            //   });
+            //   _resetPaging();
+            //   _getPharmaciesListsApiEvent();
+            // },
+            // onSelectCurrentLocation: () {
+            //   setState(() {
+            //     sendModel.governorateId = null;
+            //     sendModel.areaId = null;
+            //   });
+            //   _resetPaging();
+            //   _getPharmaciesListsApiEvent();
+            // },
           );
         },
       ),

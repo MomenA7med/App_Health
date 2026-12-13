@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:app_health/features/core/presentation/widgets/custom_app_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +7,6 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:app_health/apis/_base/dio_api_manager.dart';
 import 'package:app_health/core/extensions/extension_localization.dart';
-import 'package:app_health/features/addresses/presentation/widgets/choose_address_bottom_sheet.dart';
 import 'package:app_health/features/send_prescription/data/datasources/send_prescription_api_manager.dart';
 import 'package:app_health/features/send_prescription/data/repositories/send_prescription_repository.dart';
 import 'package:app_health/features/send_prescription/domain/repositories/base_send_prescription_repository.dart';
@@ -20,7 +20,9 @@ import 'package:app_health/features/send_prescription/presentation/bloc/send_pre
 import 'package:app_health/features/send_prescription/presentation/screens/prescription_sent_screen.dart';
 import 'package:app_health/features/send_prescription/presentation/widgets/prescription_attachment_card_widget.dart';
 import 'package:app_health/features/send_prescription/presentation/widgets/select_pharmacies_bottom_sheet.dart';
+import 'package:app_health/features/pharmacies_list/data/models/pharmacy_model.dart';
 import 'package:app_health/features/widgets/app_buttons/app_elevated_button.dart';
+import 'package:app_health/features/widgets/app_rating_widget.dart';
 import 'package:app_health/features/widgets/location_filter_selector_widget.dart';
 import 'package:app_health/res/app_colors.dart';
 import 'package:app_health/utils/feedback/feedback_message.dart';
@@ -152,6 +154,103 @@ class _SendPrescriptionScreenContentState
     return context.translate(LocalizationKeys.selectPharmacies);
   }
 
+  Widget _buildDirectPharmacyCard(PharmacyModel pharmacy) {
+    final logo = pharmacy.logoUrl?.trim();
+    final subtitle = [
+      if (pharmacy.branchName?.trim().isNotEmpty == true) pharmacy.branchName!,
+      if (pharmacy.address.isNotEmpty) pharmacy.address,
+    ].join(' · ');
+    final ratingStyle = TextStyle(
+      fontSize: 12.sp,
+      height: 20 / 12,
+      fontWeight: FontWeight.w500,
+      color: AppColors.hospitalTextPrimary,
+    );
+
+    return Container(
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 56.r,
+            height: 56.r,
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: AppColors.cardBorder),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(11.r),
+              child: logo != null && logo.isNotEmpty
+                  ? CachedNetworkImage(
+                      imageUrl: logo,
+                      fit: BoxFit.cover,
+                      errorWidget: (_, __, ___) => _pharmacyLogoFallback(),
+                      placeholder: (_, __) => _pharmacyLogoFallback(),
+                    )
+                  : _pharmacyLogoFallback(),
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  pharmacy.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    height: 26 / 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.hospitalTextPrimary,
+                  ),
+                ),
+                if (subtitle.isNotEmpty)
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      height: 20 / 12,
+                      color: AppColors.labelSubtitle,
+                    ),
+                  ),
+                SizedBox(height: 4.h),
+                AppRatingWidget(
+                  ratingAverage: pharmacy.ratingAverage,
+                  totalReviews: pharmacy.totalReviews,
+                  starSize: 14,
+                  ratingStyle: ratingStyle,
+                  reviewsStyle: ratingStyle,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _pharmacyLogoFallback() {
+    return Container(
+      color: AppColors.hospitalBrandTint,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.local_pharmacy_outlined,
+        size: 28.r,
+        color: AppColors.colorPrimary,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -199,16 +298,30 @@ class _SendPrescriptionScreenContentState
                       if (!state.isWithoutPrescription && state.imagePath != null) ...[
                         PrescriptionAttachmentCardWidget(
                           imagePath: state.imagePath,
-                          imagePaths: widget.imagePaths,
+                          imagePaths: state.imagePaths,
                           onRemove: () {
                             context
                                 .read<SendPrescriptionBloc>()
                                 .add(const SetPrescriptionImageEvent(null));
                           },
+                          onRemoveAt: (index) {
+                            final remaining = [...state.imagePaths]
+                              ..removeAt(index);
+                            context.read<SendPrescriptionBloc>().add(
+                                  SetPrescriptionImageEvent(
+                                    remaining.isNotEmpty
+                                        ? remaining.first
+                                        : null,
+                                    imagePaths:
+                                        remaining.isNotEmpty ? remaining : null,
+                                  ),
+                                );
+                          },
                         ),
                         SizedBox(height: 20.h),
                       ],
 
+                      if (!state.isDirectPharmacy) ...[
                       // 2. Location Strategy Selector
                       LocationFilterSelectorWidget(
                         locationMode: isLocationModeArea ? 'area' : 'saved',
@@ -242,19 +355,15 @@ class _SendPrescriptionScreenContentState
                                 .add(SelectAreaEvent(matches.first));
                           }
                         },
-                        onSavedAddressSelected: (govId, areaId) async {
-                          final selected = await ChooseAddressBottomSheet.show(
-                            context: context,
-                            currentSelectedAddress: state.selectedSavedAddress,
-                          );
-                          if (selected != null && context.mounted) {
-                            context
-                                .read<SendPrescriptionBloc>()
-                                .add(SelectSavedAddressEvent(selected));
-                          }
+                        selectedSavedAddress: state.selectedSavedAddress,
+                        onSavedAddressChanged: (address) {
+                          context
+                              .read<SendPrescriptionBloc>()
+                              .add(SelectSavedAddressEvent(address));
                         },
                       ),
                       SizedBox(height: 20.h),
+                      ],
 
                       // 3. Recipient Pharmacies Section ("إرسال إلى")
                       Text(
@@ -268,9 +377,13 @@ class _SendPrescriptionScreenContentState
                       ),
                       SizedBox(height: 8.h),
 
+                      if (state.isDirectPharmacy)
+                        _buildDirectPharmacyCard(selectedPharmacies.first)
+                      else ...[
                       // Trigger dropdown container
                       InkWell(
                         onTap: () {
+                          if (state.isLoadingPharmacies) return;
                           SelectPharmaciesBottomSheet.show(
                             context: context,
                             availablePharmacies: state.availablePharmacies,
@@ -318,8 +431,7 @@ class _SendPrescriptionScreenContentState
                                         selectedPharmacies.length,
                                       )
                                     : (isLocationModeArea &&
-                                            (state.selectedGovernorate == null ||
-                                                state.selectedArea == null)
+                                            state.selectedGovernorate == null
                                         ? context.translate(
                                             LocalizationKeys
                                                 .chooseGovAndAreaFirst,
@@ -338,11 +450,21 @@ class _SendPrescriptionScreenContentState
                                       : AppColors.chatMutedText,
                                 ),
                               ),
-                              Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                size: 24.r,
-                                color: AppColors.hospitalTextPrimary,
-                              ),
+                              if (state.isLoadingPharmacies)
+                                SizedBox(
+                                  width: 20.r,
+                                  height: 20.r,
+                                  child: const CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.colorPrimary,
+                                  ),
+                                )
+                              else
+                                Icon(
+                                  Icons.keyboard_arrow_down_rounded,
+                                  size: 24.r,
+                                  color: AppColors.hospitalTextPrimary,
+                                ),
                             ],
                           ),
                         ),
@@ -393,6 +515,7 @@ class _SendPrescriptionScreenContentState
                             );
                           }).toList(),
                         ),
+                      ],
                       ],
                       SizedBox(height: 20.h),
 

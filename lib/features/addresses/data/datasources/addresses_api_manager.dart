@@ -48,6 +48,24 @@ class AddressesApiManager {
     });
   }
 
+  Future<void> setDefaultAddressApi(
+    String addressId,
+    Future<void> Function(CreateAddressResponseModel) success,
+    void Function(ErrorApiModel) fail,
+  ) async {
+    await dioApiManager.dio
+        .put(ApiUrls.setDefaultAddress(addressId))
+        .then((response) async {
+      Map<String, dynamic> extractedData =
+          response.data as Map<String, dynamic>;
+      CreateAddressResponseModel wrapper =
+          CreateAddressResponseModel.fromJson(extractedData);
+      await success(wrapper);
+    }).catchError((error) {
+      fail(ErrorApiModel.identifyError(error: error));
+    });
+  }
+
   Future<void> getGovernoratesApi(
     Future<void> Function(GovernoratesResponseModel) success,
     void Function(ErrorApiModel) fail,

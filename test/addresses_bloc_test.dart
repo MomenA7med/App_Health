@@ -6,6 +6,7 @@ import 'package:app_health/features/addresses/domain/repositories/base_addresses
 import 'package:app_health/features/addresses/domain/usecases/create_user_address_use_case.dart';
 import 'package:app_health/features/addresses/domain/usecases/get_address_governorates_use_case.dart';
 import 'package:app_health/features/addresses/domain/usecases/get_user_addresses_use_case.dart';
+import 'package:app_health/features/addresses/domain/usecases/set_default_address_use_case.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_bloc.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_event.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_state.dart';
@@ -65,6 +66,15 @@ class FakeAddressesRepository implements BaseAddressesRepository {
       data: newAddress,
     );
   }
+
+  @override
+  Future<CreateAddressResponseModel> setDefaultAddressApi(
+      String addressId) async {
+    setDefaultCalls.add(addressId);
+    return CreateAddressResponseModel.fromJson(const {'success': true});
+  }
+
+  final List<String> setDefaultCalls = [];
 
   @override
   Future<GovernoratesResponseModel> getGovernoratesApi() async {
@@ -196,6 +206,47 @@ void main() {
 
     loadedBloc.add(const SelectAddressEvent(selected));
     await future;
+    await loadedBloc.close();
+  });
+
+  test('SelectAddressEvent sets the chosen address as default via the API',
+      () async {
+    final items = [
+      ...fakeRepo.addresses,
+      const UserAddressModel(
+        id: 'addr_2',
+        addressName: 'Work',
+        governorate: 'gov_1',
+        area: 'area_1',
+        detailedAddress: 'Office',
+        isCurrentLocation: false,
+      ),
+    ];
+    final loadedBloc = AddressesBloc(
+      getUserAddressesUseCase: getUserAddressesUseCase,
+      createUserAddressUseCase: createUserAddressUseCase,
+      getAddressGovernoratesUseCase: getAddressGovernoratesUseCase,
+      setDefaultAddressUseCase: SetDefaultAddressUseCase(fakeRepo),
+      initialState: AddressesLoadedState(
+        items: items,
+        governorates: fakeRepo.governorates,
+      ),
+    );
+
+    loadedBloc.add(SelectAddressEvent(items[1]));
+    final state = await loadedBloc.stream.first as AddressesLoadedState;
+    await Future<void>.delayed(Duration.zero);
+
+    expect(fakeRepo.setDefaultCalls, ['addr_2']);
+    expect(
+      state.items.where((a) => a.isCurrentLocation).map((a) => a.id),
+      ['addr_2'],
+    );
+
+    // Choosing the address that is already default doesn't call the API.
+    loadedBloc.add(SelectAddressEvent(state.items[1]));
+    await Future<void>.delayed(Duration.zero);
+    expect(fakeRepo.setDefaultCalls, ['addr_2']);
     await loadedBloc.close();
   });
 

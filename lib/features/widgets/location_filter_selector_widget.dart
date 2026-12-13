@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get_it/get_it.dart';
 import 'package:app_health/core/extensions/extension_localization.dart';
+import 'package:app_health/features/addresses/data/models/user_address_model.dart';
 import 'package:app_health/features/addresses/presentation/widgets/choose_address_bottom_sheet.dart';
 import 'package:app_health/features/doctor_list/data/models/governorate_model.dart';
-import 'package:app_health/logic/user_manager.dart';
 import 'package:app_health/res/app_colors.dart';
 import 'package:app_health/utils/locale/app_localization_keys.dart';
 
-class LocationFilterSelectorWidget extends StatelessWidget {
+class LocationFilterSelectorWidget extends StatefulWidget {
   final String locationMode; // 'area' or 'saved'
   final ValueChanged<String> onLocationModeChanged;
   final List<GovernorateModel> governorates;
@@ -19,6 +18,13 @@ class LocationFilterSelectorWidget extends StatelessWidget {
   final void Function(String? id, String? name) onGovernorateChanged;
   final void Function(String? id, String? name) onAreaChanged;
   final void Function(String? govId, String? areaId)? onSavedAddressSelected;
+
+  /// Saved address to show in the "عنوان محفوظ" card. When null the widget
+  /// shows the last address picked from the sheet during this screen.
+  final UserAddressModel? selectedSavedAddress;
+
+  /// Called with the full address picked from the addresses sheet.
+  final ValueChanged<UserAddressModel>? onSavedAddressChanged;
 
   const LocationFilterSelectorWidget({
     super.key,
@@ -32,7 +38,31 @@ class LocationFilterSelectorWidget extends StatelessWidget {
     required this.onGovernorateChanged,
     required this.onAreaChanged,
     this.onSavedAddressSelected,
+    this.selectedSavedAddress,
+    this.onSavedAddressChanged,
   });
+
+  @override
+  State<LocationFilterSelectorWidget> createState() =>
+      _LocationFilterSelectorWidgetState();
+}
+
+class _LocationFilterSelectorWidgetState
+    extends State<LocationFilterSelectorWidget> {
+  UserAddressModel? _pickedAddress;
+
+  String get locationMode => widget.locationMode;
+  ValueChanged<String> get onLocationModeChanged =>
+      widget.onLocationModeChanged;
+  List<GovernorateModel> get governorates => widget.governorates;
+  String? get selectedGovernorateId => widget.selectedGovernorateId;
+  String? get selectedGovernorateName => widget.selectedGovernorateName;
+  String? get selectedAreaId => widget.selectedAreaId;
+  String? get selectedAreaName => widget.selectedAreaName;
+  void Function(String? id, String? name) get onGovernorateChanged =>
+      widget.onGovernorateChanged;
+  void Function(String? id, String? name) get onAreaChanged =>
+      widget.onAreaChanged;
 
   GovernorateModel? get _currentGovernorate {
     if (governorates.isEmpty) return null;
@@ -303,50 +333,91 @@ class LocationFilterSelectorWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildSavedAddressCard(BuildContext context) {
-    String savedAddress = '';
-    if (GetIt.I.isRegistered<UserMangers>()) {
-      savedAddress = GetIt.I<UserMangers>().getAddress();
-    }
-    if (savedAddress.trim().isEmpty) {
-      savedAddress = context.translate(
-        LocalizationKeys.fromAddressesOrCurrentLocation,
-      );
-    }
+  bool _isHomeAddress(UserAddressModel address) {
+    final name = address.addressName.toLowerCase().trim();
+    return name.contains('منزل') ||
+        name.contains('بيت') ||
+        name.contains('home');
+  }
 
-    return InkWell(
-      onTap: () async {
-        final address = await ChooseAddressBottomSheet.show(
-          context: context,
-          onSelectAddress: (selected) {
-            onSavedAddressSelected?.call(selected.governorate, selected.area);
-          },
-        );
-        if (address != null) {
-          onSavedAddressSelected?.call(address.governorate, address.area);
+  /// "المنطقة، المحافظة" using the names returned by the API, falling back
+  /// to the governorates list and then to the detailed address.
+  String _addressSubtitle(UserAddressModel address) {
+    String govName = '';
+    String areaName = '';
+    if (address.governorateId.isNotEmpty) {
+      govName = address.governorate;
+      areaName = address.area;
+    } else {
+      for (final gov in governorates) {
+        if (gov.id == address.governorate) {
+          govName = gov.name;
+          for (final area in gov.areas) {
+            if (area.id == address.area) areaName = area.name;
+          }
         }
-      },
-      borderRadius: BorderRadius.circular(16.r),
+      }
+    }
+    final parts = [
+      if (areaName.isNotEmpty) areaName,
+      if (govName.isNotEmpty) govName,
+    ];
+    if (parts.isNotEmpty) return parts.join('، ');
+    return address.detailedAddress;
+  }
+
+  Future<void> _pickAddress() async {
+    final address = await ChooseAddressBottomSheet.show(
+      context: context,
+      currentSelectedAddress: widget.selectedSavedAddress ?? _pickedAddress,
+    );
+    if (address == null || !mounted) return;
+    setState(() => _pickedAddress = address);
+    widget.onSavedAddressChanged?.call(address);
+    widget.onSavedAddressSelected?.call(
+      address.effectiveGovernorateId,
+      address.effectiveAreaId,
+    );
+  }
+
+  Widget _buildSavedAddressCard(BuildContext context) {
+    final address = widget.selectedSavedAddress ?? _pickedAddress;
+
+    final title = address == null
+        ? context.translate(LocalizationKeys.chooseAddress)
+        : (address.addressName.isNotEmpty
+            ? address.addressName
+            : context.translate(LocalizationKeys.savedAddress));
+    final subtitle = address == null
+        ? context.translate(LocalizationKeys.fromAddressesOrCurrentLocation)
+        : _addressSubtitle(address);
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _pickAddress,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: AppColors.surfaceLight,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.borderSubtle),
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: AppColors.cardBorder),
         ),
         child: Row(
           children: [
+            // Icon badge (right in RTL)
             Container(
-              width: 38.r,
-              height: 38.r,
-              decoration: BoxDecoration(
-                color: AppColors.colorSecondary.withValues(alpha: 0.6),
+              width: 36.r,
+              height: 36.r,
+              decoration: const BoxDecoration(
+                color: AppColors.hospitalBrandTint,
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.location_on_outlined,
-                color: AppColors.colorPrimary,
-                size: 20.r,
+                address != null && _isHomeAddress(address)
+                    ? Icons.home_outlined
+                    : Icons.location_on_outlined,
+                color: AppColors.hospitalTextPrimary,
+                size: 24.r,
               ),
             ),
             SizedBox(width: 12.w),
@@ -355,30 +426,44 @@ class LocationFilterSelectorWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.translate(LocalizationKeys.chooseAddress),
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textDark,
-                    ),
-                  ),
-                  SizedBox(height: 2.h),
-                  Text(
-                    savedAddress,
+                    title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 12.sp,
-                      color: AppColors.textBody,
+                      fontSize: 16.sp,
+                      height: 26 / 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.hospitalTextPrimary,
                     ),
                   ),
+                  if (subtitle.isNotEmpty)
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        height: 20 / 12,
+                        color: AppColors.labelSubtitle,
+                      ),
+                    ),
                 ],
               ),
             ),
-            Icon(
-              Icons.check_circle_rounded,
-              color: AppColors.colorPrimary,
-              size: 22.r,
+            SizedBox(width: 12.w),
+            // "تغيير" / "اختيار" action (left in RTL)
+            Text(
+              context.translate(
+                address == null
+                    ? LocalizationKeys.selectAction
+                    : LocalizationKeys.change,
+              ),
+              style: TextStyle(
+                fontSize: 12.sp,
+                height: 20 / 12,
+                fontWeight: FontWeight.w500,
+                color: AppColors.chatBrandText,
+              ),
             ),
           ],
         ),

@@ -6,6 +6,7 @@ abstract class BaseAddressesRepository {
   Future<UserAddressesResponseModel> getUserAddressesApi();
   Future<CreateAddressResponseModel> createUserAddressApi(
       CreateAddressSendModel sendModel);
+  Future<CreateAddressResponseModel> setDefaultAddressApi(String addressId);
   Future<GovernoratesResponseModel> getGovernoratesApi();
 }
 

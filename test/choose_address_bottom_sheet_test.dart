@@ -91,6 +91,15 @@ class _MockAddressesRepository implements BaseAddressesRepository {
   }
 
   @override
+  Future<CreateAddressResponseModel> setDefaultAddressApi(
+      String addressId) async {
+    setDefaultCalls.add(addressId);
+    return CreateAddressResponseModel.fromJson(const {'success': true});
+  }
+
+  final List<String> setDefaultCalls = [];
+
+  @override
   Future<GovernoratesResponseModel> getGovernoratesApi() async {
     return GovernoratesResponseModel(
       success: true,

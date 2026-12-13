@@ -25,16 +25,22 @@ class SavedAddressItemWidget extends StatelessWidget {
     String areaName = '';
 
     for (final gov in governorates) {
-      if (gov.id == address.governorate) {
+      if (gov.id == address.effectiveGovernorateId) {
         govName = gov.name;
         for (final a in gov.areas) {
-          if (a.id == address.area) {
+          if (a.id == address.effectiveAreaId) {
             areaName = a.name;
             break;
           }
         }
         break;
       }
+    }
+
+    // The API also returns the display names directly.
+    if (govName.isEmpty && address.governorateId.isNotEmpty) {
+      govName = address.governorate;
+      areaName = address.area;
     }
 
     if (areaName.isNotEmpty && govName.isNotEmpty) {

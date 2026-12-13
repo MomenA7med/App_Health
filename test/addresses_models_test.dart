@@ -108,8 +108,8 @@ void main() {
 
       final json = model.toJson();
       expect(json['addressName'], 'Home');
-      expect(json['governorate'], 'gov_123');
-      expect(json['area'], 'area_456');
+      expect(json['governorateId'], 'gov_123');
+      expect(json['areaId'], 'area_456');
       expect(json['detailedAddress'], 'Street 9');
       expect(json['isCurrentLocation'], true);
       expect(model.props, [

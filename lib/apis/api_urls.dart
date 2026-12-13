@@ -56,6 +56,8 @@ class ApiUrls {
 
   /// Addresses
   static const userAddresses = "/api/patients/me/addresses";
+  static String setDefaultAddress(String addressId) =>
+      "$userAddresses/$addressId/default";
 
   static const refreshToken = "/auth/refresh-token";
 

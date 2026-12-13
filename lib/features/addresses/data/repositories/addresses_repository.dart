@@ -40,6 +40,22 @@ class AddressesRepository implements BaseAddressesRepository {
   }
 
   @override
+  Future<CreateAddressResponseModel> setDefaultAddressApi(
+      String addressId) async {
+    late CreateAddressResponseModel response;
+    await addressesApiManager.setDefaultAddressApi(
+      addressId,
+      (data) async {
+        response = data;
+      },
+      (errorApiModel) {
+        throw (errorApiModel);
+      },
+    );
+    return response;
+  }
+
+  @override
   Future<GovernoratesResponseModel> getGovernoratesApi() async {
     late GovernoratesResponseModel response;
     await addressesApiManager.getGovernoratesApi(

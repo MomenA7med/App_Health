@@ -17,8 +17,8 @@ class CreateAddressSendModel extends Equatable {
 
   Map<String, dynamic> toJson() => {
         'addressName': addressName,
-        'governorate': governorate,
-        'area': area,
+        'governorateId': governorate,
+        'areaId': area,
         'detailedAddress': detailedAddress,
         'isCurrentLocation': isCurrentLocation,
       };

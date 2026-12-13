@@ -3,8 +3,13 @@ import 'package:equatable/equatable.dart';
 class UserAddressModel extends Equatable {
   final String id;
   final String addressName;
+  /// Display names returned by the API ("بني سويف").
   final String governorate;
   final String area;
+
+  /// UUIDs returned by the API; use these for filter requests.
+  final String governorateId;
+  final String areaId;
   final String detailedAddress;
   final bool isCurrentLocation;
 
@@ -13,9 +18,27 @@ class UserAddressModel extends Equatable {
     required this.addressName,
     required this.governorate,
     required this.area,
+    this.governorateId = '',
+    this.areaId = '',
     required this.detailedAddress,
     required this.isCurrentLocation,
   });
+
+  /// Governorate UUID for API filters (falls back to [governorate] for
+  /// older data that only carried one field).
+  String get effectiveGovernorateId =>
+      governorateId.isNotEmpty ? governorateId : governorate;
+
+  /// Area UUID for API filters (falls back to [area]).
+  String get effectiveAreaId => areaId.isNotEmpty ? areaId : area;
+
+  /// Short label for the app bar: "area، governorate" (falls back to the
+  /// address name / details when the API didn't return names).
+  String get displayLocation {
+    final parts = [area, governorate].where((e) => e.trim().isNotEmpty);
+    if (parts.isNotEmpty) return parts.join('، ');
+    return addressName.isNotEmpty ? addressName : detailedAddress;
+  }
 
   factory UserAddressModel.fromJson(Map<String, dynamic> json) {
     return UserAddressModel(
@@ -23,6 +46,8 @@ class UserAddressModel extends Equatable {
       addressName: json['addressName'] as String? ?? '',
       governorate: json['governorate'] as String? ?? '',
       area: json['area'] as String? ?? '',
+      governorateId: json['governorateId'] as String? ?? '',
+      areaId: json['areaId'] as String? ?? '',
       detailedAddress: json['detailedAddress'] as String? ?? '',
       isCurrentLocation: json['isCurrentLocation'] as bool? ?? false,
     );
@@ -33,6 +58,8 @@ class UserAddressModel extends Equatable {
         'addressName': addressName,
         'governorate': governorate,
         'area': area,
+        'governorateId': governorateId,
+        'areaId': areaId,
         'detailedAddress': detailedAddress,
         'isCurrentLocation': isCurrentLocation,
       };
@@ -43,6 +70,8 @@ class UserAddressModel extends Equatable {
         addressName,
         governorate,
         area,
+        governorateId,
+        areaId,
         detailedAddress,
         isCurrentLocation,
       ];

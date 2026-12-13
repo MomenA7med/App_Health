@@ -1,5 +1,6 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:app_health/features/core/presentation/widgets/custom_app_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -91,16 +92,22 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
 
   Future<void> _stopCamera() async {
     final controller = _controller;
-    _controller = null;
-    if (controller != null) {
-      try {
-        await controller.dispose();
-      } catch (e) {
-        debugPrint('Error disposing camera: $e');
-      }
-    }
+    if (controller == null) return;
+
+    // Remove CameraPreview from the tree first, and only dispose the
+    // controller after that frame. Disposing while the preview is still
+    // mounted makes it call buildPreview() on a disposed controller.
     if (mounted) {
-      setState(() {});
+      setState(() => _controller = null);
+      await SchedulerBinding.instance.endOfFrame;
+    } else {
+      _controller = null;
+    }
+
+    try {
+      await controller.dispose();
+    } catch (e) {
+      debugPrint('Error disposing camera: $e');
     }
   }
 
@@ -127,13 +134,17 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
       );
 
       await controller.initialize();
-      if (mounted) {
+      // The screen may have been left (or the app paused) while the camera
+      // was starting: don't attach a controller nobody will dispose.
+      final isVisible = mounted && ModalRoute.of(context)?.isCurrent != false;
+      if (isVisible && _controller == null) {
         setState(() {
           _controller = controller;
           _isInitializing = false;
         });
       } else {
         await controller.dispose();
+        if (mounted) setState(() => _isInitializing = false);
       }
     } catch (e) {
       debugPrint('Error initializing in-frame camera: $e');

@@ -3,9 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:app_health/apis/errors/error_api_model.dart';
 import 'package:app_health/core/usecase.dart';
+import 'package:app_health/features/addresses/data/models/user_address_model.dart';
 import 'package:app_health/features/addresses/domain/usecases/create_user_address_use_case.dart';
 import 'package:app_health/features/addresses/domain/usecases/get_address_governorates_use_case.dart';
 import 'package:app_health/features/addresses/domain/usecases/get_user_addresses_use_case.dart';
+import 'package:app_health/features/addresses/domain/usecases/set_default_address_use_case.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_event.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_state.dart';
 import 'package:app_health/features/doctor_list/data/models/governorate_model.dart';
@@ -16,10 +18,14 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
   final CreateUserAddressUseCase createUserAddressUseCase;
   final GetAddressGovernoratesUseCase getAddressGovernoratesUseCase;
 
+  /// Optional: when set, choosing a saved address also makes it the default.
+  final SetDefaultAddressUseCase? setDefaultAddressUseCase;
+
   AddressesBloc({
     required this.getUserAddressesUseCase,
     required this.createUserAddressUseCase,
     required this.getAddressGovernoratesUseCase,
+    this.setDefaultAddressUseCase,
     AddressesState? initialState,
   }) : super(initialState ?? AddressesInitialState()) {
     on<FetchUserAddressesEvent>(_fetchUserAddressesEvent);
@@ -66,10 +72,25 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
   FutureOr<void> _selectAddressEvent(
     SelectAddressEvent event,
     Emitter<AddressesState> emit,
-  ) {
+  ) async {
     if (state is AddressesLoadedState) {
       final current = state as AddressesLoadedState;
+      final selectedId = event.address.id;
+      // Optimistically mark the chosen address as the default one.
+      final updatedItems = current.items
+          .map((a) => UserAddressModel(
+                id: a.id,
+                addressName: a.addressName,
+                governorate: a.governorate,
+                area: a.area,
+                governorateId: a.governorateId,
+                areaId: a.areaId,
+                detailedAddress: a.detailedAddress,
+                isCurrentLocation: a.id == selectedId,
+              ))
+          .toList();
       emit(current.copyWith(
+        items: updatedItems,
         selectedAddress: event.address,
         isCurrentLocationSelected: false,
       ));
@@ -77,10 +98,18 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
       // Sync address text with UserManager
       if (GetIt.I.isRegistered<UserMangers>()) {
         GetIt.I<UserMangers>().setAddress(
-          event.address.addressName.isNotEmpty
-              ? event.address.addressName
-              : event.address.detailedAddress,
+          event.address.displayLocation,
         );
+      }
+
+      // Persist it as the default address on the backend.
+      final setDefault = setDefaultAddressUseCase;
+      if (setDefault != null &&
+          selectedId.isNotEmpty &&
+          !event.address.isCurrentLocation) {
+        // On failure the local selection is kept; the server default is
+        // picked up again on the next fetch.
+        await setDefault(selectedId);
       }
     }
   }
@@ -136,9 +165,7 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
         // Sync with UserManager
         if (GetIt.I.isRegistered<UserMangers>()) {
           GetIt.I<UserMangers>().setAddress(
-            newAddress.addressName.isNotEmpty
-                ? newAddress.addressName
-                : newAddress.detailedAddress,
+            newAddress.displayLocation,
           );
         }
       },

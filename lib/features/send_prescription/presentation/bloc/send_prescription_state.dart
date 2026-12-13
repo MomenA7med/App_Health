@@ -26,6 +26,11 @@ class SendPrescriptionState extends Equatable {
   final AreaModel? selectedArea;
   final List<PharmacyModel> availablePharmacies;
   final List<PharmacyModel> selectedPharmacies;
+  final bool isLoadingPharmacies;
+
+  /// Opened from a specific pharmacy: the order goes to that pharmacy only,
+  /// so location and pharmacy pickers are hidden.
+  final bool isDirectPharmacy;
   final String orderDetails;
   final String? errorMessage;
   final bool isErrorLocalizationKey;
@@ -44,6 +49,8 @@ class SendPrescriptionState extends Equatable {
     this.selectedArea,
     this.availablePharmacies = const [],
     this.selectedPharmacies = const [],
+    this.isLoadingPharmacies = false,
+    this.isDirectPharmacy = false,
     this.orderDetails = '',
     this.errorMessage,
     this.isErrorLocalizationKey = true,
@@ -54,6 +61,7 @@ class SendPrescriptionState extends Equatable {
     if (selectedPharmacies.isEmpty) return false;
     // Without a prescription image the written order details are required.
     if (isWithoutPrescription && orderDetails.trim().isEmpty) return false;
+    if (isDirectPharmacy) return true;
     if (locationStrategy == 1 && selectedSavedAddress == null) return false;
     if (locationStrategy == 0 &&
         (selectedGovernorate == null || selectedArea == null)) {
@@ -75,6 +83,8 @@ class SendPrescriptionState extends Equatable {
     AreaModel? selectedArea,
     List<PharmacyModel>? availablePharmacies,
     List<PharmacyModel>? selectedPharmacies,
+    bool? isLoadingPharmacies,
+    bool? isDirectPharmacy,
     String? orderDetails,
     String? errorMessage,
     bool? isErrorLocalizationKey,
@@ -96,6 +106,8 @@ class SendPrescriptionState extends Equatable {
       selectedArea: clearArea ? null : (selectedArea ?? this.selectedArea),
       availablePharmacies: availablePharmacies ?? this.availablePharmacies,
       selectedPharmacies: selectedPharmacies ?? this.selectedPharmacies,
+      isLoadingPharmacies: isLoadingPharmacies ?? this.isLoadingPharmacies,
+      isDirectPharmacy: isDirectPharmacy ?? this.isDirectPharmacy,
       orderDetails: orderDetails ?? this.orderDetails,
       errorMessage: errorMessage,
       isErrorLocalizationKey:
@@ -118,6 +130,8 @@ class SendPrescriptionState extends Equatable {
         selectedArea,
         availablePharmacies,
         selectedPharmacies,
+        isLoadingPharmacies,
+        isDirectPharmacy,
         orderDetails,
         errorMessage,
         isErrorLocalizationKey,

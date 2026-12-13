@@ -10,6 +10,7 @@ import 'package:app_health/features/addresses/data/repositories/addresses_reposi
 import 'package:app_health/features/addresses/domain/usecases/create_user_address_use_case.dart';
 import 'package:app_health/features/addresses/domain/usecases/get_address_governorates_use_case.dart';
 import 'package:app_health/features/addresses/domain/usecases/get_user_addresses_use_case.dart';
+import 'package:app_health/features/addresses/domain/usecases/set_default_address_use_case.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_bloc.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_event.dart';
 import 'package:app_health/features/addresses/presentation/bloc/addresses_state.dart';
@@ -59,6 +60,7 @@ class ChooseAddressBottomSheet extends StatefulWidget {
           getUserAddressesUseCase: getUserAddressesUseCase,
           createUserAddressUseCase: createUserAddressUseCase,
           getAddressGovernoratesUseCase: getAddressGovernoratesUseCase,
+          setDefaultAddressUseCase: SetDefaultAddressUseCase(repository),
         )..add(const FetchUserAddressesEvent()),
         child: ChooseAddressBottomSheet(
           initialSelectedAddress: currentSelectedAddress,
@@ -297,12 +299,20 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                       );
                     }
 
+                    // Highlight the address passed by the caller; otherwise
+                    // the one the API marks as the current location.
+                    final selectedId = _selectedAddress?.id ??
+                        state.items
+                            .where((a) => a.isCurrentLocation)
+                            .map((a) => a.id)
+                            .firstOrNull;
+
                     return ListView.builder(
                       shrinkWrap: true,
                       itemCount: state.items.length,
                       itemBuilder: (context, index) {
                         final address = state.items[index];
-                        final isSelected = _selectedAddress?.id == address.id;
+                        final isSelected = selectedId == address.id;
 
                         return SavedAddressItemWidget(
                           address: address,

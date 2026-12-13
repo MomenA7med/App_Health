@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:app_health/apis/api_urls.dart';
 import 'package:app_health/app_router.dart';
 import 'package:app_health/features/login/presentation/screen/login_screen.dart';
@@ -47,8 +48,12 @@ class UserMangers {
     _profileImageUrl = profileImageUrl;
   }
 
+  /// Notifies listeners (e.g. the app bar location) when the address changes.
+  final ValueNotifier<String> addressNotifier = ValueNotifier<String>('');
+
   void setAddress(String address) {
     _address = address;
+    addressNotifier.value = address;
   }
 
   String getAddress() {
@@ -136,6 +141,7 @@ class UserMangers {
     _profileImageUrl = await localStorageManager.getProfileImage() ?? '';
     _userId = await localStorageManager.getUserId() ?? '';
     _address = await localStorageManager.getAddress() ?? '';
+    addressNotifier.value = _address;
   }
 
   Future<void> signOut() async {
