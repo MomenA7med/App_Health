@@ -381,4 +381,45 @@ class LocalizationKeys {
   static const doctorCallCancelled = 'doctor_call_cancelled';
   static const doctorCallMissed = 'doctor_call_missed';
   static const patientDisconnectedMessage = 'patient_disconnected_message';
+
+  // My requests
+  static const myRequests = 'my_requests';
+  static const searchByOrderNumber = 'search_by_order_number';
+  static const unread = 'unread';
+  static const sentRequests = 'sent_requests';
+  static const requestsCount = 'requests_count';
+  static const noRequestsYet = 'no_requests_yet';
+  static const noUnreadRequests = 'no_unread_requests';
+  static const requestDetails = 'request_details';
+  static const orderNumber = 'order_number';
+  static const sendScope = 'send_scope';
+  static const awaitingReply = 'awaiting_reply';
+  static const cancelRequest = 'cancel_request';
+  static const cancelRequestTitle = 'cancel_request_title';
+  static const cancelRequestMessage = 'cancel_request_message';
+  static const confirmCancellation = 'confirm_cancellation';
+  static const keepRequest = 'keep_request';
+  static const requestCancelled = 'request_cancelled';
+  static const pharmacyReply = 'pharmacy_reply';
+  static const laboratoryReply = 'laboratory_reply';
+  static const radiologyReply = 'radiology_reply';
+  static const availableItems = 'available_items';
+  static const reviewItemsBeforeConfirm = 'review_items_before_confirm';
+  static const totalLabel = 'total_label';
+  static const confirmOrder = 'confirm_order';
+  static const orderConfirmedHeading = 'order_confirmed_heading';
+  static const orderConfirmedMessage = 'order_confirmed_message';
+  static const orderTotal = 'order_total';
+  static const backToMyRequests = 'back_to_my_requests';
+  static const deliveryOption = 'delivery_option';
+  static const deliveryAddress = 'delivery_address';
+  static const deliveryAddressHint = 'delivery_address_hint';
+  static const deliveryAddressRequired = 'delivery_address_required';
+  static const deliveryAddressTitle = 'delivery_address_title';
+  static const prescriptionRequest = 'prescription_request';
+  static const labRequest = 'lab_request';
+  static const radiologyRequest = 'radiology_request';
+  static const requestLabel = 'request_label';
+  static const replyUnavailable = 'reply_unavailable';
+  static const myRequestsDesc = 'my_requests_desc';
 }

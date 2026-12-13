@@ -1,3 +1,4 @@
+import 'package:app_health/features/my_requests/presentation/screens/my_requests_screen.dart';
 import 'package:app_health/features/medical_specialties/presentation/screen/emergency_specialties_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -158,6 +159,26 @@ class HomeScreen extends StatelessWidget {
                       accentColor: AppColors.colorPrimary,
                       onTap: () {
                         EmergencySpecialtiesScreen.open(context: context);
+                      },
+                    ),
+                    SizedBox(height: 14.h),
+
+                    // 5. My requests (prescription / lab / radiology)
+                    HomeCategoryCardWidget(
+                      title: context.translate(LocalizationKeys.myRequests),
+                      description: context.translate(
+                        LocalizationKeys.myRequestsDesc,
+                      ),
+                      badge: context.translate(LocalizationKeys.myRequests),
+                      icon: Icon(
+                        Icons.description_outlined,
+                        size: 28.r,
+                        color: AppColors.colorPrimary,
+                      ),
+                      iconBackgroundColor: AppColors.lightBlue,
+                      accentColor: AppColors.colorPrimary,
+                      onTap: () {
+                        MyRequestsScreen.open(context);
                       },
                     ),
                   ],

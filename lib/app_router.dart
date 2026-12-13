@@ -16,6 +16,11 @@ import 'package:app_health/features/medical_specialties/presentation/screen/emer
 import 'package:app_health/features/medical_specialties/presentation/screen/medical_specialties_screen.dart';
 import 'package:app_health/features/pharmacies_list/presentation/screens/pharmacies_list_screen.dart';
 import 'package:app_health/features/pharmacy_details/presentation/screens/pharmacy_details_screen.dart';
+import 'package:app_health/features/my_requests/data/models/request_reply_response_model.dart';
+import 'package:app_health/features/my_requests/presentation/screens/my_requests_screen.dart';
+import 'package:app_health/features/my_requests/presentation/screens/request_confirmed_screen.dart';
+import 'package:app_health/features/my_requests/presentation/screens/request_details_screen.dart';
+import 'package:app_health/features/my_requests/presentation/screens/request_reply_screen.dart';
 import 'package:app_health/features/send_prescription/data/models/send_prescription_response_model.dart';
 import 'package:app_health/features/send_prescription/presentation/screens/capture_prescription_screen.dart';
 import 'package:app_health/features/send_prescription/presentation/screens/prescription_sent_screen.dart';
@@ -201,6 +206,37 @@ class AppRouter {
             imagePaths: imagePaths,
             isWithoutPrescription: isWithoutPrescription,
             preselectedPharmacyId: pharmacyId,
+          );
+        },
+      ),
+      GoRoute(
+        path: MyRequestsScreen.routeName,
+        builder: (context, state) => const MyRequestsScreen(),
+      ),
+      GoRoute(
+        path: RequestDetailsScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return RequestDetailsScreen(requestId: extra['requestId'] as String);
+        },
+      ),
+      GoRoute(
+        path: RequestReplyScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return RequestReplyScreen(
+            requestId: extra['requestId'] as String,
+            targetId: extra['targetId'] as String,
+          );
+        },
+      ),
+      GoRoute(
+        path: RequestConfirmedScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return RequestConfirmedScreen(
+            confirmation: extra['confirmation'] as RequestConfirmationModel,
+            deliveryAddress: extra['deliveryAddress'] as String?,
           );
         },
       ),

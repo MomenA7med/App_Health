@@ -9,6 +9,17 @@ class ApiUrls {
   static const emergencySpecialties = "/api/emergency/specialties";
   static const emergencyDoctors = "/api/emergency/doctors";
 
+  /// My requests (prescription / lab / radiology requests sent by the patient)
+  static const myRequests = "/api/v1/requests";
+  static String requestDetails(String requestId) =>
+      "/api/v1/requests/$requestId";
+  static String requestTargetReply(String requestId, String targetId) =>
+      "/api/v1/requests/$requestId/targets/$targetId/reply";
+  static String requestTargetConfirm(String requestId, String targetId) =>
+      "/api/v1/requests/$requestId/targets/$targetId/confirm";
+  static String requestCancel(String requestId) =>
+      "/api/v1/requests/$requestId/cancel";
+
   /// Calls
   static const calls = "/api/calls";
   static String callDetails(String callId) => "/api/calls/$callId";

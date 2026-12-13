@@ -84,6 +84,14 @@ abstract final class AppColors {
   static const Color _chathamsBlue = Color(0xFF234D93);
   static const Color _blackSqueeze = Color(0xFFF0FAF8);
   static const Color _manatee = Color(0xFF858E99);
+  static const Color _riceFlower = Color(0xFFF0FAF4);
+  static const Color _parsley = Color(0xFF20623C);
+  static const Color _persianRed = Color(0xFFC53931);
+  static const Color _skeptic = Color(0xFFD6E6E4);
+  static const Color _swansDownRow = Color(0xFFE2EBEA);
+  static const Color _gossip = Color(0xFFDFE9E8);
+  static const Color _aliceBlueTint = Color(0xFFF1F6F5);
+  static const Color _gableGreenTint = Color(0xFFEAF6F3);
 
   /// app main theme ...
   static const colorSchemeSeed = _hippieBlue;
@@ -161,6 +169,16 @@ abstract final class AppColors {
   static const Color pharmacyIconCardBg = Color(0xFFFAFBFC); // surface/iconcard
   static const Color pharmacyScheduleText = Color(0xFF546B71);
   static const Color pharmacyScheduleDivider = Color(0xFFE0E9E7);
+  // My requests flow (Figma "My Requests — Pharmacy Reply & Confirmation")
+  static const Color requestSuccessBg = _riceFlower; // status/success/background
+  static const Color requestSuccessText = _parsley; // status/success/text
+  static const Color requestDanger = _persianRed; // action/danger/default
+  static const Color requestReferenceBorder = _skeptic;
+  static const Color requestRowBorder = _swansDownRow;
+  static const Color requestAttachmentBorder = _gossip;
+  static const Color requestAttachmentTileBg = _aliceBlueTint;
+  static const Color requestScopeBg = _gableGreenTint;
+  static const Color requestTotalBarBg = _blackSqueeze; // brand/tint/light
   static const Color warningBannerBg = _linenOrange;
   static const Color warningBannerIconBg = _derby;
   static const buttonBackground = colorPrimary;
