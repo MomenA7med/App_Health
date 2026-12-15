@@ -50,13 +50,13 @@ class DoctorDetailsLoadedState extends DoctorDetailsState {
 
   @override
   List<Object?> get props => [
-        doctor,
-        reviews,
-        activeTab,
-        isFavorite,
-        reviewsLoading,
-        reviewsError,
-      ];
+    doctor,
+    reviews,
+    activeTab,
+    isFavorite,
+    reviewsLoading,
+    reviewsError,
+  ];
 }
 
 class DoctorDetailsErrorState extends DoctorDetailsState {
@@ -71,4 +71,3 @@ class DoctorDetailsErrorState extends DoctorDetailsState {
   @override
   List<Object?> get props => [errorMessage, isLocalizationKey];
 }
-

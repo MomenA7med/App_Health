@@ -18,20 +18,23 @@ class GovernoratesResponseModel extends Equatable {
       success: json['success'] as bool? ?? false,
       code: json['code'] as String? ?? '',
       message: json['message'] as String? ?? '',
-      data: (json['data'] as List<dynamic>?)
-              ?.map((item) =>
-                  GovernorateModel.fromJson(item as Map<String, dynamic>))
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map(
+                (item) =>
+                    GovernorateModel.fromJson(item as Map<String, dynamic>),
+              )
               .toList() ??
           [],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.map((item) => item.toJson()).toList(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.map((item) => item.toJson()).toList(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
@@ -52,7 +55,8 @@ class GovernorateModel extends Equatable {
     return GovernorateModel(
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
-      areas: (json['areas'] as List<dynamic>?)
+      areas:
+          (json['areas'] as List<dynamic>?)
               ?.map((item) => AreaModel.fromJson(item as Map<String, dynamic>))
               .toList() ??
           [],
@@ -60,10 +64,10 @@ class GovernorateModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'areas': areas.map((item) => item.toJson()).toList(),
-      };
+    'id': id,
+    'name': name,
+    'areas': areas.map((item) => item.toJson()).toList(),
+  };
 
   @override
   List<Object?> get props => [id, name, areas];
@@ -89,12 +93,11 @@ class AreaModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'governorateId': governorateId,
-        'name': name,
-      };
+    'id': id,
+    'governorateId': governorateId,
+    'name': name,
+  };
 
   @override
   List<Object?> get props => [id, governorateId, name];
 }
-

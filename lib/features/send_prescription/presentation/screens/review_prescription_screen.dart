@@ -276,22 +276,32 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
                                     vertical: 4.h,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.black.withValues(alpha: 0.4),
+                                    color: AppColors.black.withValues(
+                                      alpha: 0.4,
+                                    ),
                                     borderRadius: BorderRadius.circular(12.r),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
-                                    children: List.generate(_images.length, (i) {
+                                    children: List.generate(_images.length, (
+                                      i,
+                                    ) {
                                       final bool isActive = i == _currentIndex;
                                       return Container(
-                                        margin: EdgeInsets.symmetric(horizontal: 3.w),
+                                        margin: EdgeInsets.symmetric(
+                                          horizontal: 3.w,
+                                        ),
                                         width: isActive ? 16.w : 6.w,
                                         height: 6.h,
                                         decoration: BoxDecoration(
                                           color: isActive
                                               ? AppColors.white
-                                              : AppColors.white.withValues(alpha: 0.5),
-                                          borderRadius: BorderRadius.circular(3.r),
+                                              : AppColors.white.withValues(
+                                                  alpha: 0.5,
+                                                ),
+                                          borderRadius: BorderRadius.circular(
+                                            3.r,
+                                          ),
                                         ),
                                       );
                                     }),
@@ -339,8 +349,9 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
                         Expanded(
                           child: _buildActionButton(
                             icon: Icons.camera_alt_outlined,
-                            label:
-                                context.translate(LocalizationKeys.retakePhoto),
+                            label: context.translate(
+                              LocalizationKeys.retakePhoto,
+                            ),
                             onTap: _onRetake,
                           ),
                         ),
@@ -369,8 +380,9 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
                   color: AppColors.colorPrimary,
                   textColor: AppColors.buttonWhiteTextColor,
                   onPressed: () {
-                    final primaryPath =
-                        _images.isNotEmpty ? _images.first : widget.imagePath;
+                    final primaryPath = _images.isNotEmpty
+                        ? _images.first
+                        : widget.imagePath;
                     SendPrescriptionScreen.open(
                       context,
                       imagePath: primaryPath,
@@ -387,4 +399,3 @@ class _ReviewPrescriptionScreenState extends State<ReviewPrescriptionScreen> {
     );
   }
 }
-

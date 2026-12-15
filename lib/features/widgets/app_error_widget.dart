@@ -73,4 +73,3 @@ class AppErrorWidget extends StatelessWidget {
     );
   }
 }
-

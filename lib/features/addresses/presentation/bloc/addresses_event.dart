@@ -38,4 +38,3 @@ class CreateUserAddressEvent extends AddressesEvent {
 class FetchGovernoratesForAddressEvent extends AddressesEvent {
   const FetchGovernoratesForAddressEvent();
 }
-

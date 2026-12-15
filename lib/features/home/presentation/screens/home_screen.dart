@@ -7,6 +7,8 @@ import 'package:app_health/core/extensions/extension_localization.dart';
 import 'package:app_health/features/home/presentation/widgets/home_category_card_widget.dart';
 import 'package:app_health/features/home/presentation/widgets/home_header_widget.dart';
 import 'package:app_health/features/hospital_list/presentation/screens/hospital_list_screen.dart';
+import 'package:app_health/features/medical_centers/presentation/screens/medical_center_specialties_screen.dart';
+import 'package:app_health/features/optical_centers/presentation/screens/optical_centers_list_screen.dart';
 import 'package:app_health/features/medical_specialties/presentation/screen/medical_specialties_screen.dart';
 import 'package:app_health/features/pharmacies_list/presentation/screens/pharmacies_list_screen.dart';
 import 'package:app_health/res/app_colors.dart';
@@ -120,6 +122,46 @@ class HomeScreen extends StatelessWidget {
                       accentColor: AppColors.colorPrimary,
                       onTap: () {
                         HospitalListScreen.open(context: context);
+                      },
+                    ),
+                    SizedBox(height: 14.h),
+
+                    // Medical Centers
+                    HomeCategoryCardWidget(
+                      title: context.translate(LocalizationKeys.medicalCenters),
+                      description: context.translate(
+                        LocalizationKeys.medicalCentersDesc,
+                      ),
+                      badge: context.translate(LocalizationKeys.medicalCenters),
+                      icon: Icon(
+                        Icons.local_hospital_rounded,
+                        size: 28.r,
+                        color: AppColors.colorPrimary,
+                      ),
+                      iconBackgroundColor: AppColors.lightBlue,
+                      accentColor: AppColors.colorPrimary,
+                      onTap: () {
+                        MedicalCenterSpecialtiesScreen.open(context: context);
+                      },
+                    ),
+                    SizedBox(height: 14.h),
+
+                    // Optical Centers
+                    HomeCategoryCardWidget(
+                      title: context.translate(LocalizationKeys.opticalCenters),
+                      description: context.translate(
+                        LocalizationKeys.opticalCentersDesc,
+                      ),
+                      badge: context.translate(LocalizationKeys.opticalCenters),
+                      icon: Icon(
+                        Icons.visibility_rounded,
+                        size: 28.r,
+                        color: AppColors.colorPrimary,
+                      ),
+                      iconBackgroundColor: AppColors.colorSecondary,
+                      accentColor: AppColors.colorPrimary,
+                      onTap: () {
+                        OpticalCentersListScreen.open(context: context);
                       },
                     ),
                     SizedBox(height: 14.h),

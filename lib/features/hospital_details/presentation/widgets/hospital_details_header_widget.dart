@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:app_health/core/extensions/extension_localization.dart';
 import 'package:app_health/features/hospital_details/data/models/hospital_profile_response_model.dart';
-import 'package:app_health/features/hospital_list/presentation/widgets/hospital_badges_widget.dart';
+import 'package:app_health/features/widgets/app_status_badges_widget.dart';
 import 'package:app_health/features/hospital_list/presentation/widgets/hospital_profile_tabs_widget.dart';
 import 'package:app_health/features/widgets/app_contact_actions_widget.dart';
 import 'package:app_health/features/widgets/app_rating_widget.dart';
@@ -245,7 +245,7 @@ class HospitalDetailsHeaderWidget extends StatelessWidget {
               ),
               SizedBox(height: 12.h),
 
-              HospitalBadgesWidget(
+              AppStatusBadgesWidget(
                 acceptsInsurance: hospital.acceptsPatientInsurance,
                 workingHoursStatus: hospital.workingHoursStatus,
                 specialtiesLabel: hospital.specialtiesCountLabel,

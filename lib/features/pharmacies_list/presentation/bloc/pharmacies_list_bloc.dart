@@ -12,9 +12,8 @@ class PharmaciesListsBloc
   final GetPharmaciesListUseCase getPharmaciesListUseCase;
   Set<String> _favoritePharmacyIds = {};
 
-  PharmaciesListsBloc({
-    required this.getPharmaciesListUseCase,
-  }) : super(PharmaciesListsInitial()) {
+  PharmaciesListsBloc({required this.getPharmaciesListUseCase})
+    : super(PharmaciesListsInitial()) {
     on<GetPharmaciesListsApiEvent>(_getPharmaciesListsApiEvent);
     on<NoMoreDataToLoadEvent>(_noMoreDataToLoadEvent);
     on<ToggleFavoritePharmacyEvent>(_toggleFavoritePharmacyEvent);
@@ -22,38 +21,50 @@ class PharmaciesListsBloc
   }
 
   FutureOr<void> _getPharmaciesListsApiEvent(
-      GetPharmaciesListsApiEvent event,
-      Emitter<PharmaciesListsState> emit) async {
-    emit((event.isFirstLoad())
-        ? PharmacyListLoadingState()
-        : PharmacyListLoadingAsPagingState());
+    GetPharmaciesListsApiEvent event,
+    Emitter<PharmaciesListsState> emit,
+  ) async {
+    emit(
+      (event.isFirstLoad())
+          ? PharmacyListLoadingState()
+          : PharmacyListLoadingAsPagingState(),
+    );
 
     Either<ErrorApiModel, PharmacyListsUiResponse> response =
         await getPharmaciesListUseCase(event.sendModel);
 
-    emit(response.fold(
-      (failure) => PharmacyListErrorState(
-          failure.message, failure.isMessageLocalizationKey),
-      (state) => PharmaciesListsLoadedState(
-        state,
-        favoritePharmacyIds: _favoritePharmacyIds,
+    emit(
+      response.fold(
+        (failure) => PharmacyListErrorState(
+          failure.message,
+          failure.isMessageLocalizationKey,
+        ),
+        (state) => PharmaciesListsLoadedState(
+          state,
+          favoritePharmacyIds: _favoritePharmacyIds,
+        ),
       ),
-    ));
+    );
   }
 
   FutureOr<void> _noMoreDataToLoadEvent(
-      NoMoreDataToLoadEvent event, Emitter<PharmaciesListsState> emit) {
+    NoMoreDataToLoadEvent event,
+    Emitter<PharmaciesListsState> emit,
+  ) {
     emit(NoMorePharmacyDataToLoadState());
   }
 
   FutureOr<void> _changePharmacySearchEvent(
-      ChangePharmacySearchEvent event, Emitter<PharmaciesListsState> emit) {
+    ChangePharmacySearchEvent event,
+    Emitter<PharmaciesListsState> emit,
+  ) {
     // Can be used if debounced search is listened
   }
 
   FutureOr<void> _toggleFavoritePharmacyEvent(
-      ToggleFavoritePharmacyEvent event,
-      Emitter<PharmaciesListsState> emit) {
+    ToggleFavoritePharmacyEvent event,
+    Emitter<PharmaciesListsState> emit,
+  ) {
     final updated = Set<String>.from(_favoritePharmacyIds);
     if (updated.contains(event.pharmacyId)) {
       updated.remove(event.pharmacyId);
@@ -63,10 +74,12 @@ class PharmaciesListsBloc
     _favoritePharmacyIds = updated;
     if (state is PharmaciesListsLoadedState) {
       final loaded = state as PharmaciesListsLoadedState;
-      emit(PharmaciesListsLoadedState(
-        loaded.pharmacyListUiResponse,
-        favoritePharmacyIds: _favoritePharmacyIds,
-      ));
+      emit(
+        PharmaciesListsLoadedState(
+          loaded.pharmacyListUiResponse,
+          favoritePharmacyIds: _favoritePharmacyIds,
+        ),
+      );
     }
   }
 }
@@ -74,4 +87,3 @@ class PharmaciesListsBloc
 // Aliases for compatibility
 typedef PharmaciesListBloc = PharmaciesListsBloc;
 typedef PharmacyListBloc = PharmaciesListsBloc;
-

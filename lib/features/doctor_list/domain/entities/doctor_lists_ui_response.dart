@@ -9,8 +9,7 @@ class DoctorListsUiResponse {
   DoctorListsUiResponse(this.doctorList, this.metaUiModel);
 
   DoctorListsUiResponse.fromApiModel(
-      DoctorListsApiModelSuccessfulResponse model)
-      : doctorList = model.doctorList,
-        metaUiModel = MetaUiModel.fromMetaApiModel(model.metaApiModel);
+    DoctorListsApiModelSuccessfulResponse model,
+  ) : doctorList = model.doctorList,
+      metaUiModel = MetaUiModel.fromMetaApiModel(model.metaApiModel);
 }
-

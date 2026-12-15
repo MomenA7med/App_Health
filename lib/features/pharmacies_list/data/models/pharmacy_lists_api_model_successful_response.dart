@@ -16,9 +16,11 @@ class PharmacyListsDataModel extends Equatable {
 
   factory PharmacyListsDataModel.fromJson(Map<String, dynamic> json) {
     return PharmacyListsDataModel(
-      items: (json['items'] as List<dynamic>?)
-              ?.map((item) =>
-                  PharmacyModel.fromJson(item as Map<String, dynamic>))
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (item) => PharmacyModel.fromJson(item as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       page: json['page'] as int? ?? 1,
@@ -28,11 +30,11 @@ class PharmacyListsDataModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'items': items.map((item) => item.toJson()).toList(),
-        'page': page,
-        'pageSize': pageSize,
-        'totalCount': totalCount,
-      };
+    'items': items.map((item) => item.toJson()).toList(),
+    'page': page,
+    'pageSize': pageSize,
+    'totalCount': totalCount,
+  };
 
   @override
   List<Object?> get props => [items, page, pageSize, totalCount];
@@ -52,14 +54,16 @@ class PharmacyListsApiModelSuccessfulResponse extends Equatable {
   });
 
   factory PharmacyListsApiModelSuccessfulResponse.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     return PharmacyListsApiModelSuccessfulResponse(
       success: json['success'] as bool? ?? false,
       code: json['code'] as String? ?? '',
       message: json['message'] as String? ?? '',
       data: json['data'] != null
           ? PharmacyListsDataModel.fromJson(
-              json['data'] as Map<String, dynamic>)
+              json['data'] as Map<String, dynamic>,
+            )
           : const PharmacyListsDataModel(
               items: [],
               page: 1,
@@ -70,13 +74,12 @@ class PharmacyListsApiModelSuccessfulResponse extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
 }
-

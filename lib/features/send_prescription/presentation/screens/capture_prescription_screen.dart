@@ -327,11 +327,12 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
                               child: FittedBox(
                                 fit: BoxFit.cover,
                                 child: SizedBox(
-                                  width: _controller!.value.previewSize?.height ??
+                                  width:
+                                      _controller!.value.previewSize?.height ??
                                       1,
                                   height:
                                       _controller!.value.previewSize?.width ??
-                                          1,
+                                      1,
                                   child: CameraPreview(_controller!),
                                 ),
                               ),
@@ -491,4 +492,3 @@ class _CapturePrescriptionScreenState extends State<CapturePrescriptionScreen>
     );
   }
 }
-

@@ -5,4 +5,3 @@ abstract class BaseDoctorDetailsRepository {
   Future<DoctorProfileResponseModel> getDoctorProfileApi(String doctorId);
   Future<DoctorReviewsResponseModel> getDoctorReviewsApi(String doctorId);
 }
-

@@ -23,11 +23,11 @@ class DoctorProfileResponseModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 }
 
 class DoctorProfileModel {
@@ -97,7 +97,8 @@ class DoctorProfileModel {
       distanceKm: (json['distanceKm'] as num?)?.toDouble(),
       phoneNumber: json['phoneNumber'] as String?,
       aboutText: json['aboutText'] as String?,
-      qualifications: (json['qualifications'] as List<dynamic>?)
+      qualifications:
+          (json['qualifications'] as List<dynamic>?)
               ?.map((e) => e.toString())
               .toList() ??
           const [],
@@ -108,36 +109,36 @@ class DoctorProfileModel {
           json['acceptsPatientInsurance'] as bool? ?? false,
       acceptedInsuranceCompanies:
           (json['acceptedInsuranceCompanies'] as List<dynamic>?)
-                  ?.map((e) => e.toString())
-                  .toList() ??
-              const [],
+              ?.map((e) => e.toString())
+              .toList() ??
+          const [],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'specialtyId': specialtyId,
-        'name': name,
-        'specializationTitle': specializationTitle,
-        'ratingAverage': ratingAverage,
-        'totalReviews': totalReviews,
-        'clinicName': clinicName,
-        'clinicAddress': clinicAddress,
-        'locationType': locationType,
-        'cityLocation': cityLocation,
-        'area': area,
-        'areaId': areaId,
-        'governorateId': governorateId,
-        'distanceKm': distanceKm,
-        'phoneNumber': phoneNumber,
-        'aboutText': aboutText,
-        'qualifications': qualifications,
-        'workingHours': workingHours,
-        'imageUrl': imageUrl,
-        'isFavorite': isFavorite,
-        'acceptsPatientInsurance': acceptsPatientInsurance,
-        'acceptedInsuranceCompanies': acceptedInsuranceCompanies,
-      };
+    'id': id,
+    'specialtyId': specialtyId,
+    'name': name,
+    'specializationTitle': specializationTitle,
+    'ratingAverage': ratingAverage,
+    'totalReviews': totalReviews,
+    'clinicName': clinicName,
+    'clinicAddress': clinicAddress,
+    'locationType': locationType,
+    'cityLocation': cityLocation,
+    'area': area,
+    'areaId': areaId,
+    'governorateId': governorateId,
+    'distanceKm': distanceKm,
+    'phoneNumber': phoneNumber,
+    'aboutText': aboutText,
+    'qualifications': qualifications,
+    'workingHours': workingHours,
+    'imageUrl': imageUrl,
+    'isFavorite': isFavorite,
+    'acceptsPatientInsurance': acceptsPatientInsurance,
+    'acceptedInsuranceCompanies': acceptedInsuranceCompanies,
+  };
 
   DoctorProfileModel copyWith({
     String? id,
@@ -191,4 +192,3 @@ class DoctorProfileModel {
     );
   }
 }
-

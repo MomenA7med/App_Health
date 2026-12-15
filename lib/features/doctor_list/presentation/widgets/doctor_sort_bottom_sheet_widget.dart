@@ -73,9 +73,7 @@ class _DoctorSortBottomSheetWidgetState
               : Colors.white,
           borderRadius: BorderRadius.circular(26.r),
           border: Border.all(
-            color: isSelected
-                ? AppColors.colorPrimary
-                : AppColors.borderLight,
+            color: isSelected ? AppColors.colorPrimary : AppColors.borderLight,
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -212,4 +210,3 @@ class _DoctorSortBottomSheetWidgetState
     );
   }
 }
-

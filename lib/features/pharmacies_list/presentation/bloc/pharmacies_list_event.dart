@@ -34,4 +34,3 @@ class ToggleFavoritePharmacyEvent extends PharmaciesListsEvent {
 // Aliases for compatibility
 typedef PharmacyListEvent = PharmaciesListsEvent;
 typedef GetPharmacyListsApiEvent = GetPharmaciesListsApiEvent;
-

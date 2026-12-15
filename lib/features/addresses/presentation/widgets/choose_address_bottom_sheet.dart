@@ -45,8 +45,9 @@ class ChooseAddressBottomSheet extends StatefulWidget {
 
     final getUserAddressesUseCase = GetUserAddressesUseCase(repository);
     final createUserAddressUseCase = CreateUserAddressUseCase(repository);
-    final getAddressGovernoratesUseCase =
-        GetAddressGovernoratesUseCase(repository);
+    final getAddressGovernoratesUseCase = GetAddressGovernoratesUseCase(
+      repository,
+    );
 
     return showModalBottomSheet<UserAddressModel>(
       context: context,
@@ -89,10 +90,8 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
     final bloc = context.read<AddressesBloc>();
     final newAddress = await Navigator.of(context).push<UserAddressModel>(
       MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: bloc,
-          child: const AddAddressScreen(),
-        ),
+        builder: (_) =>
+            BlocProvider.value(value: bloc, child: const AddAddressScreen()),
       ),
     );
 
@@ -152,8 +151,9 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   Text(
-                    context
-                        .translate(LocalizationKeys.detectLocationAutomatically),
+                    context.translate(
+                      LocalizationKeys.detectLocationAutomatically,
+                    ),
                     style: TextStyle(
                       fontSize: 12.sp,
                       height: 20 / 12,
@@ -272,9 +272,9 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                           AppElevatedButton.withTitle(
                             title: context.translate(LocalizationKeys.retry),
                             onPressed: () {
-                              context
-                                  .read<AddressesBloc>()
-                                  .add(const FetchUserAddressesEvent());
+                              context.read<AddressesBloc>().add(
+                                const FetchUserAddressesEvent(),
+                              );
                             },
                           ),
                         ],
@@ -288,8 +288,9 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                         padding: EdgeInsets.symmetric(vertical: 20.h),
                         child: Center(
                           child: Text(
-                            context
-                                .translate(LocalizationKeys.noSavedAddresses),
+                            context.translate(
+                              LocalizationKeys.noSavedAddresses,
+                            ),
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: AppColors.textBody,
@@ -301,7 +302,8 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
 
                     // Highlight the address passed by the caller; otherwise
                     // the one the API marks as the current location.
-                    final selectedId = _selectedAddress?.id ??
+                    final selectedId =
+                        _selectedAddress?.id ??
                         state.items
                             .where((a) => a.isCurrentLocation)
                             .map((a) => a.id)
@@ -322,9 +324,9 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
                             setState(() {
                               _selectedAddress = address;
                             });
-                            context
-                                .read<AddressesBloc>()
-                                .add(SelectAddressEvent(address));
+                            context.read<AddressesBloc>().add(
+                              SelectAddressEvent(address),
+                            );
                             widget.onSelectAddress?.call(address);
                             Navigator.of(context).pop(address);
                           },
@@ -366,4 +368,3 @@ class _ChooseAddressBottomSheetState extends State<ChooseAddressBottomSheet> {
     );
   }
 }
-

@@ -113,9 +113,8 @@ class PrescriptionAttachmentCardWidget extends StatelessWidget {
                     end: -2.w,
                     child: _buildRemoveButton(
                       size: 28,
-                      onTap: () => onRemoveAt != null
-                          ? onRemoveAt!(index)
-                          : onRemove(),
+                      onTap: () =>
+                          onRemoveAt != null ? onRemoveAt!(index) : onRemove(),
                     ),
                   ),
                 ],
@@ -145,10 +144,7 @@ class PrescriptionAttachmentCardWidget extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius.r),
         child: hasFile
-            ? Image.file(
-                File(path),
-                fit: BoxFit.cover,
-              )
+            ? Image.file(File(path), fit: BoxFit.cover)
             : Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -181,7 +177,9 @@ class PrescriptionAttachmentCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final effectiveImages = (imagePaths != null && imagePaths!.isNotEmpty)
         ? imagePaths!
-        : (imagePath != null && imagePath!.isNotEmpty ? [imagePath!] : <String>[]);
+        : (imagePath != null && imagePath!.isNotEmpty
+              ? [imagePath!]
+              : <String>[]);
 
     final int count = effectiveImages.length;
     final String countLabel;
@@ -210,7 +208,9 @@ class PrescriptionAttachmentCardWidget extends StatelessWidget {
         children: [
           // Prescription thumbnail (right in RTL)
           _buildSingleThumbnail(
-            effectiveImages.isNotEmpty ? effectiveImages.first : (imagePath ?? ''),
+            effectiveImages.isNotEmpty
+                ? effectiveImages.first
+                : (imagePath ?? ''),
           ),
           SizedBox(width: 12.w),
 

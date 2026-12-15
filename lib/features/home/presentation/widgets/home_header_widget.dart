@@ -11,10 +11,7 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class HomeHeaderWidget extends StatelessWidget {
   final VoidCallback? onLogoutTap;
 
-  const HomeHeaderWidget({
-    super.key,
-    this.onLogoutTap,
-  });
+  const HomeHeaderWidget({super.key, this.onLogoutTap});
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +25,7 @@ class HomeHeaderWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(24.r),
-        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24.r)),
         boxShadow: [
           BoxShadow(
             color: AppColors.shadowColor,

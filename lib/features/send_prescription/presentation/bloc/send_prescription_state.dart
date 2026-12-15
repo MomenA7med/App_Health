@@ -118,24 +118,23 @@ class SendPrescriptionState extends Equatable {
 
   @override
   List<Object?> get props => [
-        status,
-        imagePath,
-        imagePaths,
-        isWithoutPrescription,
-        locationStrategy,
-        savedAddresses,
-        selectedSavedAddress,
-        governorates,
-        selectedGovernorate,
-        selectedArea,
-        availablePharmacies,
-        selectedPharmacies,
-        isLoadingPharmacies,
-        isDirectPharmacy,
-        orderDetails,
-        errorMessage,
-        isErrorLocalizationKey,
-        submittedOrder,
-      ];
+    status,
+    imagePath,
+    imagePaths,
+    isWithoutPrescription,
+    locationStrategy,
+    savedAddresses,
+    selectedSavedAddress,
+    governorates,
+    selectedGovernorate,
+    selectedArea,
+    availablePharmacies,
+    selectedPharmacies,
+    isLoadingPharmacies,
+    isDirectPharmacy,
+    orderDetails,
+    errorMessage,
+    isErrorLocalizationKey,
+    submittedOrder,
+  ];
 }
-

@@ -49,7 +49,8 @@ class SendPrescriptionApiManager {
 
   Future<void> getPharmaciesApi({
     required PharmacyListSendModel sendModel,
-    required Future<void> Function(PharmacyListsApiModelSuccessfulResponse) success,
+    required Future<void> Function(PharmacyListsApiModelSuccessfulResponse)
+    success,
     required void Function(ErrorApiModel) fail,
   }) async {
     try {
@@ -58,8 +59,9 @@ class SendPrescriptionApiManager {
         queryParameters: sendModel.toMap(),
       );
       final extractedData = response.data as Map<String, dynamic>;
-      final result =
-          PharmacyListsApiModelSuccessfulResponse.fromJson(extractedData);
+      final result = PharmacyListsApiModelSuccessfulResponse.fromJson(
+        extractedData,
+      );
       await success(result);
     } catch (error) {
       fail(ErrorApiModel.identifyError(error: error));
@@ -79,7 +81,9 @@ class SendPrescriptionApiManager {
         await success(addressData.items);
       } else if (dataJson is List<dynamic>) {
         final items = dataJson
-            .map((item) => UserAddressModel.fromJson(item as Map<String, dynamic>))
+            .map(
+              (item) => UserAddressModel.fromJson(item as Map<String, dynamic>),
+            )
             .toList();
         await success(items);
       } else {
@@ -90,4 +94,3 @@ class SendPrescriptionApiManager {
     }
   }
 }
-

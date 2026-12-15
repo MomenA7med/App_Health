@@ -16,14 +16,14 @@ class HospitalDetailsApiManager {
     await dioApiManager.dio
         .get(ApiUrls.hospitalProfile(hospitalId))
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      HospitalProfileResponseModel wrapper =
-          HospitalProfileResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          HospitalProfileResponseModel wrapper =
+              HospitalProfileResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 }
-

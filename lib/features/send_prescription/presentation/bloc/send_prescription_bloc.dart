@@ -363,8 +363,9 @@ class SendPrescriptionBloc
 
       // Direct order: send the user's default saved address when there is
       // one, otherwise the pharmacy's own governorate/area.
-      final directPharmacy =
-          state.isDirectPharmacy ? state.selectedPharmacies.first : null;
+      final directPharmacy = state.isDirectPharmacy
+          ? state.selectedPharmacies.first
+          : null;
       final useSavedAddress = directPharmacy != null
           ? state.selectedSavedAddress != null
           : state.locationStrategy == 1;
@@ -372,8 +373,7 @@ class SendPrescriptionBloc
       final sendModel = SendPrescriptionSendModel(
         prescriptionImages: effectiveImages,
         locationStrategy: useSavedAddress ? 1 : 0,
-        savedAddressId:
-            useSavedAddress ? state.selectedSavedAddress?.id : null,
+        savedAddressId: useSavedAddress ? state.selectedSavedAddress?.id : null,
         governorateId: useSavedAddress
             ? null
             : (directPharmacy?.governorateId ?? state.selectedGovernorate?.id),

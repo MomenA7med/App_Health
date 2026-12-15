@@ -34,10 +34,7 @@ class HomeCategoryCardWidget extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(
-              color: AppColors.cardBorder,
-              width: 1.2,
-            ),
+            border: Border.all(color: AppColors.cardBorder, width: 1.2),
             boxShadow: [
               BoxShadow(
                 color: AppColors.shadowColor,
@@ -133,4 +130,3 @@ class HomeCategoryCardWidget extends StatelessWidget {
     );
   }
 }
-

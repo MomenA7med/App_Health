@@ -16,20 +16,19 @@ class CreateAddressSendModel extends Equatable {
   });
 
   Map<String, dynamic> toJson() => {
-        'addressName': addressName,
-        'governorateId': governorate,
-        'areaId': area,
-        'detailedAddress': detailedAddress,
-        'isCurrentLocation': isCurrentLocation,
-      };
+    'addressName': addressName,
+    'governorateId': governorate,
+    'areaId': area,
+    'detailedAddress': detailedAddress,
+    'isCurrentLocation': isCurrentLocation,
+  };
 
   @override
   List<Object?> get props => [
-        addressName,
-        governorate,
-        area,
-        detailedAddress,
-        isCurrentLocation,
-      ];
+    addressName,
+    governorate,
+    area,
+    detailedAddress,
+    isCurrentLocation,
+  ];
 }
-

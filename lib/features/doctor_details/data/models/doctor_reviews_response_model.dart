@@ -23,11 +23,11 @@ class DoctorReviewsResponseModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 }
 
 class DoctorReviewsDataModel {
@@ -53,13 +53,18 @@ class DoctorReviewsDataModel {
     return DoctorReviewsDataModel(
       ratingAverage: (json['ratingAverage'] as num?)?.toDouble() ?? 0.0,
       totalReviews: (json['totalReviews'] as num?)?.toInt() ?? 0,
-      breakdown: (json['breakdown'] as List<dynamic>?)
+      breakdown:
+          (json['breakdown'] as List<dynamic>?)
               ?.map(
-                  (e) => ReviewBreakdownModel.fromJson(e as Map<String, dynamic>))
+                (e) => ReviewBreakdownModel.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           const [],
-      items: (json['items'] as List<dynamic>?)
-              ?.map((e) => DoctorReviewModel.fromJson(e as Map<String, dynamic>))
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (e) => DoctorReviewModel.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           const [],
       page: (json['page'] as num?)?.toInt() ?? 1,
@@ -69,24 +74,21 @@ class DoctorReviewsDataModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'ratingAverage': ratingAverage,
-        'totalReviews': totalReviews,
-        'breakdown': breakdown.map((e) => e.toJson()).toList(),
-        'items': items.map((e) => e.toJson()).toList(),
-        'page': page,
-        'pageSize': pageSize,
-        'totalCount': totalCount,
-      };
+    'ratingAverage': ratingAverage,
+    'totalReviews': totalReviews,
+    'breakdown': breakdown.map((e) => e.toJson()).toList(),
+    'items': items.map((e) => e.toJson()).toList(),
+    'page': page,
+    'pageSize': pageSize,
+    'totalCount': totalCount,
+  };
 }
 
 class ReviewBreakdownModel {
   final int rating;
   final int count;
 
-  const ReviewBreakdownModel({
-    required this.rating,
-    required this.count,
-  });
+  const ReviewBreakdownModel({required this.rating, required this.count});
 
   factory ReviewBreakdownModel.fromJson(Map<String, dynamic> json) {
     return ReviewBreakdownModel(
@@ -95,10 +97,7 @@ class ReviewBreakdownModel {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'rating': rating,
-        'count': count,
-      };
+  Map<String, dynamic> toJson() => {'rating': rating, 'count': count};
 }
 
 class DoctorReviewModel {
@@ -127,12 +126,12 @@ class DoctorReviewModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'patientName': patientName,
-        'rating': rating,
-        'comment': comment,
-        'createdAt': createdAt,
-      };
+    'id': id,
+    'patientName': patientName,
+    'rating': rating,
+    'comment': comment,
+    'createdAt': createdAt,
+  };
 
   String get formattedTimeAgo {
     try {
@@ -145,7 +144,9 @@ class DoctorReviewModel {
         final weeks = (difference.inDays / 7).floor();
         return weeks == 1 ? 'منذ أسبوع' : 'منذ $weeks أسابيع';
       } else if (difference.inDays >= 1) {
-        return difference.inDays == 1 ? 'منذ يوم' : 'منذ ${difference.inDays} أيام';
+        return difference.inDays == 1
+            ? 'منذ يوم'
+            : 'منذ ${difference.inDays} أيام';
       } else if (difference.inHours >= 1) {
         return 'منذ ${difference.inHours} ساعة';
       } else {
@@ -156,4 +157,3 @@ class DoctorReviewModel {
     }
   }
 }
-

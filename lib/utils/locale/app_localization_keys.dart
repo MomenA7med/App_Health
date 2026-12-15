@@ -202,6 +202,35 @@ class LocalizationKeys {
   static const hospitalProfileError = 'hospital_profile_error';
   static const specialties = 'specialties';
 
+  /// Medical centers
+  static const medicalCenters = 'medical_centers';
+  static const chooseCenterSpecialty = 'choose_center_specialty';
+  static const chooseCenterSpecialtyDesc = 'choose_center_specialty_desc';
+  static const medicalCentersCount = 'medical_centers_count';
+  static const searchMedicalCenters = 'search_medical_centers';
+  static const noMedicalCentersFound = 'no_medical_centers_found';
+  static const noMedicalCentersDesc = 'no_medical_centers_desc';
+  static const sortMedicalCenters = 'sort_medical_centers';
+  static const aboutTheCenter = 'about_the_center';
+  static const aboutTheCenterTab = 'about_the_center_tab';
+  static const closedDay = 'closed_day';
+  static const medicalCentersDesc = 'medical_centers_desc';
+
+  /// Optical centers
+  static const opticalCenters = 'optical_centers';
+  static const opticalCentersCount = 'optical_centers_count';
+  static const searchOpticalCenters = 'search_optical_centers';
+  static const noOpticalCentersFound = 'no_optical_centers_found';
+  static const noOpticalCentersDesc = 'no_optical_centers_desc';
+  static const sortOpticalCenters = 'sort_optical_centers';
+  static const opticalCentersDesc = 'optical_centers_desc';
+  static const services = 'services';
+  static const availableServices = 'available_services';
+  static const searchServiceHint = 'search_service_hint';
+  static const noServicesFound = 'no_services_found';
+  static const serviceType = 'service_type';
+  static const allServices = 'all_services';
+
   /// Pharmacies
   static const pharmacies = 'pharmacies';
   static const searchPharmacies = 'search_pharmacies';

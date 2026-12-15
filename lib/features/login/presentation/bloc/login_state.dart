@@ -65,4 +65,3 @@ class SetLoggedInUserState extends LoginState {
   @override
   List<Object> get props => [identityHashCode(this)];
 }
-

@@ -28,4 +28,3 @@ class ChangeHospitalDetailsTabEvent extends HospitalDetailsEvent {
 class ToggleHospitalFavoriteEvent extends HospitalDetailsEvent {
   const ToggleHospitalFavoriteEvent();
 }
-

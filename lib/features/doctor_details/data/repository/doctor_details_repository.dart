@@ -42,4 +42,3 @@ class DoctorDetailsRepository implements BaseDoctorDetailsRepository {
     return reviewsResponse;
   }
 }
-

@@ -26,11 +26,12 @@ class SendPrescriptionSendModel extends Equatable {
     this.areaId,
     this.pharmacyIds = const [],
     this.orderDetails,
-  })  : prescriptionImages = prescriptionImages ??
-            imagePaths ??
-            (imagePath != null && imagePath.isNotEmpty ? [imagePath] : const []),
-        _legacyImageBytes = imageBytes,
-        _legacyImageName = imageName;
+  }) : prescriptionImages =
+           prescriptionImages ??
+           imagePaths ??
+           (imagePath != null && imagePath.isNotEmpty ? [imagePath] : const []),
+       _legacyImageBytes = imageBytes,
+       _legacyImageName = imageName;
 
   final List<int>? _legacyImageBytes;
   final String? _legacyImageName;
@@ -71,17 +72,15 @@ class SendPrescriptionSendModel extends Equatable {
       for (int i = 0; i < prescriptionImages.length; i++) {
         final path = prescriptionImages[i];
         if (path.trim().isNotEmpty) {
-          final name = (prescriptionImagesNames != null &&
+          final name =
+              (prescriptionImagesNames != null &&
                   prescriptionImagesNames!.length > i)
               ? prescriptionImagesNames![i]
               : path.split('/').last;
           formData.files.add(
             MapEntry(
               'PrescriptionImages',
-              await MultipartFile.fromFile(
-                path,
-                filename: name,
-              ),
+              await MultipartFile.fromFile(path, filename: name),
             ),
           );
         }
@@ -90,17 +89,15 @@ class SendPrescriptionSendModel extends Equatable {
         prescriptionImagesBytes!.isNotEmpty) {
       for (int i = 0; i < prescriptionImagesBytes!.length; i++) {
         final bytes = prescriptionImagesBytes![i];
-        final name = (prescriptionImagesNames != null &&
+        final name =
+            (prescriptionImagesNames != null &&
                 prescriptionImagesNames!.length > i)
             ? prescriptionImagesNames![i]
             : 'prescription_$i.jpg';
         formData.files.add(
           MapEntry(
             'PrescriptionImages',
-            MultipartFile.fromBytes(
-              bytes,
-              filename: name,
-            ),
+            MultipartFile.fromBytes(bytes, filename: name),
           ),
         );
       }
@@ -109,10 +106,7 @@ class SendPrescriptionSendModel extends Equatable {
       formData.files.add(
         MapEntry(
           'PrescriptionImages',
-          MultipartFile.fromBytes(
-            _legacyImageBytes,
-            filename: name,
-          ),
+          MultipartFile.fromBytes(_legacyImageBytes, filename: name),
         ),
       );
     }
@@ -122,15 +116,14 @@ class SendPrescriptionSendModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        prescriptionImages,
-        prescriptionImagesBytes,
-        prescriptionImagesNames,
-        locationStrategy,
-        savedAddressId,
-        governorateId,
-        areaId,
-        pharmacyIds,
-        orderDetails,
-      ];
+    prescriptionImages,
+    prescriptionImagesBytes,
+    prescriptionImagesNames,
+    locationStrategy,
+    savedAddressId,
+    governorateId,
+    areaId,
+    pharmacyIds,
+    orderDetails,
+  ];
 }
-

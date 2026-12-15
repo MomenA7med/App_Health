@@ -15,15 +15,17 @@ class GetDoctorReviewsUseCase
     String params,
   ) async {
     late Either<ErrorApiModel, DoctorReviewsResponseModel> state;
-    await repository.getDoctorReviewsApi(params).then((reviews) {
-      state = Right(reviews);
-    }).catchError((onError) {
-      final ErrorApiModel errorApiModel = onError is ErrorApiModel
-          ? onError
-          : ErrorApiModel.identifyError(error: onError);
-      state = Left(errorApiModel);
-    });
+    await repository
+        .getDoctorReviewsApi(params)
+        .then((reviews) {
+          state = Right(reviews);
+        })
+        .catchError((onError) {
+          final ErrorApiModel errorApiModel = onError is ErrorApiModel
+              ? onError
+              : ErrorApiModel.identifyError(error: onError);
+          state = Left(errorApiModel);
+        });
     return state;
   }
 }
-

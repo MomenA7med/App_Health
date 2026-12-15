@@ -18,8 +18,8 @@ class DoctorBookingBottomBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final feeText = consultationFee != null
         ? (consultationFee! % 1 == 0
-            ? consultationFee!.toInt().toString()
-            : consultationFee!.toStringAsFixed(1))
+              ? consultationFee!.toInt().toString()
+              : consultationFee!.toStringAsFixed(1))
         : '350';
 
     if (onProceedTap == null) {
@@ -156,9 +156,7 @@ class DoctorBookingBottomBarWidget extends StatelessWidget {
                 onTap: onProceedTap,
                 borderRadius: BorderRadius.circular(14.r),
                 child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 12.h,
-                  ),
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
                   decoration: BoxDecoration(
                     color: AppColors.colorPrimary,
                     borderRadius: BorderRadius.circular(14.r),

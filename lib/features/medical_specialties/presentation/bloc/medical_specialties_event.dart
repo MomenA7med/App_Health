@@ -19,4 +19,3 @@ class SearchSpecialtiesEvent extends MedicalSpecialtiesEvent {
   @override
   List<Object?> get props => [query];
 }
-

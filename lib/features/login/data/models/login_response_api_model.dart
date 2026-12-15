@@ -71,7 +71,8 @@ class LoginDataModel {
       role: (json['role'] as num?)?.toInt() ?? 0,
       requiresProfileCompletion:
           json['requiresProfileCompletion'] as bool? ?? false,
-      missingFields: (json['missingFields'] as List<dynamic>?)
+      missingFields:
+          (json['missingFields'] as List<dynamic>?)
               ?.map((e) => e.toString())
               .toList() ??
           [],

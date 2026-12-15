@@ -12,7 +12,8 @@ class PharmaciesListRepository implements BasePharmaciesListRepository {
 
   @override
   Future<PharmacyListsApiModelSuccessfulResponse> getPharmaciesListsApi(
-      PharmacyListSendModel sendModel) async {
+    PharmacyListSendModel sendModel,
+  ) async {
     late PharmacyListsApiModelSuccessfulResponse response;
 
     await pharmaciesListApiManager.getPharmaciesListApi(
@@ -55,4 +56,3 @@ class PharmaciesListRepository implements BasePharmaciesListRepository {
     return response;
   }
 }
-

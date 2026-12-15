@@ -13,24 +13,25 @@ class GetPharmaciesListUseCase
 
   @override
   Future<Either<ErrorApiModel, PharmacyListsUiResponse>> call(
-      PharmacyListSendModel params) async {
+    PharmacyListSendModel params,
+  ) async {
     late Either<ErrorApiModel, PharmacyListsUiResponse> state;
 
     await pharmaciesListRepository
         .getPharmaciesListsApi(params)
         .then((response) {
-      PharmacyListsUiResponse uiResponse =
-          PharmacyListsUiResponse.fromApiModel(response);
+          PharmacyListsUiResponse uiResponse =
+              PharmacyListsUiResponse.fromApiModel(response);
 
-      state = Right(uiResponse);
-    }).catchError((onError) {
-      ErrorApiModel errorApiModel = onError is ErrorApiModel
-          ? onError
-          : ErrorApiModel.identifyError(error: onError);
-      state = Left(errorApiModel);
-    });
+          state = Right(uiResponse);
+        })
+        .catchError((onError) {
+          ErrorApiModel errorApiModel = onError is ErrorApiModel
+              ? onError
+              : ErrorApiModel.identifyError(error: onError);
+          state = Left(errorApiModel);
+        });
 
     return state;
   }
 }
-

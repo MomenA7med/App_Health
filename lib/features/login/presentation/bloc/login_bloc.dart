@@ -73,7 +73,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     );
   }
 
-
   FutureOr<void> _setLoggedInUserEvent(
     SetLoggedInUserEvent event,
     Emitter<LoginState> emit,

@@ -69,7 +69,8 @@ class _LocationFilterSelectorWidgetState
     final matches = governorates.where(
       (g) =>
           (selectedGovernorateId != null && g.id == selectedGovernorateId) ||
-          (selectedGovernorateName != null && g.name == selectedGovernorateName),
+          (selectedGovernorateName != null &&
+              g.name == selectedGovernorateName),
     );
     return matches.isNotEmpty ? matches.first : null;
   }
@@ -143,8 +144,9 @@ class _LocationFilterSelectorWidgetState
                   context.translate(LocalizationKeys.selectArea),
                   style: TextStyle(
                     fontSize: 14.sp,
-                    fontWeight:
-                        isAreaSelected ? FontWeight.bold : FontWeight.w500,
+                    fontWeight: isAreaSelected
+                        ? FontWeight.bold
+                        : FontWeight.w500,
                     color: isAreaSelected
                         ? AppColors.colorPrimary
                         : AppColors.textBody,
@@ -179,8 +181,9 @@ class _LocationFilterSelectorWidgetState
                   context.translate(LocalizationKeys.savedAddress),
                   style: TextStyle(
                     fontSize: 14.sp,
-                    fontWeight:
-                        !isAreaSelected ? FontWeight.bold : FontWeight.w500,
+                    fontWeight: !isAreaSelected
+                        ? FontWeight.bold
+                        : FontWeight.w500,
                     color: !isAreaSelected
                         ? AppColors.colorPrimary
                         : AppColors.textBody,
@@ -204,7 +207,9 @@ class _LocationFilterSelectorWidgetState
           (selectedAreaId != null && a.id == selectedAreaId) ||
           (selectedAreaName != null && a.name == selectedAreaName),
     );
-    final validAreaId = validAreaMatch.isNotEmpty ? validAreaMatch.first.id : null;
+    final validAreaId = validAreaMatch.isNotEmpty
+        ? validAreaMatch.first.id
+        : null;
 
     return Row(
       children: [
@@ -386,8 +391,8 @@ class _LocationFilterSelectorWidgetState
     final title = address == null
         ? context.translate(LocalizationKeys.chooseAddress)
         : (address.addressName.isNotEmpty
-            ? address.addressName
-            : context.translate(LocalizationKeys.savedAddress));
+              ? address.addressName
+              : context.translate(LocalizationKeys.savedAddress));
     final subtitle = address == null
         ? context.translate(LocalizationKeys.fromAddressesOrCurrentLocation)
         : _addressSubtitle(address);
@@ -471,4 +476,3 @@ class _LocationFilterSelectorWidgetState
     );
   }
 }
-

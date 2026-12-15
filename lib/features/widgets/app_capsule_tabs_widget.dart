@@ -40,9 +40,7 @@ class AppCapsuleTabsWidget extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.white
-                      : AppColors.tabBackground,
+                  color: isSelected ? AppColors.white : AppColors.tabBackground,
                   borderRadius: BorderRadius.circular(20.r),
                   boxShadow: isSelected
                       ? [

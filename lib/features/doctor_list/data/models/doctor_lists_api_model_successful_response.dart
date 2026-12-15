@@ -8,13 +8,12 @@ class DoctorListsApiModelSuccessfulResponse {
   DoctorListsApiModelSuccessfulResponse(this.doctorList, this.metaApiModel);
 
   DoctorListsApiModelSuccessfulResponse.fromJson(Map<String, dynamic> json)
-      : doctorList = (json["data"]?["items"] != null)
-            ? (json["data"]?["items"] as List<dynamic>).map((item) {
-                return DoctorModel.fromJson(item as Map<String, dynamic>);
-              }).toList()
-            : [],
-        metaApiModel = (json["data"] != null)
-            ? MetaApiModel.fromJson(json["data"] as Map<String, dynamic>)
-            : MetaApiModel.emptyOne();
+    : doctorList = (json["data"]?["items"] != null)
+          ? (json["data"]?["items"] as List<dynamic>).map((item) {
+              return DoctorModel.fromJson(item as Map<String, dynamic>);
+            }).toList()
+          : [],
+      metaApiModel = (json["data"] != null)
+          ? MetaApiModel.fromJson(json["data"] as Map<String, dynamic>)
+          : MetaApiModel.emptyOne();
 }
-

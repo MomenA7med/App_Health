@@ -28,14 +28,16 @@ class AppRatingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveRatingStyle = ratingStyle ??
+    final effectiveRatingStyle =
+        ratingStyle ??
         TextStyle(
           fontSize: 13.sp,
           fontWeight: FontWeight.bold,
           color: AppColors.buttonBlackTextColor,
         );
 
-    final effectiveReviewsStyle = reviewsStyle ??
+    final effectiveReviewsStyle =
+        reviewsStyle ??
         TextStyle(
           fontSize: 12.sp,
           color: AppColors.textSecondary,
@@ -45,16 +47,9 @@ class AppRatingWidget extends StatelessWidget {
     return Row(
       mainAxisSize: mainAxisSize,
       children: [
-        Icon(
-          Icons.star_rounded,
-          size: starSize,
-          color: starColor,
-        ),
+        Icon(Icons.star_rounded, size: starSize, color: starColor),
         SizedBox(width: 4.w),
-        Text(
-          ratingAverage.toStringAsFixed(1),
-          style: effectiveRatingStyle,
-        ),
+        Text(ratingAverage.toStringAsFixed(1), style: effectiveRatingStyle),
         if (showReviews && totalReviews != null) ...[
           SizedBox(width: 4.w),
           Text(
@@ -66,4 +61,3 @@ class AppRatingWidget extends StatelessWidget {
     );
   }
 }
-

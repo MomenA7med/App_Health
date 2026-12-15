@@ -43,12 +43,8 @@ class HospitalDetailsErrorState extends HospitalDetailsState {
   final String message;
   final bool isMessageLocalizationKey;
 
-  const HospitalDetailsErrorState(
-    this.message,
-    this.isMessageLocalizationKey,
-  );
+  const HospitalDetailsErrorState(this.message, this.isMessageLocalizationKey);
 
   @override
   List<Object?> get props => [message, isMessageLocalizationKey];
 }
-

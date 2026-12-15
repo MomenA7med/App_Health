@@ -54,6 +54,22 @@ class ApiUrls {
   static const insuranceCompanies = "/api/insurance-companies";
   static const governorates = "/api/governorates";
 
+  /// Medical centers
+  static const medicalCenterSpecialties = "/api/v1/medical-centers/specialties";
+  static const medicalCentersFilter = "/api/v1/medical-centers/filter";
+  static String medicalCenterProfile(String id) =>
+      "/api/v1/medical-centers/$id";
+  static String medicalCenterFavorite(String id) =>
+      "/api/v1/medical-centers/$id/favorites";
+
+  /// Optical centers
+  static const opticalCenterServices = "/api/v1/optical-centers/services";
+  static const opticalCentersFilter = "/api/v1/optical-centers/filter";
+  static String opticalCenterProfile(String id) =>
+      "/api/v1/optical-centers/$id";
+  static String opticalCenterFavorite(String id) =>
+      "/api/v1/optical-centers/$id/favorites";
+
   /// Hospitals
   static const hospitalsFilter = "/api/hospitals/filter";
   static String hospitalProfile(String hospitalId) =>

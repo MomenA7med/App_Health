@@ -42,4 +42,3 @@ class MedicalSpecialtiesErrorState extends MedicalSpecialtiesState {
   @override
   List<Object?> get props => [errorMessage, isLocalizationKey];
 }
-

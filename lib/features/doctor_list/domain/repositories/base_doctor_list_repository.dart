@@ -5,7 +5,8 @@ import 'package:app_health/features/doctor_list/data/models/insurance_company_mo
 
 abstract class BaseDoctorListRepository {
   Future<DoctorListsApiModelSuccessfulResponse> getDoctorListsApi(
-      DoctorListSendModel sendModel);
+    DoctorListSendModel sendModel,
+  );
   Future<InsuranceCompaniesResponseModel> getInsuranceCompaniesApi();
   Future<GovernoratesResponseModel> getGovernoratesApi();
 }

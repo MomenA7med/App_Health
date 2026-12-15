@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:app_health/features/hospital_list/data/models/hospital_model.dart';
-import 'package:app_health/features/hospital_list/presentation/widgets/hospital_badges_widget.dart';
+import 'package:app_health/features/widgets/app_status_badges_widget.dart';
 import 'package:app_health/features/widgets/app_favorite_button.dart';
 import 'package:app_health/features/widgets/app_rating_widget.dart';
 import 'package:app_health/features/widgets/location_distance_widget.dart';
@@ -164,7 +164,7 @@ class HospitalCardWidget extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 8.h),
-                        HospitalBadgesWidget(
+                        AppStatusBadgesWidget(
                           acceptsInsurance: hospital.acceptsPatientInsurance,
                           workingHoursStatus: hospital.workingHoursStatus,
                           specialtiesLabel: hospital.specialtiesCountLabel,

@@ -5,8 +5,8 @@ import 'package:app_health/features/doctor_list/data/models/governorate_model.da
 abstract class BaseAddressesRepository {
   Future<UserAddressesResponseModel> getUserAddressesApi();
   Future<CreateAddressResponseModel> createUserAddressApi(
-      CreateAddressSendModel sendModel);
+    CreateAddressSendModel sendModel,
+  );
   Future<CreateAddressResponseModel> setDefaultAddressApi(String addressId);
   Future<GovernoratesResponseModel> getGovernoratesApi();
 }
-

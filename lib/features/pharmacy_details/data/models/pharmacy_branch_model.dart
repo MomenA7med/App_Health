@@ -47,19 +47,19 @@ class PharmacyBranchModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'branchName': branchName,
-        'address': address,
-        'distanceKm': distanceKm,
-        'workingHoursStatus': workingHoursStatus,
-        'isTwentyFourHours': isTwentyFourHours,
-        'isOpenNow': isOpenNow,
-        'governorateId': governorateId,
-        'governorateName': governorateName,
-        'areaId': areaId,
-        'areaName': areaName,
-        'isPrimary': isPrimary,
-      };
+    'id': id,
+    'branchName': branchName,
+    'address': address,
+    'distanceKm': distanceKm,
+    'workingHoursStatus': workingHoursStatus,
+    'isTwentyFourHours': isTwentyFourHours,
+    'isOpenNow': isOpenNow,
+    'governorateId': governorateId,
+    'governorateName': governorateName,
+    'areaId': areaId,
+    'areaName': areaName,
+    'isPrimary': isPrimary,
+  };
 
   String get formattedDistance {
     if (distanceKm <= 0) return '';
@@ -68,18 +68,17 @@ class PharmacyBranchModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        branchName,
-        address,
-        distanceKm,
-        workingHoursStatus,
-        isTwentyFourHours,
-        isOpenNow,
-        governorateId,
-        governorateName,
-        areaId,
-        areaName,
-        isPrimary,
-      ];
+    id,
+    branchName,
+    address,
+    distanceKm,
+    workingHoursStatus,
+    isTwentyFourHours,
+    isOpenNow,
+    governorateId,
+    governorateName,
+    areaId,
+    areaName,
+    isPrimary,
+  ];
 }
-

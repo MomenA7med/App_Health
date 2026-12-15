@@ -10,4 +10,3 @@ class GetPrescriptionSavedAddressesUseCase {
     return repository.getUserAddresses();
   }
 }
-

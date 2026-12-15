@@ -8,10 +8,7 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class PharmacyAboutTabWidget extends StatelessWidget {
   final PharmacyProfileModel pharmacy;
 
-  const PharmacyAboutTabWidget({
-    super.key,
-    required this.pharmacy,
-  });
+  const PharmacyAboutTabWidget({super.key, required this.pharmacy});
 
   Widget _title(String text) {
     return Text(
@@ -25,10 +22,7 @@ class PharmacyAboutTabWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildScheduleRow({
-    required String days,
-    required String hours,
-  }) {
+  Widget _buildScheduleRow({required String days, required String hours}) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
       child: Row(
@@ -67,8 +61,8 @@ class PharmacyAboutTabWidget extends StatelessWidget {
     final effectiveHours = pharmacy.workingHoursStatus.isNotEmpty
         ? pharmacy.workingHoursStatus
         : (pharmacy.isTwentyFourHours
-            ? context.translate(LocalizationKeys.open24Hours)
-            : context.translate(LocalizationKeys.openNow));
+              ? context.translate(LocalizationKeys.open24Hours)
+              : context.translate(LocalizationKeys.openNow));
 
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),

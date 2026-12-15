@@ -3,4 +3,3 @@ import 'package:app_health/features/hospital_details/data/models/hospital_profil
 abstract class BaseHospitalDetailsRepository {
   Future<HospitalProfileResponseModel> getHospitalProfile(String hospitalId);
 }
-

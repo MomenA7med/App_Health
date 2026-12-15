@@ -43,12 +43,8 @@ class PharmacyDetailsErrorState extends PharmacyDetailsState {
   final String message;
   final bool isMessageLocalizationKey;
 
-  const PharmacyDetailsErrorState(
-    this.message,
-    this.isMessageLocalizationKey,
-  );
+  const PharmacyDetailsErrorState(this.message, this.isMessageLocalizationKey);
 
   @override
   List<Object?> get props => [message, isMessageLocalizationKey];
 }
-

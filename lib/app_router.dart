@@ -11,6 +11,11 @@ import 'package:app_health/features/emergency_doctors/presentation/screens/emerg
 import 'package:app_health/features/home/presentation/screens/home_screen.dart';
 import 'package:app_health/features/hospital_details/presentation/screens/hospital_details_screen.dart';
 import 'package:app_health/features/hospital_list/presentation/screens/hospital_list_screen.dart';
+import 'package:app_health/features/medical_centers/presentation/screens/medical_center_details_screen.dart';
+import 'package:app_health/features/medical_centers/presentation/screens/medical_center_specialties_screen.dart';
+import 'package:app_health/features/medical_centers/presentation/screens/medical_centers_list_screen.dart';
+import 'package:app_health/features/optical_centers/presentation/screens/optical_center_details_screen.dart';
+import 'package:app_health/features/optical_centers/presentation/screens/optical_centers_list_screen.dart';
 import 'package:app_health/features/login/presentation/screen/login_screen.dart';
 import 'package:app_health/features/medical_specialties/presentation/screen/emergency_specialties_screen.dart';
 import 'package:app_health/features/medical_specialties/presentation/screen/medical_specialties_screen.dart';
@@ -142,9 +147,39 @@ class AppRouter {
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final hospitalId = extra['hospitalId'] as String? ?? '';
-          return HospitalDetailsScreen(
-            hospitalId: hospitalId,
+          return HospitalDetailsScreen(hospitalId: hospitalId);
+        },
+      ),
+      GoRoute(
+        path: MedicalCenterSpecialtiesScreen.routeName,
+        builder: (context, state) => const MedicalCenterSpecialtiesScreen(),
+      ),
+      GoRoute(
+        path: MedicalCentersListScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return MedicalCentersListScreen(
+            specialtyId: extra['specialtyId'] as String?,
+            specialtyName: extra['specialtyName'] as String?,
           );
+        },
+      ),
+      GoRoute(
+        path: MedicalCenterDetailsScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return MedicalCenterDetailsScreen(id: extra['id'] as String? ?? '');
+        },
+      ),
+      GoRoute(
+        path: OpticalCentersListScreen.routeName,
+        builder: (context, state) => const OpticalCentersListScreen(),
+      ),
+      GoRoute(
+        path: OpticalCenterDetailsScreen.routeName,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          return OpticalCenterDetailsScreen(id: extra['id'] as String? ?? '');
         },
       ),
       GoRoute(
@@ -156,9 +191,7 @@ class AppRouter {
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final pharmacyId = extra['pharmacyId'] as String? ?? '';
-          return PharmacyDetailsScreen(
-            pharmacyId: pharmacyId,
-          );
+          return PharmacyDetailsScreen(pharmacyId: pharmacyId);
         },
       ),
       GoRoute(
@@ -181,8 +214,8 @@ class AppRouter {
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final imagePath = extra['imagePath'] as String? ?? '';
-          final imagePaths =
-              (extra['imagePaths'] as List<dynamic>?)?.cast<String>();
+          final imagePaths = (extra['imagePaths'] as List<dynamic>?)
+              ?.cast<String>();
           final pharmacyId = extra['preselectedPharmacyId'] as String?;
           return ReviewPrescriptionScreen(
             imagePath: imagePath,
@@ -196,8 +229,8 @@ class AppRouter {
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
           final imagePath = extra['imagePath'] as String?;
-          final imagePaths =
-              (extra['imagePaths'] as List<dynamic>?)?.cast<String>();
+          final imagePaths = (extra['imagePaths'] as List<dynamic>?)
+              ?.cast<String>();
           final isWithoutPrescription =
               extra['isWithoutPrescription'] as bool? ?? false;
           final pharmacyId = extra['preselectedPharmacyId'] as String?;

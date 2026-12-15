@@ -8,9 +8,8 @@ class PharmacyDetailsBloc
     extends Bloc<PharmacyDetailsEvent, PharmacyDetailsState> {
   final GetPharmacyProfileUseCase getPharmacyProfileUseCase;
 
-  PharmacyDetailsBloc({
-    required this.getPharmacyProfileUseCase,
-  }) : super(PharmacyDetailsInitial()) {
+  PharmacyDetailsBloc({required this.getPharmacyProfileUseCase})
+    : super(PharmacyDetailsInitial()) {
     on<FetchPharmacyDetailsEvent>(_onFetchPharmacyDetails);
     on<ChangePharmacyDetailsTabEvent>(_onChangeTab);
     on<TogglePharmacyFavoriteEvent>(_onToggleFavorite);
@@ -25,14 +24,18 @@ class PharmacyDetailsBloc
     final result = await getPharmacyProfileUseCase(event.pharmacyId);
 
     result.fold(
-      (failure) => emit(PharmacyDetailsErrorState(
-        failure.message,
-        failure.isMessageLocalizationKey,
-      )),
-      (response) => emit(PharmacyDetailsLoadedState(
-        pharmacy: response.data,
-        isFavorite: response.data.isFavorite,
-      )),
+      (failure) => emit(
+        PharmacyDetailsErrorState(
+          failure.message,
+          failure.isMessageLocalizationKey,
+        ),
+      ),
+      (response) => emit(
+        PharmacyDetailsLoadedState(
+          pharmacy: response.data,
+          isFavorite: response.data.isFavorite,
+        ),
+      ),
     );
   }
 
@@ -56,4 +59,3 @@ class PharmacyDetailsBloc
     }
   }
 }
-

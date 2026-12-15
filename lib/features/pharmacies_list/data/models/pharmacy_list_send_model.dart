@@ -29,12 +29,10 @@ class PharmacyListSendModel {
         'search': pagination.searchText,
       if (sortBy != null && sortBy!.isNotEmpty)
         'sortBy': sortBy == 'highest_rating' ? 0 : 1,
-      if (locationStrategy != null)
-        'locationStrategy': locationStrategy,
+      if (locationStrategy != null) 'locationStrategy': locationStrategy,
       if (governorateId != null && governorateId!.isNotEmpty)
         'governorateId': governorateId,
-      if (areaId != null && areaId!.isNotEmpty)
-        'areaId': areaId,
+      if (areaId != null && areaId!.isNotEmpty) 'areaId': areaId,
       if (workingHoursFilter != null && workingHoursFilter! > 0)
         'workingHoursFilter': workingHoursFilter,
       if (insuranceCompanyId != null && insuranceCompanyId!.isNotEmpty)
@@ -42,4 +40,3 @@ class PharmacyListSendModel {
     };
   }
 }
-

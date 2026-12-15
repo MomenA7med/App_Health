@@ -11,9 +11,8 @@ class DoctorListsBloc extends Bloc<DoctorListsEvent, DoctorListsState> {
   final GetDoctorListsUseCase getDoctorListsUseCase;
   Set<String> _favoriteDoctorIds = {};
 
-  DoctorListsBloc({
-    required this.getDoctorListsUseCase,
-  }) : super(DoctorListsInitial()) {
+  DoctorListsBloc({required this.getDoctorListsUseCase})
+    : super(DoctorListsInitial()) {
     on<GetDoctorListsApiEvent>(_getDoctorListsApiEvent);
     on<NoMoreDataToLoadEvent>(_noMoreDataToLoadEvent);
     on<ToggleFavoriteDoctorEvent>(_toggleFavoriteDoctorEvent);
@@ -21,34 +20,50 @@ class DoctorListsBloc extends Bloc<DoctorListsEvent, DoctorListsState> {
   }
 
   FutureOr<void> _getDoctorListsApiEvent(
-      GetDoctorListsApiEvent event, Emitter<DoctorListsState> emit) async {
-    emit((event.isFirstLoad())
-        ? DoctorListListLoadingState()
-        : DoctorListLoadingAsPagingState());
+    GetDoctorListsApiEvent event,
+    Emitter<DoctorListsState> emit,
+  ) async {
+    emit(
+      (event.isFirstLoad())
+          ? DoctorListListLoadingState()
+          : DoctorListLoadingAsPagingState(),
+    );
 
     Either<ErrorApiModel, DoctorListsUiResponse> response =
         await getDoctorListsUseCase(event.sendModel);
 
-    emit(response.fold(
-      (failure) => DoctorListErrorState(
-          failure.message, failure.isMessageLocalizationKey),
-      (state) => DoctorListsLoadedState(state,
-          favoriteDoctorIds: _favoriteDoctorIds),
-    ));
+    emit(
+      response.fold(
+        (failure) => DoctorListErrorState(
+          failure.message,
+          failure.isMessageLocalizationKey,
+        ),
+        (state) => DoctorListsLoadedState(
+          state,
+          favoriteDoctorIds: _favoriteDoctorIds,
+        ),
+      ),
+    );
   }
 
   FutureOr<void> _noMoreDataToLoadEvent(
-      NoMoreDataToLoadEvent event, Emitter<DoctorListsState> emit) {
+    NoMoreDataToLoadEvent event,
+    Emitter<DoctorListsState> emit,
+  ) {
     emit(NoMoreDataToLoadState());
   }
 
   FutureOr<void> _changeSearchEvent(
-      ChangeSearchEvent event, Emitter<DoctorListsState> emit) {
+    ChangeSearchEvent event,
+    Emitter<DoctorListsState> emit,
+  ) {
     // Can be used if debounced search is listened
   }
 
   FutureOr<void> _toggleFavoriteDoctorEvent(
-      ToggleFavoriteDoctorEvent event, Emitter<DoctorListsState> emit) {
+    ToggleFavoriteDoctorEvent event,
+    Emitter<DoctorListsState> emit,
+  ) {
     final updated = Set<String>.from(_favoriteDoctorIds);
     if (updated.contains(event.doctorId)) {
       updated.remove(event.doctorId);
@@ -58,8 +73,12 @@ class DoctorListsBloc extends Bloc<DoctorListsEvent, DoctorListsState> {
     _favoriteDoctorIds = updated;
     if (state is DoctorListsLoadedState) {
       final loaded = state as DoctorListsLoadedState;
-      emit(DoctorListsLoadedState(loaded.doctorListUiResponse,
-          favoriteDoctorIds: _favoriteDoctorIds));
+      emit(
+        DoctorListsLoadedState(
+          loaded.doctorListUiResponse,
+          favoriteDoctorIds: _favoriteDoctorIds,
+        ),
+      );
     }
   }
 }

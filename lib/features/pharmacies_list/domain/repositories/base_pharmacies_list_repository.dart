@@ -5,8 +5,8 @@ import 'package:app_health/features/pharmacies_list/data/models/pharmacy_lists_a
 
 abstract class BasePharmaciesListRepository {
   Future<PharmacyListsApiModelSuccessfulResponse> getPharmaciesListsApi(
-      PharmacyListSendModel sendModel);
+    PharmacyListSendModel sendModel,
+  );
   Future<InsuranceCompaniesResponseModel> getInsuranceCompaniesApi();
   Future<GovernoratesResponseModel> getGovernoratesApi();
 }
-

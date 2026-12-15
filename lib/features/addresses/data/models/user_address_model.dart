@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 class UserAddressModel extends Equatable {
   final String id;
   final String addressName;
+
   /// Display names returned by the API ("بني سويف").
   final String governorate;
   final String area;
@@ -54,27 +55,27 @@ class UserAddressModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'addressName': addressName,
-        'governorate': governorate,
-        'area': area,
-        'governorateId': governorateId,
-        'areaId': areaId,
-        'detailedAddress': detailedAddress,
-        'isCurrentLocation': isCurrentLocation,
-      };
+    'id': id,
+    'addressName': addressName,
+    'governorate': governorate,
+    'area': area,
+    'governorateId': governorateId,
+    'areaId': areaId,
+    'detailedAddress': detailedAddress,
+    'isCurrentLocation': isCurrentLocation,
+  };
 
   @override
   List<Object?> get props => [
-        id,
-        addressName,
-        governorate,
-        area,
-        governorateId,
-        areaId,
-        detailedAddress,
-        isCurrentLocation,
-      ];
+    id,
+    addressName,
+    governorate,
+    area,
+    governorateId,
+    areaId,
+    detailedAddress,
+    isCurrentLocation,
+  ];
 }
 
 class UserAddressesDataModel extends Equatable {
@@ -90,9 +91,12 @@ class UserAddressesDataModel extends Equatable {
 
   factory UserAddressesDataModel.fromJson(Map<String, dynamic> json) {
     return UserAddressesDataModel(
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map(
-                  (item) => UserAddressModel.fromJson(item as Map<String, dynamic>))
+                (item) =>
+                    UserAddressModel.fromJson(item as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       totalCount: json['totalCount'] as int? ?? 0,
@@ -101,10 +105,10 @@ class UserAddressesDataModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'items': items.map((item) => item.toJson()).toList(),
-        'totalCount': totalCount,
-        'defaultAddressId': defaultAddressId,
-      };
+    'items': items.map((item) => item.toJson()).toList(),
+    'totalCount': totalCount,
+    'defaultAddressId': defaultAddressId,
+  };
 
   @override
   List<Object?> get props => [items, totalCount, defaultAddressId];
@@ -130,17 +134,18 @@ class UserAddressesResponseModel extends Equatable {
       message: json['message'] as String? ?? '',
       data: json['data'] != null
           ? UserAddressesDataModel.fromJson(
-              json['data'] as Map<String, dynamic>)
+              json['data'] as Map<String, dynamic>,
+            )
           : const UserAddressesDataModel(items: [], totalCount: 0),
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
@@ -178,13 +183,12 @@ class CreateAddressResponseModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
 }
-

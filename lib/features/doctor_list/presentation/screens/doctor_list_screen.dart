@@ -137,17 +137,16 @@ class _DoctorListScreenWithBlocState
     currentFilter = filter;
     sendModel.governorateId =
         (filter.governorateId != null && filter.governorateId!.isNotEmpty)
-            ? filter.governorateId
-            : null;
-    sendModel.areaId =
-        (filter.areaId != null && filter.areaId!.isNotEmpty)
-            ? filter.areaId
-            : null;
+        ? filter.governorateId
+        : null;
+    sendModel.areaId = (filter.areaId != null && filter.areaId!.isNotEmpty)
+        ? filter.areaId
+        : null;
     sendModel.insuranceCompanyId =
         (filter.insuranceCompanyId != null &&
-                filter.insuranceCompanyId!.isNotEmpty)
-            ? filter.insuranceCompanyId
-            : null;
+            filter.insuranceCompanyId!.isNotEmpty)
+        ? filter.insuranceCompanyId
+        : null;
     sendModel.doctorType = (filter.gender != null && filter.gender != 0)
         ? filter.gender
         : null;

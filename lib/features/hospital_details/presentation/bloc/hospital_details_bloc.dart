@@ -8,9 +8,8 @@ class HospitalDetailsBloc
     extends Bloc<HospitalDetailsEvent, HospitalDetailsState> {
   final GetHospitalProfileUseCase getHospitalProfileUseCase;
 
-  HospitalDetailsBloc({
-    required this.getHospitalProfileUseCase,
-  }) : super(HospitalDetailsInitial()) {
+  HospitalDetailsBloc({required this.getHospitalProfileUseCase})
+    : super(HospitalDetailsInitial()) {
     on<FetchHospitalDetailsEvent>(_onFetchHospitalDetails);
     on<ChangeHospitalDetailsTabEvent>(_onChangeTab);
     on<ToggleHospitalFavoriteEvent>(_onToggleFavorite);
@@ -25,14 +24,18 @@ class HospitalDetailsBloc
     final result = await getHospitalProfileUseCase(event.hospitalId);
 
     result.fold(
-      (failure) => emit(HospitalDetailsErrorState(
-        failure.message,
-        failure.isMessageLocalizationKey,
-      )),
-      (response) => emit(HospitalDetailsLoadedState(
-        hospital: response.data,
-        isFavorite: response.data.isFavorite,
-      )),
+      (failure) => emit(
+        HospitalDetailsErrorState(
+          failure.message,
+          failure.isMessageLocalizationKey,
+        ),
+      ),
+      (response) => emit(
+        HospitalDetailsLoadedState(
+          hospital: response.data,
+          isFavorite: response.data.isFavorite,
+        ),
+      ),
     );
   }
 
@@ -56,4 +59,3 @@ class HospitalDetailsBloc
     }
   }
 }
-

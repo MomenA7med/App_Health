@@ -58,13 +58,10 @@ class SpecialtyDoctorsDataModel {
     required this.totalCount,
   });
 
-  MetaUiModel get metaUiModel => MetaUiModel(
-        currentPage: page,
-        totalPages: totalPages,
-      );
+  MetaUiModel get metaUiModel =>
+      MetaUiModel(currentPage: page, totalPages: totalPages);
 
-  int get totalPages =>
-      pageSize > 0 ? (totalCount / pageSize).ceil() : 0;
+  int get totalPages => pageSize > 0 ? (totalCount / pageSize).ceil() : 0;
 
   bool get hasNext => page < totalPages;
 
@@ -76,8 +73,11 @@ class SpecialtyDoctorsDataModel {
 
   factory SpecialtyDoctorsDataModel.fromJson(Map<String, dynamic> json) {
     return SpecialtyDoctorsDataModel(
-      items: (json['items'] as List<dynamic>?)
-              ?.map((item) => DoctorModel.fromJson(item as Map<String, dynamic>))
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (item) => DoctorModel.fromJson(item as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       page: (json['page'] as num?)?.toInt() ?? 1,
@@ -196,7 +196,10 @@ class DoctorModel {
 
   String get initials {
     String cleaned = name
-        .replaceAll(RegExp(r'^(د[\.\/]?|dr[\.\/]?)\s*', caseSensitive: false), '')
+        .replaceAll(
+          RegExp(r'^(د[\.\/]?|dr[\.\/]?)\s*', caseSensitive: false),
+          '',
+        )
         .trim();
     if (cleaned.isEmpty) {
       cleaned = name.trim();
@@ -212,4 +215,3 @@ class DoctorModel {
     return '';
   }
 }
-

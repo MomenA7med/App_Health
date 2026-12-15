@@ -34,10 +34,7 @@ class DoctorReviewsTabWidget extends StatelessWidget {
         child: Center(
           child: Text(
             error!,
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: AppColors.labelSubtitle,
-            ),
+            style: TextStyle(fontSize: 14.sp, color: AppColors.labelSubtitle),
           ),
         ),
       );
@@ -66,31 +63,28 @@ class DoctorReviewsTabWidget extends StatelessWidget {
               SizedBox(height: 6.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  5,
-                  (index) {
-                    final double starVal = index + 1;
-                    if (data.ratingAverage >= starVal) {
-                      return const Icon(
-                        Icons.star_rounded,
-                        size: 24,
-                        color: AppColors.ratingStar,
-                      );
-                    } else if (data.ratingAverage >= starVal - 0.5) {
-                      return const Icon(
-                        Icons.star_half_rounded,
-                        size: 24,
-                        color: AppColors.ratingStar,
-                      );
-                    } else {
-                      return const Icon(
-                        Icons.star_border_rounded,
-                        size: 24,
-                        color: AppColors.ratingStar,
-                      );
-                    }
-                  },
-                ),
+                children: List.generate(5, (index) {
+                  final double starVal = index + 1;
+                  if (data.ratingAverage >= starVal) {
+                    return const Icon(
+                      Icons.star_rounded,
+                      size: 24,
+                      color: AppColors.ratingStar,
+                    );
+                  } else if (data.ratingAverage >= starVal - 0.5) {
+                    return const Icon(
+                      Icons.star_half_rounded,
+                      size: 24,
+                      color: AppColors.ratingStar,
+                    );
+                  } else {
+                    return const Icon(
+                      Icons.star_border_rounded,
+                      size: 24,
+                      color: AppColors.ratingStar,
+                    );
+                  }
+                }),
               ),
               SizedBox(height: 6.h),
               Text(
@@ -201,4 +195,3 @@ class DoctorReviewsTabWidget extends StatelessWidget {
     );
   }
 }
-

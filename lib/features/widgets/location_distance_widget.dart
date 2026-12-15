@@ -26,7 +26,8 @@ class LocationDistanceWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (address.isEmpty) return const SizedBox.shrink();
 
-    final effectiveTextStyle = textStyle ??
+    final effectiveTextStyle =
+        textStyle ??
         TextStyle(
           fontSize: 12.sp,
           color: AppColors.textMuted,
@@ -39,11 +40,7 @@ class LocationDistanceWidget extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(
-          Icons.location_on_outlined,
-          size: iconSize.r,
-          color: iconColor,
-        ),
+        Icon(Icons.location_on_outlined, size: iconSize.r, color: iconColor),
         SizedBox(width: 4.w),
         Expanded(
           child: Text(
@@ -57,4 +54,3 @@ class LocationDistanceWidget extends StatelessWidget {
     );
   }
 }
-

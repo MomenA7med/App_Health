@@ -17,19 +17,17 @@ class PharmaciesListApiManager {
     void Function(ErrorApiModel) fail,
   ) async {
     await dioApiManager.dio
-        .get(
-          ApiUrls.pharmaciesFilter,
-          queryParameters: sendModel.toMap(),
-        )
+        .get(ApiUrls.pharmaciesFilter, queryParameters: sendModel.toMap())
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      PharmacyListsApiModelSuccessfulResponse wrapper =
-          PharmacyListsApiModelSuccessfulResponse.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          PharmacyListsApiModelSuccessfulResponse wrapper =
+              PharmacyListsApiModelSuccessfulResponse.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 
   Future<void> getInsuranceCompaniesApi(
@@ -39,14 +37,15 @@ class PharmaciesListApiManager {
     await dioApiManager.dio
         .get(ApiUrls.insuranceCompanies)
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      InsuranceCompaniesResponseModel wrapper =
-          InsuranceCompaniesResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          InsuranceCompaniesResponseModel wrapper =
+              InsuranceCompaniesResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 
   Future<void> getGovernoratesApi(
@@ -56,14 +55,14 @@ class PharmaciesListApiManager {
     await dioApiManager.dio
         .get(ApiUrls.governorates)
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      GovernoratesResponseModel wrapper =
-          GovernoratesResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          GovernoratesResponseModel wrapper =
+              GovernoratesResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 }
-

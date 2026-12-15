@@ -12,10 +12,7 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class PrescriptionSentScreen extends BaseStatelessWidget {
   final PrescriptionOrderModel order;
 
-  const PrescriptionSentScreen({
-    super.key,
-    required this.order,
-  });
+  const PrescriptionSentScreen({super.key, required this.order});
 
   static const String routeName = '/prescription-sent';
 
@@ -23,10 +20,7 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
     BuildContext context, {
     required PrescriptionOrderModel order,
   }) {
-    context.push(
-      routeName,
-      extra: {'order': order},
-    );
+    context.push(routeName, extra: {'order': order});
   }
 
   String _getSentSummaryTitle(BuildContext context, int count) {
@@ -77,9 +71,7 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
 
                     // Success Title
                     Text(
-                      context.translate(
-                        LocalizationKeys.orderSentSuccessfully,
-                      ),
+                      context.translate(LocalizationKeys.orderSentSuccessfully),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 28.sp,
@@ -91,17 +83,20 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                     SizedBox(height: 8.h),
 
                     // Subtitle
-                    SizedBox(width: double.infinity, child: Text(
-                      context.translate(
-                        LocalizationKeys.waitingPharmaciesResponse,
+                    SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        context.translate(
+                          LocalizationKeys.waitingPharmaciesResponse,
+                        ),
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          height: 28 / 16,
+                          color: AppColors.labelSubtitle,
+                        ),
                       ),
-                      textAlign: TextAlign.start,
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        height: 28 / 16,
-                        color: AppColors.labelSubtitle,
-                      ),
-                    )),
+                    ),
                     SizedBox(height: 24.h),
 
                     // Recipient Pharmacies Summary Card
@@ -130,8 +125,7 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: pharmacies.length,
-                            separatorBuilder: (_, __) =>
-                                SizedBox(height: 10.h),
+                            separatorBuilder: (_, __) => SizedBox(height: 10.h),
                             itemBuilder: (context, index) {
                               final item = pharmacies[index];
                               return Row(
@@ -158,8 +152,7 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
                                     ),
                                     decoration: BoxDecoration(
                                       color: AppColors.pendingWarningBg,
-                                      borderRadius:
-                                          BorderRadius.circular(999),
+                                      borderRadius: BorderRadius.circular(999),
                                     ),
                                     child: Text(
                                       context.translate(
@@ -253,4 +246,3 @@ class PrescriptionSentScreen extends BaseStatelessWidget {
     );
   }
 }
-

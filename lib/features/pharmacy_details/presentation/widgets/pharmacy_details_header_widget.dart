@@ -34,8 +34,8 @@ class PharmacyDetailsHeaderWidget extends StatelessWidget {
     final image = (pharmacy.coverUrl?.trim().isNotEmpty == true)
         ? pharmacy.coverUrl!.trim()
         : (pharmacy.logoUrl?.trim().isNotEmpty == true)
-            ? pharmacy.logoUrl!.trim()
-            : null;
+        ? pharmacy.logoUrl!.trim()
+        : null;
 
     if (image != null) {
       return CachedNetworkImage(
@@ -59,10 +59,7 @@ class PharmacyDetailsHeaderWidget extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            AppColors.suffixIcon,
-            AppColors.colorPrimary,
-          ],
+          colors: [AppColors.suffixIcon, AppColors.colorPrimary],
         ),
       ),
       child: Center(
@@ -123,15 +120,15 @@ class PharmacyDetailsHeaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final distanceText = pharmacy.formattedDistance.isNotEmpty
         ? context
-            .translate(LocalizationKeys.distanceKmAway)
-            .replaceAll('{distance}', pharmacy.formattedDistance)
+              .translate(LocalizationKeys.distanceKmAway)
+              .replaceAll('{distance}', pharmacy.formattedDistance)
         : '';
 
     final statusText = pharmacy.isOpenNow
         ? context.translate(LocalizationKeys.openNow)
         : pharmacy.isTwentyFourHours
-            ? context.translate(LocalizationKeys.open24Hours)
-            : pharmacy.workingHoursStatus;
+        ? context.translate(LocalizationKeys.open24Hours)
+        : pharmacy.workingHoursStatus;
 
     final areaLine = pharmacy.areaName.isNotEmpty
         ? '${pharmacy.areaName}، ${pharmacy.governorateName}'

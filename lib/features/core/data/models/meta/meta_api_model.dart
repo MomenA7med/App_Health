@@ -2,7 +2,11 @@ class MetaApiModel {
   final int currentPage;
   final int totalPages;
   final int total;
-  MetaApiModel({required this.currentPage, required this.totalPages, required this.total});
+  MetaApiModel({
+    required this.currentPage,
+    required this.totalPages,
+    required this.total,
+  });
 
   factory MetaApiModel.fromJson(Map<String, dynamic> json) {
     int totalPages = 0;
@@ -24,6 +28,6 @@ class MetaApiModel {
     );
   }
   factory MetaApiModel.emptyOne() {
-    return MetaApiModel(currentPage: 0, totalPages: 0,total: 0);
+    return MetaApiModel(currentPage: 0, totalPages: 0, total: 0);
   }
 }

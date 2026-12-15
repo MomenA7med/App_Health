@@ -44,27 +44,28 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
     // Fetch governorates for name resolution
     List<GovernorateModel> governorates = [];
     final govResult = await getAddressGovernoratesUseCase(NoParams());
-    govResult.fold(
-      (_) {},
-      (response) => governorates = response.data,
-    );
+    govResult.fold((_) {}, (response) => governorates = response.data);
 
     final result = await getUserAddressesUseCase(NoParams());
     result.fold(
       (failure) {
         final error = failure is ErrorApiModel ? failure : null;
-        emit(AddressesErrorState(
-          error?.message ?? 'unknown_error',
-          error?.isMessageLocalizationKey ?? true,
-        ));
+        emit(
+          AddressesErrorState(
+            error?.message ?? 'unknown_error',
+            error?.isMessageLocalizationKey ?? true,
+          ),
+        );
       },
       (response) {
         final data = response.data;
-        emit(AddressesLoadedState(
-          items: data.items,
-          defaultAddressId: data.defaultAddressId,
-          governorates: governorates,
-        ));
+        emit(
+          AddressesLoadedState(
+            items: data.items,
+            defaultAddressId: data.defaultAddressId,
+            governorates: governorates,
+          ),
+        );
       },
     );
   }
@@ -78,28 +79,30 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
       final selectedId = event.address.id;
       // Optimistically mark the chosen address as the default one.
       final updatedItems = current.items
-          .map((a) => UserAddressModel(
-                id: a.id,
-                addressName: a.addressName,
-                governorate: a.governorate,
-                area: a.area,
-                governorateId: a.governorateId,
-                areaId: a.areaId,
-                detailedAddress: a.detailedAddress,
-                isCurrentLocation: a.id == selectedId,
-              ))
+          .map(
+            (a) => UserAddressModel(
+              id: a.id,
+              addressName: a.addressName,
+              governorate: a.governorate,
+              area: a.area,
+              governorateId: a.governorateId,
+              areaId: a.areaId,
+              detailedAddress: a.detailedAddress,
+              isCurrentLocation: a.id == selectedId,
+            ),
+          )
           .toList();
-      emit(current.copyWith(
-        items: updatedItems,
-        selectedAddress: event.address,
-        isCurrentLocationSelected: false,
-      ));
+      emit(
+        current.copyWith(
+          items: updatedItems,
+          selectedAddress: event.address,
+          isCurrentLocationSelected: false,
+        ),
+      );
 
       // Sync address text with UserManager
       if (GetIt.I.isRegistered<UserMangers>()) {
-        GetIt.I<UserMangers>().setAddress(
-          event.address.displayLocation,
-        );
+        GetIt.I<UserMangers>().setAddress(event.address.displayLocation);
       }
 
       // Persist it as the default address on the backend.
@@ -120,10 +123,12 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
   ) {
     if (state is AddressesLoadedState) {
       final current = state as AddressesLoadedState;
-      emit(current.copyWith(
-        clearSelectedAddress: true,
-        isCurrentLocationSelected: true,
-      ));
+      emit(
+        current.copyWith(
+          clearSelectedAddress: true,
+          isCurrentLocationSelected: true,
+        ),
+      );
 
       // Reset address text to default / current location
       if (GetIt.I.isRegistered<UserMangers>()) {
@@ -146,27 +151,29 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
     result.fold(
       (failure) {
         final error = failure is ErrorApiModel ? failure : null;
-        emit(currentState.copyWith(
-          isCreating: false,
-          createError: error?.message ?? 'unknown_error',
-        ));
+        emit(
+          currentState.copyWith(
+            isCreating: false,
+            createError: error?.message ?? 'unknown_error',
+          ),
+        );
       },
       (response) {
         final newAddress = response.data;
         final updatedItems = [newAddress, ...currentState.items];
-        emit(currentState.copyWith(
-          items: updatedItems,
-          selectedAddress: newAddress,
-          isCurrentLocationSelected: false,
-          isCreating: false,
-          newlyCreatedAddress: newAddress,
-        ));
+        emit(
+          currentState.copyWith(
+            items: updatedItems,
+            selectedAddress: newAddress,
+            isCurrentLocationSelected: false,
+            isCreating: false,
+            newlyCreatedAddress: newAddress,
+          ),
+        );
 
         // Sync with UserManager
         if (GetIt.I.isRegistered<UserMangers>()) {
-          GetIt.I<UserMangers>().setAddress(
-            newAddress.displayLocation,
-          );
+          GetIt.I<UserMangers>().setAddress(newAddress.displayLocation);
         }
       },
     );
@@ -182,20 +189,16 @@ class AddressesBloc extends Bloc<AddressesEvent, AddressesState> {
     }
 
     final govResult = await getAddressGovernoratesUseCase(NoParams());
-    govResult.fold(
-      (_) {},
-      (response) {
-        if (state is AddressesLoadedState) {
-          emit((state as AddressesLoadedState).copyWith(
-            governorates: response.data,
-          ));
-        } else {
-          emit(AddressesLoadedState(
-            items: const [],
-            governorates: response.data,
-          ));
-        }
-      },
-    );
+    govResult.fold((_) {}, (response) {
+      if (state is AddressesLoadedState) {
+        emit(
+          (state as AddressesLoadedState).copyWith(governorates: response.data),
+        );
+      } else {
+        emit(
+          AddressesLoadedState(items: const [], governorates: response.data),
+        );
+      }
+    });
   }
 }

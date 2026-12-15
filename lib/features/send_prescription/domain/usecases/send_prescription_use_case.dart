@@ -13,4 +13,3 @@ class SendPrescriptionUseCase {
     return repository.sendPrescription(sendModel);
   }
 }
-

@@ -28,15 +28,15 @@ class FormFieldWidget extends StatelessWidget {
                 child,
                 state.hasError
                     ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 15),
-                      child: Text(
-                        state.errorText!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                          fontSize: 12.0,
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: Text(
+                          state.errorText!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                            fontSize: 12.0,
+                          ),
                         ),
-                      ),
-                    )
+                      )
                     : Container(),
               ],
             );

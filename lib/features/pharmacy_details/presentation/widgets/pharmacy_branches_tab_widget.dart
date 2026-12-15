@@ -8,10 +8,7 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class PharmacyBranchesTabWidget extends StatelessWidget {
   final List<PharmacyBranchModel> branches;
 
-  const PharmacyBranchesTabWidget({
-    super.key,
-    required this.branches,
-  });
+  const PharmacyBranchesTabWidget({super.key, required this.branches});
 
   @override
   Widget build(BuildContext context) {

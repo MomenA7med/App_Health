@@ -6,10 +6,7 @@ import 'package:app_health/res/app_colors.dart';
 class DoctorReviewCardWidget extends StatelessWidget {
   final DoctorReviewModel review;
 
-  const DoctorReviewCardWidget({
-    super.key,
-    required this.review,
-  });
+  const DoctorReviewCardWidget({super.key, required this.review});
 
   @override
   Widget build(BuildContext context) {
@@ -79,4 +76,3 @@ class DoctorReviewCardWidget extends StatelessWidget {
     );
   }
 }
-

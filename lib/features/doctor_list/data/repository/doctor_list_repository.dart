@@ -12,9 +12,10 @@ class DoctorListRepository implements BaseDoctorListRepository {
 
   @override
   Future<DoctorListsApiModelSuccessfulResponse> getDoctorListsApi(
-      DoctorListSendModel sendModel) async {
+    DoctorListSendModel sendModel,
+  ) async {
     late DoctorListsApiModelSuccessfulResponse
-        doctorListApiModelSuccessfulResponse;
+    doctorListApiModelSuccessfulResponse;
 
     await doctorListApiManager.getDoctorListsApi(
       sendModel,

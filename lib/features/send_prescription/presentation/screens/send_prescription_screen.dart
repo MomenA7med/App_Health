@@ -67,7 +67,8 @@ class SendPrescriptionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveRepo = repository ??
+    final effectiveRepo =
+        repository ??
         SendPrescriptionRepository(
           SendPrescriptionApiManager(GetIt.I<DioApiManager>()),
         );
@@ -77,25 +78,27 @@ class SendPrescriptionScreen extends StatelessWidget {
     final pharmUseCase = GetPrescriptionPharmaciesUseCase(effectiveRepo);
     final addressUseCase = GetPrescriptionSavedAddressesUseCase(effectiveRepo);
 
-    final effectiveImagePath = imagePath ??
+    final effectiveImagePath =
+        imagePath ??
         (imagePaths != null && imagePaths!.isNotEmpty
             ? imagePaths!.first
             : null);
 
     return BlocProvider<SendPrescriptionBloc>(
-      create: (context) => SendPrescriptionBloc(
-        sendPrescriptionUseCase: sendUseCase,
-        getGovernoratesUseCase: govUseCase,
-        getPharmaciesUseCase: pharmUseCase,
-        getSavedAddressesUseCase: addressUseCase,
-      )..add(
-          InitSendPrescriptionEvent(
-            imagePath: effectiveImagePath,
-            imagePaths: imagePaths,
-            isWithoutPrescription: isWithoutPrescription,
-            preselectedPharmacyId: preselectedPharmacyId,
+      create: (context) =>
+          SendPrescriptionBloc(
+            sendPrescriptionUseCase: sendUseCase,
+            getGovernoratesUseCase: govUseCase,
+            getPharmaciesUseCase: pharmUseCase,
+            getSavedAddressesUseCase: addressUseCase,
+          )..add(
+            InitSendPrescriptionEvent(
+              imagePath: effectiveImagePath,
+              imagePaths: imagePaths,
+              isWithoutPrescription: isWithoutPrescription,
+              preselectedPharmacyId: preselectedPharmacyId,
+            ),
           ),
-        ),
       child: SendPrescriptionScreenContent(imagePaths: imagePaths),
     );
   }
@@ -104,10 +107,7 @@ class SendPrescriptionScreen extends StatelessWidget {
 class SendPrescriptionScreenContent extends StatefulWidget {
   final List<String>? imagePaths;
 
-  const SendPrescriptionScreenContent({
-    super.key,
-    this.imagePaths,
-  });
+  const SendPrescriptionScreenContent({super.key, this.imagePaths});
 
   @override
   State<SendPrescriptionScreenContent> createState() =>
@@ -263,10 +263,7 @@ class _SendPrescriptionScreenContentState
         listener: (context, state) {
           if (state.status == SendPrescriptionStatus.success &&
               state.submittedOrder != null) {
-            PrescriptionSentScreen.open(
-              context,
-              order: state.submittedOrder!,
-            );
+            PrescriptionSentScreen.open(context, order: state.submittedOrder!);
           } else if (state.status == SendPrescriptionStatus.error &&
               state.errorMessage != null) {
             showFeedbackMessage(
@@ -290,79 +287,85 @@ class _SendPrescriptionScreenContentState
             children: [
               Expanded(
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 12.h,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 1. Attached Prescription or Without Prescription Indicator
-                      if (!state.isWithoutPrescription && state.imagePath != null) ...[
+                      if (!state.isWithoutPrescription &&
+                          state.imagePath != null) ...[
                         PrescriptionAttachmentCardWidget(
                           imagePath: state.imagePath,
                           imagePaths: state.imagePaths,
                           onRemove: () {
-                            context
-                                .read<SendPrescriptionBloc>()
-                                .add(const SetPrescriptionImageEvent(null));
+                            context.read<SendPrescriptionBloc>().add(
+                              const SetPrescriptionImageEvent(null),
+                            );
                           },
                           onRemoveAt: (index) {
                             final remaining = [...state.imagePaths]
                               ..removeAt(index);
                             context.read<SendPrescriptionBloc>().add(
-                                  SetPrescriptionImageEvent(
-                                    remaining.isNotEmpty
-                                        ? remaining.first
-                                        : null,
-                                    imagePaths:
-                                        remaining.isNotEmpty ? remaining : null,
-                                  ),
-                                );
+                              SetPrescriptionImageEvent(
+                                remaining.isNotEmpty ? remaining.first : null,
+                                imagePaths: remaining.isNotEmpty
+                                    ? remaining
+                                    : null,
+                              ),
+                            );
                           },
                         ),
                         SizedBox(height: 20.h),
                       ],
 
                       if (!state.isDirectPharmacy) ...[
-                      // 2. Location Strategy Selector
-                      LocationFilterSelectorWidget(
-                        locationMode: isLocationModeArea ? 'area' : 'saved',
-                        onLocationModeChanged: (mode) {
-                          context.read<SendPrescriptionBloc>().add(
-                                ChangeLocationStrategyEvent(
-                                  mode == 'saved' ? 1 : 0,
-                                ),
+                        // 2. Location Strategy Selector
+                        LocationFilterSelectorWidget(
+                          locationMode: isLocationModeArea ? 'area' : 'saved',
+                          onLocationModeChanged: (mode) {
+                            context.read<SendPrescriptionBloc>().add(
+                              ChangeLocationStrategyEvent(
+                                mode == 'saved' ? 1 : 0,
+                              ),
+                            );
+                          },
+                          governorates: state.governorates,
+                          selectedGovernorateId: state.selectedGovernorate?.id,
+                          selectedGovernorateName:
+                              state.selectedGovernorate?.name,
+                          selectedAreaId: state.selectedArea?.id,
+                          selectedAreaName: state.selectedArea?.name,
+                          onGovernorateChanged: (id, name) {
+                            final matches = state.governorates.where(
+                              (g) => g.id == id,
+                            );
+                            if (matches.isNotEmpty) {
+                              context.read<SendPrescriptionBloc>().add(
+                                SelectGovernorateEvent(matches.first),
                               );
-                        },
-                        governorates: state.governorates,
-                        selectedGovernorateId: state.selectedGovernorate?.id,
-                        selectedGovernorateName: state.selectedGovernorate?.name,
-                        selectedAreaId: state.selectedArea?.id,
-                        selectedAreaName: state.selectedArea?.name,
-                        onGovernorateChanged: (id, name) {
-                          final matches =
-                              state.governorates.where((g) => g.id == id);
-                          if (matches.isNotEmpty) {
-                            context
-                                .read<SendPrescriptionBloc>()
-                                .add(SelectGovernorateEvent(matches.first));
-                          }
-                        },
-                        onAreaChanged: (id, name) {
-                          final areas = state.selectedGovernorate?.areas ?? [];
-                          final matches = areas.where((a) => a.id == id);
-                          if (matches.isNotEmpty) {
-                            context
-                                .read<SendPrescriptionBloc>()
-                                .add(SelectAreaEvent(matches.first));
-                          }
-                        },
-                        selectedSavedAddress: state.selectedSavedAddress,
-                        onSavedAddressChanged: (address) {
-                          context
-                              .read<SendPrescriptionBloc>()
-                              .add(SelectSavedAddressEvent(address));
-                        },
-                      ),
-                      SizedBox(height: 20.h),
+                            }
+                          },
+                          onAreaChanged: (id, name) {
+                            final areas =
+                                state.selectedGovernorate?.areas ?? [];
+                            final matches = areas.where((a) => a.id == id);
+                            if (matches.isNotEmpty) {
+                              context.read<SendPrescriptionBloc>().add(
+                                SelectAreaEvent(matches.first),
+                              );
+                            }
+                          },
+                          selectedSavedAddress: state.selectedSavedAddress,
+                          onSavedAddressChanged: (address) {
+                            context.read<SendPrescriptionBloc>().add(
+                              SelectSavedAddressEvent(address),
+                            );
+                          },
+                        ),
+                        SizedBox(height: 20.h),
                       ],
 
                       // 3. Recipient Pharmacies Section ("إرسال إلى")
@@ -380,142 +383,148 @@ class _SendPrescriptionScreenContentState
                       if (state.isDirectPharmacy)
                         _buildDirectPharmacyCard(selectedPharmacies.first)
                       else ...[
-                      // Trigger dropdown container
-                      InkWell(
-                        onTap: () {
-                          if (state.isLoadingPharmacies) return;
-                          SelectPharmaciesBottomSheet.show(
-                            context: context,
-                            availablePharmacies: state.availablePharmacies,
-                            initialSelectedPharmacies: state.selectedPharmacies,
-                            onConfirm: (selectedList) {
-                              // Reset and replace
-                              for (final p in state.selectedPharmacies) {
-                                if (!selectedList.any((s) => s.id == p.id)) {
-                                  context
-                                      .read<SendPrescriptionBloc>()
-                                      .add(RemovePharmacyEvent(p.id));
+                        // Trigger dropdown container
+                        InkWell(
+                          onTap: () {
+                            if (state.isLoadingPharmacies) return;
+                            SelectPharmaciesBottomSheet.show(
+                              context: context,
+                              availablePharmacies: state.availablePharmacies,
+                              initialSelectedPharmacies:
+                                  state.selectedPharmacies,
+                              onConfirm: (selectedList) {
+                                // Reset and replace
+                                for (final p in state.selectedPharmacies) {
+                                  if (!selectedList.any((s) => s.id == p.id)) {
+                                    context.read<SendPrescriptionBloc>().add(
+                                      RemovePharmacyEvent(p.id),
+                                    );
+                                  }
                                 }
-                              }
-                              for (final p in selectedList) {
-                                if (!state.selectedPharmacies
-                                    .any((s) => s.id == p.id)) {
-                                  context
-                                      .read<SendPrescriptionBloc>()
-                                      .add(ToggleSelectPharmacyEvent(p));
+                                for (final p in selectedList) {
+                                  if (!state.selectedPharmacies.any(
+                                    (s) => s.id == p.id,
+                                  )) {
+                                    context.read<SendPrescriptionBloc>().add(
+                                      ToggleSelectPharmacyEvent(p),
+                                    );
+                                  }
                                 }
-                              }
-                            },
-                          );
-                        },
-                        borderRadius: BorderRadius.circular(999),
-                        splashFactory: NoSplash.splashFactory,
-                        highlightColor: Colors.transparent,
-                        child: Container(
-                          height: 52.h,
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          decoration: BoxDecoration(
-                            color: selectedPharmacies.isNotEmpty
-                                ? AppColors.white
-                                : AppColors.hospitalSurfaceMuted,
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(color: AppColors.cardBorder),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                selectedPharmacies.isNotEmpty
-                                    ? _getRecipientSummaryText(
-                                        context,
-                                        selectedPharmacies.length,
-                                      )
-                                    : (isLocationModeArea &&
-                                            state.selectedGovernorate == null
-                                        ? context.translate(
-                                            LocalizationKeys
-                                                .chooseGovAndAreaFirst,
-                                          )
-                                        : context.translate(
-                                            LocalizationKeys.selectPharmacies,
-                                          )),
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  height: 24 / 14,
-                                  fontWeight: selectedPharmacies.isNotEmpty
-                                      ? FontWeight.w500
-                                      : FontWeight.w400,
-                                  color: selectedPharmacies.isNotEmpty
-                                      ? AppColors.hospitalTextPrimary
-                                      : AppColors.chatMutedText,
-                                ),
-                              ),
-                              if (state.isLoadingPharmacies)
-                                SizedBox(
-                                  width: 20.r,
-                                  height: 20.r,
-                                  child: const CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: AppColors.colorPrimary,
-                                  ),
-                                )
-                              else
-                                Icon(
-                                  Icons.keyboard_arrow_down_rounded,
-                                  size: 24.r,
-                                  color: AppColors.hospitalTextPrimary,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      // Selected Pharmacies Chips
-                      if (selectedPharmacies.isNotEmpty) ...[
-                        SizedBox(height: 10.h),
-                        Wrap(
-                          spacing: 8.w,
-                          runSpacing: 8.h,
-                          children: selectedPharmacies.map((pharmacy) {
-                            return Container(
-                              height: 40.h,
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              decoration: BoxDecoration(
-                                color: AppColors.lightBlue,
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    pharmacy.displayName,
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      height: 24 / 14,
-                                      fontWeight: FontWeight.w500,
-                                      color: AppColors.emergencyBadgeText,
-                                    ),
-                                  ),
-                                  SizedBox(width: 8.w),
-                                  GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: () {
-                                      context
-                                          .read<SendPrescriptionBloc>()
-                                          .add(RemovePharmacyEvent(pharmacy.id));
-                                    },
-                                    child: Icon(
-                                      Icons.close_rounded,
-                                      size: 16.r,
-                                      color: AppColors.emergencyBadgeText,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              },
                             );
-                          }).toList(),
+                          },
+                          borderRadius: BorderRadius.circular(999),
+                          splashFactory: NoSplash.splashFactory,
+                          highlightColor: Colors.transparent,
+                          child: Container(
+                            height: 52.h,
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            decoration: BoxDecoration(
+                              color: selectedPharmacies.isNotEmpty
+                                  ? AppColors.white
+                                  : AppColors.hospitalSurfaceMuted,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: AppColors.cardBorder),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  selectedPharmacies.isNotEmpty
+                                      ? _getRecipientSummaryText(
+                                          context,
+                                          selectedPharmacies.length,
+                                        )
+                                      : (isLocationModeArea &&
+                                                state.selectedGovernorate ==
+                                                    null
+                                            ? context.translate(
+                                                LocalizationKeys
+                                                    .chooseGovAndAreaFirst,
+                                              )
+                                            : context.translate(
+                                                LocalizationKeys
+                                                    .selectPharmacies,
+                                              )),
+                                  style: TextStyle(
+                                    fontSize: 14.sp,
+                                    height: 24 / 14,
+                                    fontWeight: selectedPharmacies.isNotEmpty
+                                        ? FontWeight.w500
+                                        : FontWeight.w400,
+                                    color: selectedPharmacies.isNotEmpty
+                                        ? AppColors.hospitalTextPrimary
+                                        : AppColors.chatMutedText,
+                                  ),
+                                ),
+                                if (state.isLoadingPharmacies)
+                                  SizedBox(
+                                    width: 20.r,
+                                    height: 20.r,
+                                    child: const CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: AppColors.colorPrimary,
+                                    ),
+                                  )
+                                else
+                                  Icon(
+                                    Icons.keyboard_arrow_down_rounded,
+                                    size: 24.r,
+                                    color: AppColors.hospitalTextPrimary,
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
-                      ],
+
+                        // Selected Pharmacies Chips
+                        if (selectedPharmacies.isNotEmpty) ...[
+                          SizedBox(height: 10.h),
+                          Wrap(
+                            spacing: 8.w,
+                            runSpacing: 8.h,
+                            children: selectedPharmacies.map((pharmacy) {
+                              return Container(
+                                height: 40.h,
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                decoration: BoxDecoration(
+                                  color: AppColors.lightBlue,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      pharmacy.displayName,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        height: 24 / 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.emergencyBadgeText,
+                                      ),
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
+                                      onTap: () {
+                                        context
+                                            .read<SendPrescriptionBloc>()
+                                            .add(
+                                              RemovePharmacyEvent(pharmacy.id),
+                                            );
+                                      },
+                                      child: Icon(
+                                        Icons.close_rounded,
+                                        size: 16.r,
+                                        color: AppColors.emergencyBadgeText,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ],
                       ],
                       SizedBox(height: 20.h),
 
@@ -549,9 +558,9 @@ class _SendPrescriptionScreenContentState
                           controller: _notesController,
                           maxLines: null,
                           onChanged: (val) {
-                            context
-                                .read<SendPrescriptionBloc>()
-                                .add(UpdateOrderDetailsEvent(val));
+                            context.read<SendPrescriptionBloc>().add(
+                              UpdateOrderDetailsEvent(val),
+                            );
                           },
                           decoration: InputDecoration(
                             hintText: context.translate(
@@ -607,8 +616,8 @@ class _SendPrescriptionScreenContentState
                             onPressed: state.canSubmit
                                 ? () {
                                     context.read<SendPrescriptionBloc>().add(
-                                          const SubmitPrescriptionOrderEvent(),
-                                        );
+                                      const SubmitPrescriptionOrderEvent(),
+                                    );
                                   }
                                 : null,
                           ),
@@ -622,4 +631,3 @@ class _SendPrescriptionScreenContentState
     );
   }
 }
-

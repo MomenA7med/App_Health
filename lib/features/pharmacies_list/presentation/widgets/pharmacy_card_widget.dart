@@ -62,10 +62,7 @@ class PharmacyCardWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildChip({
-    required Color color,
-    required Widget child,
-  }) {
+  Widget _buildChip({required Color color, required Widget child}) {
     return Container(
       height: 32.h,
       padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -81,14 +78,15 @@ class PharmacyCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasBranch =
         pharmacy.branchName != null && pharmacy.branchName!.trim().isNotEmpty;
-    final hasWorkingHours = pharmacy.workingHoursStatus.isNotEmpty ||
+    final hasWorkingHours =
+        pharmacy.workingHoursStatus.isNotEmpty ||
         pharmacy.isTwentyFourHours ||
         pharmacy.isOpenNow;
     final hoursText = pharmacy.workingHoursStatus.isNotEmpty
         ? pharmacy.workingHoursStatus
         : (pharmacy.isTwentyFourHours
-            ? context.translate(LocalizationKeys.open24Hours)
-            : context.translate(LocalizationKeys.openNow));
+              ? context.translate(LocalizationKeys.open24Hours)
+              : context.translate(LocalizationKeys.openNow));
 
     final ratingStyle = TextStyle(
       fontSize: 12.sp,
@@ -221,7 +219,9 @@ class PharmacyCardWidget extends StatelessWidget {
                         _buildChip(
                           color: AppColors.lightBlue,
                           child: Text(
-                            context.translate(LocalizationKeys.acceptsInsurance),
+                            context.translate(
+                              LocalizationKeys.acceptsInsurance,
+                            ),
                             style: TextStyle(
                               fontSize: 12.sp,
                               height: 20 / 12,

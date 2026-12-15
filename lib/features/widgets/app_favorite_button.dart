@@ -44,7 +44,8 @@ class AppFavoriteButton extends StatelessWidget {
       onTap: onTap,
       size: size,
       iconSize: iconSize,
-      backgroundColor: backgroundColor ?? AppColors.white.withValues(alpha: 0.85),
+      backgroundColor:
+          backgroundColor ?? AppColors.white.withValues(alpha: 0.85),
       borderColor: borderColor,
       activeColor: activeColor,
       inactiveColor: inactiveColor,
@@ -69,9 +70,7 @@ class AppFavoriteButton extends StatelessWidget {
           boxShadow: boxShadow,
         ),
         child: Icon(
-          isFavorite
-              ? Icons.favorite_rounded
-              : Icons.favorite_border_rounded,
+          isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           size: iconSize.r,
           color: isFavorite ? activeColor : inactiveColor,
         ),

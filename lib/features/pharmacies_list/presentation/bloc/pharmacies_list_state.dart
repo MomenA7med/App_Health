@@ -54,10 +54,7 @@ class PharmaciesListsLoadedState extends PharmaciesListsState {
   }
 
   @override
-  List<Object> get props => [
-        pharmacyListUiResponse,
-        favoritePharmacyIds,
-      ];
+  List<Object> get props => [pharmacyListUiResponse, favoritePharmacyIds];
 }
 
 class NoMorePharmacyDataToLoadState extends PharmaciesListsState {}
@@ -66,4 +63,3 @@ class NoMorePharmacyDataToLoadState extends PharmaciesListsState {}
 typedef PharmacyListState = PharmaciesListsState;
 typedef PharmacyListsLoadedState = PharmaciesListsLoadedState;
 typedef PharmacyListsInitial = PharmaciesListsInitial;
-

@@ -28,18 +28,22 @@ class DoctorDetailsBloc extends Bloc<DoctorDetailsEvent, DoctorDetailsState> {
 
     await profileResult.fold(
       (failure) async {
-        emit(DoctorDetailsErrorState(
-          failure.message,
-          failure.isMessageLocalizationKey,
-        ));
+        emit(
+          DoctorDetailsErrorState(
+            failure.message,
+            failure.isMessageLocalizationKey,
+          ),
+        );
       },
       (profileResponse) async {
         final doctor = profileResponse.data;
-        emit(DoctorDetailsLoadedState(
-          doctor: doctor,
-          isFavorite: doctor.isFavorite,
-          reviewsLoading: true,
-        ));
+        emit(
+          DoctorDetailsLoadedState(
+            doctor: doctor,
+            isFavorite: doctor.isFavorite,
+            reviewsLoading: true,
+          ),
+        );
 
         // Fetch reviews in background
         final reviewsResult = await getDoctorReviewsUseCase(event.doctorId);
@@ -47,16 +51,20 @@ class DoctorDetailsBloc extends Bloc<DoctorDetailsEvent, DoctorDetailsState> {
           final current = state as DoctorDetailsLoadedState;
           reviewsResult.fold(
             (revError) {
-              emit(current.copyWith(
-                reviewsLoading: false,
-                reviewsError: revError.message,
-              ));
+              emit(
+                current.copyWith(
+                  reviewsLoading: false,
+                  reviewsError: revError.message,
+                ),
+              );
             },
             (revResponse) {
-              emit(current.copyWith(
-                reviews: revResponse.data,
-                reviewsLoading: false,
-              ));
+              emit(
+                current.copyWith(
+                  reviews: revResponse.data,
+                  reviewsLoading: false,
+                ),
+              );
             },
           );
         }
@@ -84,4 +92,3 @@ class DoctorDetailsBloc extends Bloc<DoctorDetailsEvent, DoctorDetailsState> {
     }
   }
 }
-

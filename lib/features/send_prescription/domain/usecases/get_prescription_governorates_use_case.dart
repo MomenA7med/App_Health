@@ -10,4 +10,3 @@ class GetPrescriptionGovernoratesUseCase {
     return repository.getGovernorates();
   }
 }
-

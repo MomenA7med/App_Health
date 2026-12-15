@@ -18,20 +18,24 @@ class InsuranceCompaniesResponseModel extends Equatable {
       success: json['success'] as bool? ?? false,
       code: json['code'] as String? ?? '',
       message: json['message'] as String? ?? '',
-      data: (json['data'] as List<dynamic>?)
-              ?.map((item) =>
-                  InsuranceCompanyModel.fromJson(item as Map<String, dynamic>))
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map(
+                (item) => InsuranceCompanyModel.fromJson(
+                  item as Map<String, dynamic>,
+                ),
+              )
               .toList() ??
           [],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.map((item) => item.toJson()).toList(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.map((item) => item.toJson()).toList(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
@@ -60,11 +64,11 @@ class InsuranceCompanyModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'nameAr': nameAr,
-        'nameEn': nameEn,
-        if (logoUrl != null) 'logoUrl': logoUrl,
-      };
+    'id': id,
+    'nameAr': nameAr,
+    'nameEn': nameEn,
+    if (logoUrl != null) 'logoUrl': logoUrl,
+  };
 
   String localizedName(String languageCode) {
     if (languageCode == 'en' && nameEn.isNotEmpty) {
@@ -76,4 +80,3 @@ class InsuranceCompanyModel extends Equatable {
   @override
   List<Object?> get props => [id, nameAr, nameEn, logoUrl];
 }
-

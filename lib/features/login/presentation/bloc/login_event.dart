@@ -6,10 +6,12 @@ abstract class LoginEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
 class LoginWithUaePassEvent extends LoginEvent {
   final String? language;
   const LoginWithUaePassEvent({this.language});
 }
+
 class ChangeAutoValidateModeEvent extends LoginEvent {
   final AutovalidateMode mode;
 

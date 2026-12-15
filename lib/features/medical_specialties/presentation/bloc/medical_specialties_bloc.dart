@@ -15,7 +15,7 @@ class MedicalSpecialtiesBloc
   final GetMedicalSpecialtiesUseCase getMedicalSpecialtiesUseCase;
 
   MedicalSpecialtiesBloc({required this.getMedicalSpecialtiesUseCase})
-      : super(const MedicalSpecialtiesInitialState()) {
+    : super(const MedicalSpecialtiesInitialState()) {
     on<FetchMedicalSpecialtiesEvent>(_onFetchMedicalSpecialties);
     on<SearchSpecialtiesEvent>(_onSearchSpecialties);
   }
@@ -70,8 +70,8 @@ class MedicalSpecialtiesBloc
           ),
         );
       } else {
-        final List<MedicalSpecialtyModel> filtered =
-            currentState.allSpecialties.where((specialty) {
+        final List<MedicalSpecialtyModel> filtered = currentState.allSpecialties
+            .where((specialty) {
               final bool matchesAr = specialty.nameAr.toLowerCase().contains(
                 trimmedQuery,
               );
@@ -85,7 +85,8 @@ class MedicalSpecialtiesBloc
                   .toLowerCase()
                   .contains(trimmedQuery);
               return matchesAr || matchesEn || matchesDescAr || matchesDescEn;
-            }).toList();
+            })
+            .toList();
 
         emit(
           MedicalSpecialtiesLoadedState(
@@ -98,4 +99,3 @@ class MedicalSpecialtiesBloc
     }
   }
 }
-

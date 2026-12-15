@@ -49,10 +49,7 @@ class AppFilterDropdownWidget<T> extends StatelessWidget {
             SizedBox(height: 2.h),
             Text(
               subtitle!,
-              style: TextStyle(
-                fontSize: 12.sp,
-                color: AppColors.textSecondary,
-              ),
+              style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
             ),
           ],
           SizedBox(height: 12.h),
@@ -89,4 +86,3 @@ class AppFilterDropdownWidget<T> extends StatelessWidget {
     );
   }
 }
-

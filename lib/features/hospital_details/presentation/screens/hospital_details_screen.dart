@@ -36,19 +36,14 @@ class HospitalDetailsScreen extends StatelessWidget {
 
   static const String routeName = '/hospital-details';
 
-  static void open(
-    BuildContext context, {
-    required String hospitalId,
-  }) {
-    context.push(
-      routeName,
-      extra: {'hospitalId': hospitalId},
-    );
+  static void open(BuildContext context, {required String hospitalId}) {
+    context.push(routeName, extra: {'hospitalId': hospitalId});
   }
 
   @override
   Widget build(BuildContext context) {
-    final effectiveRepo = repository ??
+    final effectiveRepo =
+        repository ??
         HospitalDetailsRepository(
           HospitalDetailsApiManager(GetIt.I<DioApiManager>()),
         );
@@ -56,9 +51,9 @@ class HospitalDetailsScreen extends StatelessWidget {
     final useCase = GetHospitalProfileUseCase(effectiveRepo);
 
     return BlocProvider<HospitalDetailsBloc>(
-      create: (context) => HospitalDetailsBloc(
-        getHospitalProfileUseCase: useCase,
-      )..add(FetchHospitalDetailsEvent(hospitalId: hospitalId)),
+      create: (context) =>
+          HospitalDetailsBloc(getHospitalProfileUseCase: useCase)
+            ..add(FetchHospitalDetailsEvent(hospitalId: hospitalId)),
       child: HospitalDetailsScreenContent(hospitalId: hospitalId),
     );
   }
@@ -67,10 +62,7 @@ class HospitalDetailsScreen extends StatelessWidget {
 class HospitalDetailsScreenContent extends BaseStatefulScreenWidget {
   final String hospitalId;
 
-  const HospitalDetailsScreenContent({
-    super.key,
-    required this.hospitalId,
-  });
+  const HospitalDetailsScreenContent({super.key, required this.hospitalId});
 
   @override
   BaseScreenState<HospitalDetailsScreenContent> baseScreenCreateState() =>
@@ -116,10 +108,8 @@ class _HospitalDetailsScreenContentState
               isLocalizationKey: state.isMessageLocalizationKey,
               onRetry: () {
                 context.read<HospitalDetailsBloc>().add(
-                      FetchHospitalDetailsEvent(
-                        hospitalId: widget.hospitalId,
-                      ),
-                    );
+                  FetchHospitalDetailsEvent(hospitalId: widget.hospitalId),
+                );
               },
             );
           }
@@ -136,9 +126,9 @@ class _HospitalDetailsScreenContentState
                     activeTab: state.activeTab,
                     onBackTap: () => Navigator.of(context).maybePop(),
                     onFavoriteTap: () {
-                      context
-                          .read<HospitalDetailsBloc>()
-                          .add(const ToggleHospitalFavoriteEvent());
+                      context.read<HospitalDetailsBloc>().add(
+                        const ToggleHospitalFavoriteEvent(),
+                      );
                     },
                     onCallTap: () => _makePhoneCall(hospital.phone),
                     onMessageTap: () => startChat(
@@ -147,9 +137,9 @@ class _HospitalDetailsScreenContentState
                       targetId: hospital.id,
                     ),
                     onTabSelected: (tab) {
-                      context
-                          .read<HospitalDetailsBloc>()
-                          .add(ChangeHospitalDetailsTabEvent(tabIndex: tab));
+                      context.read<HospitalDetailsBloc>().add(
+                        ChangeHospitalDetailsTabEvent(tabIndex: tab),
+                      );
                     },
                   ),
                   if (state.activeTab == 0)
@@ -168,9 +158,7 @@ class _HospitalDetailsScreenContentState
                       insuranceCompanies: hospital.acceptedInsuranceCompanies,
                     )
                   else
-                    HospitalAboutTabWidget(
-                      hospital: hospital,
-                    ),
+                    HospitalAboutTabWidget(hospital: hospital),
                 ],
               ),
             );

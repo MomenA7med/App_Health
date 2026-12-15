@@ -8,10 +8,7 @@ import 'package:app_health/utils/locale/app_localization_keys.dart';
 class DoctorAboutTabWidget extends StatelessWidget {
   final DoctorProfileModel doctor;
 
-  const DoctorAboutTabWidget({
-    super.key,
-    required this.doctor,
-  });
+  const DoctorAboutTabWidget({super.key, required this.doctor});
 
   @override
   Widget build(BuildContext context) {
@@ -86,10 +83,7 @@ class DoctorAboutTabWidget extends StatelessWidget {
         else
           Text(
             '—',
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: AppColors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 14.sp, color: AppColors.textSecondary),
           ),
         SizedBox(height: 16.h),
         const Divider(color: AppColors.borderLight, thickness: 1),
@@ -137,4 +131,3 @@ class DoctorAboutTabWidget extends StatelessWidget {
     );
   }
 }
-

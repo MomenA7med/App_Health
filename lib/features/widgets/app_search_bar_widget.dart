@@ -102,4 +102,3 @@ class _AppSearchBarWidgetState extends State<AppSearchBarWidget> {
     );
   }
 }
-

@@ -30,4 +30,3 @@ class GetMedicalSpecialtiesUseCase
     return result;
   }
 }
-

@@ -13,4 +13,3 @@ class GetPrescriptionPharmaciesUseCase {
     return repository.getPharmacies(sendModel);
   }
 }
-

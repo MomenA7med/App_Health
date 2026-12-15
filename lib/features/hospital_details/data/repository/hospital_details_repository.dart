@@ -9,7 +9,8 @@ class HospitalDetailsRepository implements BaseHospitalDetailsRepository {
 
   @override
   Future<HospitalProfileResponseModel> getHospitalProfile(
-      String hospitalId) async {
+    String hospitalId,
+  ) async {
     late HospitalProfileResponseModel response;
     await hospitalDetailsApiManager.getHospitalProfile(
       hospitalId: hospitalId,
@@ -23,4 +24,3 @@ class HospitalDetailsRepository implements BaseHospitalDetailsRepository {
     return response;
   }
 }
-

@@ -84,4 +84,3 @@ class SendPrescriptionRepository implements BaseSendPrescriptionRepository {
     return completer.future;
   }
 }
-

@@ -28,11 +28,11 @@ class PharmacyProfileResponseModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
@@ -112,17 +112,23 @@ class PharmacyProfileModel extends Equatable {
       coverUrl: (json['coverUrl'] ?? json['cover_url']) as String?,
       logoUrl: (json['logoUrl'] ?? json['logo_Url']) as String?,
       phone: json['phone'] as String?,
-      branches: (json['branches'] as List<dynamic>?)
+      branches:
+          (json['branches'] as List<dynamic>?)
               ?.map(
-                  (item) => PharmacyBranchModel.fromJson(item as Map<String, dynamic>))
+                (item) =>
+                    PharmacyBranchModel.fromJson(item as Map<String, dynamic>),
+              )
               .toList() ??
           const [],
       acceptedInsuranceCompanies:
           (json['acceptedInsuranceCompanies'] as List<dynamic>?)
-                  ?.map((item) =>
-                      InsuranceCompanyModel.fromJson(item as Map<String, dynamic>))
-                  .toList() ??
-              const [],
+              ?.map(
+                (item) => InsuranceCompanyModel.fromJson(
+                  item as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          const [],
       reviews: json['reviews'] != null
           ? DoctorReviewsDataModel.fromJson(
               json['reviews'] as Map<String, dynamic>,
@@ -132,31 +138,32 @@ class PharmacyProfileModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'branchName': branchName,
-        'ratingAverage': ratingAverage,
-        'totalReviews': totalReviews,
-        'address': address,
-        'distanceKm': distanceKm,
-        'workingHoursStatus': workingHoursStatus,
-        'isTwentyFourHours': isTwentyFourHours,
-        'isOpenNow': isOpenNow,
-        'aboutText': aboutText,
-        'governorateId': governorateId,
-        'governorateName': governorateName,
-        'areaId': areaId,
-        'areaName': areaName,
-        'isFavorite': isFavorite,
-        'acceptsPatientInsurance': acceptsPatientInsurance,
-        'coverUrl': coverUrl,
-        'logoUrl': logoUrl,
-        'phone': phone,
-        'branches': branches.map((b) => b.toJson()).toList(),
-        'acceptedInsuranceCompanies':
-            acceptedInsuranceCompanies.map((c) => c.toJson()).toList(),
-        'reviews': reviews?.toJson(),
-      };
+    'id': id,
+    'name': name,
+    'branchName': branchName,
+    'ratingAverage': ratingAverage,
+    'totalReviews': totalReviews,
+    'address': address,
+    'distanceKm': distanceKm,
+    'workingHoursStatus': workingHoursStatus,
+    'isTwentyFourHours': isTwentyFourHours,
+    'isOpenNow': isOpenNow,
+    'aboutText': aboutText,
+    'governorateId': governorateId,
+    'governorateName': governorateName,
+    'areaId': areaId,
+    'areaName': areaName,
+    'isFavorite': isFavorite,
+    'acceptsPatientInsurance': acceptsPatientInsurance,
+    'coverUrl': coverUrl,
+    'logoUrl': logoUrl,
+    'phone': phone,
+    'branches': branches.map((b) => b.toJson()).toList(),
+    'acceptedInsuranceCompanies': acceptedInsuranceCompanies
+        .map((c) => c.toJson())
+        .toList(),
+    'reviews': reviews?.toJson(),
+  };
 
   PharmacyProfileModel copyWith({
     String? id,
@@ -238,29 +245,28 @@ class PharmacyProfileModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        branchName,
-        ratingAverage,
-        totalReviews,
-        address,
-        distanceKm,
-        workingHoursStatus,
-        isTwentyFourHours,
-        isOpenNow,
-        aboutText,
-        governorateId,
-        governorateName,
-        areaId,
-        areaName,
-        isFavorite,
-        acceptsPatientInsurance,
-        coverUrl,
-        logoUrl,
-        phone,
-        branches,
-        acceptedInsuranceCompanies,
-        reviews,
-      ];
+    id,
+    name,
+    branchName,
+    ratingAverage,
+    totalReviews,
+    address,
+    distanceKm,
+    workingHoursStatus,
+    isTwentyFourHours,
+    isOpenNow,
+    aboutText,
+    governorateId,
+    governorateName,
+    areaId,
+    areaName,
+    isFavorite,
+    acceptsPatientInsurance,
+    coverUrl,
+    logoUrl,
+    phone,
+    branches,
+    acceptedInsuranceCompanies,
+    reviews,
+  ];
 }
-

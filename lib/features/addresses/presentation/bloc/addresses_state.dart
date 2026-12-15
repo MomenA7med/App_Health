@@ -62,15 +62,15 @@ class AddressesLoadedState extends AddressesState {
 
   @override
   List<Object?> get props => [
-        items,
-        selectedAddress,
-        isCurrentLocationSelected,
-        defaultAddressId,
-        governorates,
-        isCreating,
-        createError,
-        newlyCreatedAddress,
-      ];
+    items,
+    selectedAddress,
+    isCurrentLocationSelected,
+    defaultAddressId,
+    governorates,
+    isCreating,
+    createError,
+    newlyCreatedAddress,
+  ];
 }
 
 class AddressesErrorState extends AddressesState {
@@ -82,4 +82,3 @@ class AddressesErrorState extends AddressesState {
   @override
   List<Object?> get props => [errorMessage, isLocalizationKey];
 }
-

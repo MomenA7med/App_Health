@@ -1,4 +1,3 @@
-
 class UserManager {
   final String scope;
   final dynamic ownerId;
@@ -18,7 +17,6 @@ class UserManager {
   final bool emailConfirmed;
   final String phoneNumber;
 
-
   UserManager({
     required this.scope,
     required this.ownerId,
@@ -37,12 +35,11 @@ class UserManager {
     required this.email,
     required this.emailConfirmed,
     required this.phoneNumber,
-
   });
 
   // Builds a User from the UAEPASS auth result, which omits most user fields
   // (dates, roles, photo, etc.). Those are filled with safe defaults.
-  
+
   factory UserManager.fromJson(Map<String, dynamic> json) {
     return UserManager(
       scope: json['scope'] as String,

@@ -39,19 +39,14 @@ class PharmacyDetailsScreen extends StatelessWidget {
 
   static const String routeName = '/pharmacy-details';
 
-  static void open(
-    BuildContext context, {
-    required String pharmacyId,
-  }) {
-    context.push(
-      routeName,
-      extra: {'pharmacyId': pharmacyId},
-    );
+  static void open(BuildContext context, {required String pharmacyId}) {
+    context.push(routeName, extra: {'pharmacyId': pharmacyId});
   }
 
   @override
   Widget build(BuildContext context) {
-    final effectiveRepo = repository ??
+    final effectiveRepo =
+        repository ??
         PharmacyDetailsRepository(
           PharmacyDetailsApiManager(GetIt.I<DioApiManager>()),
         );
@@ -59,9 +54,9 @@ class PharmacyDetailsScreen extends StatelessWidget {
     final useCase = GetPharmacyProfileUseCase(effectiveRepo);
 
     return BlocProvider<PharmacyDetailsBloc>(
-      create: (context) => PharmacyDetailsBloc(
-        getPharmacyProfileUseCase: useCase,
-      )..add(FetchPharmacyDetailsEvent(pharmacyId: pharmacyId)),
+      create: (context) =>
+          PharmacyDetailsBloc(getPharmacyProfileUseCase: useCase)
+            ..add(FetchPharmacyDetailsEvent(pharmacyId: pharmacyId)),
       child: PharmacyDetailsScreenContent(pharmacyId: pharmacyId),
     );
   }
@@ -70,10 +65,7 @@ class PharmacyDetailsScreen extends StatelessWidget {
 class PharmacyDetailsScreenContent extends BaseStatefulScreenWidget {
   final String pharmacyId;
 
-  const PharmacyDetailsScreenContent({
-    super.key,
-    required this.pharmacyId,
-  });
+  const PharmacyDetailsScreenContent({super.key, required this.pharmacyId});
 
   @override
   BaseScreenState<PharmacyDetailsScreenContent> baseScreenCreateState() =>
@@ -119,10 +111,8 @@ class _PharmacyDetailsScreenContentState
               isLocalizationKey: state.isMessageLocalizationKey,
               onRetry: () {
                 context.read<PharmacyDetailsBloc>().add(
-                      FetchPharmacyDetailsEvent(
-                        pharmacyId: widget.pharmacyId,
-                      ),
-                    );
+                  FetchPharmacyDetailsEvent(pharmacyId: widget.pharmacyId),
+                );
               },
             );
           }
@@ -142,9 +132,9 @@ class _PharmacyDetailsScreenContentState
                           activeTab: state.activeTab,
                           onBackTap: () => Navigator.of(context).maybePop(),
                           onFavoriteTap: () {
-                            context
-                                .read<PharmacyDetailsBloc>()
-                                .add(const TogglePharmacyFavoriteEvent());
+                            context.read<PharmacyDetailsBloc>().add(
+                              const TogglePharmacyFavoriteEvent(),
+                            );
                           },
                           onCallTap: () => _makePhoneCall(pharmacy.phone),
                           onMessageTap: () => startChat(
@@ -153,19 +143,15 @@ class _PharmacyDetailsScreenContentState
                             targetId: pharmacy.id,
                           ),
                           onTabSelected: (tab) {
-                            context
-                                .read<PharmacyDetailsBloc>()
-                                .add(ChangePharmacyDetailsTabEvent(tabIndex: tab));
+                            context.read<PharmacyDetailsBloc>().add(
+                              ChangePharmacyDetailsTabEvent(tabIndex: tab),
+                            );
                           },
                         ),
                         if (state.activeTab == 0)
-                          PharmacyAboutTabWidget(
-                            pharmacy: pharmacy,
-                          )
+                          PharmacyAboutTabWidget(pharmacy: pharmacy)
                         else if (state.activeTab == 1)
-                          PharmacyBranchesTabWidget(
-                            branches: pharmacy.branches,
-                          )
+                          PharmacyBranchesTabWidget(branches: pharmacy.branches)
                         else
                           PharmacyInsuranceTabWidget(
                             insuranceCompanies:
@@ -192,8 +178,9 @@ class _PharmacyDetailsScreenContentState
                         width: double.infinity,
                         height: 48.h,
                         child: AppElevatedButton.withTitle(
-                          title: context
-                              .translate(LocalizationKeys.sendPrescription),
+                          title: context.translate(
+                            LocalizationKeys.sendPrescription,
+                          ),
                           textColor: AppColors.buttonWhiteTextColor,
                           color: AppColors.colorPrimary,
                           fontSize: 16.sp,
@@ -220,4 +207,3 @@ class _PharmacyDetailsScreenContentState
     );
   }
 }
-

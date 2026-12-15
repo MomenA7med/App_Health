@@ -17,14 +17,15 @@ class DoctorDetailsApiManager {
     await dioApiManager.dio
         .get(ApiUrls.doctorProfile(doctorId))
         .then((response) async {
-      final Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      final DoctorProfileResponseModel wrapper =
-          DoctorProfileResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          final Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          final DoctorProfileResponseModel wrapper =
+              DoctorProfileResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 
   Future<void> getDoctorReviewsApi(
@@ -35,14 +36,14 @@ class DoctorDetailsApiManager {
     await dioApiManager.dio
         .get(ApiUrls.doctorReviews(doctorId))
         .then((response) async {
-      final Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      final DoctorReviewsResponseModel wrapper =
-          DoctorReviewsResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          final Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          final DoctorReviewsResponseModel wrapper =
+              DoctorReviewsResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 }
-

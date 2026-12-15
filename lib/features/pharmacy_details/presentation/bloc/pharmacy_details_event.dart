@@ -28,4 +28,3 @@ class ChangePharmacyDetailsTabEvent extends PharmacyDetailsEvent {
 class TogglePharmacyFavoriteEvent extends PharmacyDetailsEvent {
   const TogglePharmacyFavoriteEvent();
 }
-

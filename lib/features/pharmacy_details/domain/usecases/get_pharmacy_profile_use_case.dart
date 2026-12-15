@@ -15,15 +15,17 @@ class GetPharmacyProfileUseCase
     String params,
   ) async {
     late Either<ErrorApiModel, PharmacyProfileResponseModel> state;
-    await repository.getPharmacyProfile(params).then((profile) {
-      state = Right(profile);
-    }).catchError((onError) {
-      final ErrorApiModel errorApiModel = onError is ErrorApiModel
-          ? onError
-          : ErrorApiModel.identifyError(error: onError);
-      state = Left(errorApiModel);
-    });
+    await repository
+        .getPharmacyProfile(params)
+        .then((profile) {
+          state = Right(profile);
+        })
+        .catchError((onError) {
+          final ErrorApiModel errorApiModel = onError is ErrorApiModel
+              ? onError
+              : ErrorApiModel.identifyError(error: onError);
+          state = Left(errorApiModel);
+        });
     return state;
   }
 }
-

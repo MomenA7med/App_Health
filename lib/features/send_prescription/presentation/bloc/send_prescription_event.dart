@@ -25,11 +25,11 @@ class InitSendPrescriptionEvent extends SendPrescriptionEvent {
 
   @override
   List<Object?> get props => [
-        imagePath,
-        imagePaths,
-        isWithoutPrescription,
-        preselectedPharmacyId,
-      ];
+    imagePath,
+    imagePaths,
+    isWithoutPrescription,
+    preselectedPharmacyId,
+  ];
 }
 
 class SetPrescriptionImageEvent extends SendPrescriptionEvent {
@@ -108,4 +108,3 @@ class UpdateOrderDetailsEvent extends SendPrescriptionEvent {
 class SubmitPrescriptionOrderEvent extends SendPrescriptionEvent {
   const SubmitPrescriptionOrderEvent();
 }
-

@@ -3,4 +3,3 @@ import 'package:app_health/features/pharmacy_details/data/models/pharmacy_profil
 abstract class BasePharmacyDetailsRepository {
   Future<PharmacyProfileResponseModel> getPharmacyProfile(String pharmacyId);
 }
-

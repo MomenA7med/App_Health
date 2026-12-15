@@ -22,8 +22,9 @@ class MedicalSpecialtyFilterDropdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String allSpecialtiesText =
-        context.translate(LocalizationKeys.allSpecialties);
+    final String allSpecialtiesText = context.translate(
+      LocalizationKeys.allSpecialties,
+    );
 
     final List<DropdownMenuItem<String?>> items = [
       DropdownMenuItem<String?>(
@@ -77,4 +78,3 @@ class MedicalSpecialtyFilterDropdownWidget extends StatelessWidget {
     );
   }
 }
-

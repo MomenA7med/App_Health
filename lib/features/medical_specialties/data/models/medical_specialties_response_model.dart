@@ -18,10 +18,12 @@ class MedicalSpecialtiesResponseModel {
       success: json['success'] as bool? ?? false,
       code: json['code'] as String? ?? '',
       message: json['message'] as String? ?? '',
-      data: (json['data'] as List<dynamic>?)
+      data:
+          (json['data'] as List<dynamic>?)
               ?.map(
-                (item) =>
-                    MedicalSpecialtyModel.fromJson(item as Map<String, dynamic>),
+                (item) => MedicalSpecialtyModel.fromJson(
+                  item as Map<String, dynamic>,
+                ),
               )
               .toList() ??
           [],
@@ -99,4 +101,3 @@ class MedicalSpecialtyModel {
     }
   }
 }
-

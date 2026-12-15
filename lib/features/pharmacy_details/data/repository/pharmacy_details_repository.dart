@@ -9,7 +9,8 @@ class PharmacyDetailsRepository implements BasePharmacyDetailsRepository {
 
   @override
   Future<PharmacyProfileResponseModel> getPharmacyProfile(
-      String pharmacyId) async {
+    String pharmacyId,
+  ) async {
     late PharmacyProfileResponseModel response;
     await pharmacyDetailsApiManager.getPharmacyProfile(
       pharmacyId: pharmacyId,
@@ -23,4 +24,3 @@ class PharmacyDetailsRepository implements BasePharmacyDetailsRepository {
     return response;
   }
 }
-

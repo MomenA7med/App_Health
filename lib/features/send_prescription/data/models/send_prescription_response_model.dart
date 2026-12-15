@@ -25,11 +25,11 @@ class SendPrescriptionResponseModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'code': code,
-        'message': message,
-        'data': data.toJson(),
-      };
+    'success': success,
+    'code': code,
+    'message': message,
+    'data': data.toJson(),
+  };
 
   @override
   List<Object?> get props => [success, code, message, data];
@@ -71,40 +71,44 @@ class PrescriptionOrderModel extends Equatable {
       areaId: json['areaId'] as String?,
       orderDetails: json['orderDetails'] as String?,
       createdAt: json['createdAt'] as String? ?? '',
-      pharmacies: (json['pharmacies'] as List<dynamic>?)
-              ?.map((item) => PrescriptionOrderPharmacyModel.fromJson(
-                  item as Map<String, dynamic>))
+      pharmacies:
+          (json['pharmacies'] as List<dynamic>?)
+              ?.map(
+                (item) => PrescriptionOrderPharmacyModel.fromJson(
+                  item as Map<String, dynamic>,
+                ),
+              )
               .toList() ??
           const [],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'orderNumber': orderNumber,
-        'imageName': imageName,
-        'locationStrategy': locationStrategy,
-        'savedAddressId': savedAddressId,
-        'governorateId': governorateId,
-        'areaId': areaId,
-        'orderDetails': orderDetails,
-        'createdAt': createdAt,
-        'pharmacies': pharmacies.map((p) => p.toJson()).toList(),
-      };
+    'id': id,
+    'orderNumber': orderNumber,
+    'imageName': imageName,
+    'locationStrategy': locationStrategy,
+    'savedAddressId': savedAddressId,
+    'governorateId': governorateId,
+    'areaId': areaId,
+    'orderDetails': orderDetails,
+    'createdAt': createdAt,
+    'pharmacies': pharmacies.map((p) => p.toJson()).toList(),
+  };
 
   @override
   List<Object?> get props => [
-        id,
-        orderNumber,
-        imageName,
-        locationStrategy,
-        savedAddressId,
-        governorateId,
-        areaId,
-        orderDetails,
-        createdAt,
-        pharmacies,
-      ];
+    id,
+    orderNumber,
+    imageName,
+    locationStrategy,
+    savedAddressId,
+    governorateId,
+    areaId,
+    orderDetails,
+    createdAt,
+    pharmacies,
+  ];
 }
 
 class PrescriptionOrderPharmacyModel extends Equatable {
@@ -130,11 +134,11 @@ class PrescriptionOrderPharmacyModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
-        'pharmacyId': pharmacyId,
-        'name': name,
-        'branchName': branchName,
-        'status': status,
-      };
+    'pharmacyId': pharmacyId,
+    'name': name,
+    'branchName': branchName,
+    'status': status,
+  };
 
   String get displayName {
     if (branchName != null && branchName!.trim().isNotEmpty) {
@@ -146,4 +150,3 @@ class PrescriptionOrderPharmacyModel extends Equatable {
   @override
   List<Object?> get props => [pharmacyId, name, branchName, status];
 }
-

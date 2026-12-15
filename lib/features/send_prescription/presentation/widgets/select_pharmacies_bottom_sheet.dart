@@ -54,7 +54,9 @@ class _SelectPharmaciesBottomSheetState
   void initState() {
     super.initState();
     _searchController = TextEditingController();
-    _selectedPharmacies = List<PharmacyModel>.from(widget.initialSelectedPharmacies);
+    _selectedPharmacies = List<PharmacyModel>.from(
+      widget.initialSelectedPharmacies,
+    );
   }
 
   @override
@@ -223,12 +225,16 @@ class _SelectPharmaciesBottomSheetState
                       separatorBuilder: (_, __) => SizedBox(height: 8.h),
                       itemBuilder: (context, index) {
                         final item = pharmacies[index];
-                        final isSelected = _selectedPharmacies
-                            .any((p) => p.id == item.id);
+                        final isSelected = _selectedPharmacies.any(
+                          (p) => p.id == item.id,
+                        );
                         final distanceText = item.formattedDistance.isNotEmpty
                             ? context
-                                .translate(LocalizationKeys.distanceKmAway)
-                                .replaceAll('{distance}', item.formattedDistance)
+                                  .translate(LocalizationKeys.distanceKmAway)
+                                  .replaceAll(
+                                    '{distance}',
+                                    item.formattedDistance,
+                                  )
                             : '';
 
                         return GestureDetector(
@@ -276,8 +282,7 @@ class _SelectPharmaciesBottomSheetState
                                 // Pharmacy Information
                                 Expanded(
                                   child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
@@ -344,4 +349,3 @@ class _SelectPharmaciesBottomSheetState
     );
   }
 }
-

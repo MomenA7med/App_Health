@@ -17,14 +17,15 @@ class AddressesApiManager {
     await dioApiManager.dio
         .get(ApiUrls.userAddresses)
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      UserAddressesResponseModel wrapper =
-          UserAddressesResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          UserAddressesResponseModel wrapper =
+              UserAddressesResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 
   Future<void> createUserAddressApi(
@@ -33,19 +34,17 @@ class AddressesApiManager {
     void Function(ErrorApiModel) fail,
   ) async {
     await dioApiManager.dio
-        .post(
-          ApiUrls.userAddresses,
-          data: sendModel.toJson(),
-        )
+        .post(ApiUrls.userAddresses, data: sendModel.toJson())
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      CreateAddressResponseModel wrapper =
-          CreateAddressResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          CreateAddressResponseModel wrapper =
+              CreateAddressResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 
   Future<void> setDefaultAddressApi(
@@ -56,14 +55,15 @@ class AddressesApiManager {
     await dioApiManager.dio
         .put(ApiUrls.setDefaultAddress(addressId))
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      CreateAddressResponseModel wrapper =
-          CreateAddressResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          CreateAddressResponseModel wrapper =
+              CreateAddressResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 
   Future<void> getGovernoratesApi(
@@ -73,14 +73,14 @@ class AddressesApiManager {
     await dioApiManager.dio
         .get(ApiUrls.governorates)
         .then((response) async {
-      Map<String, dynamic> extractedData =
-          response.data as Map<String, dynamic>;
-      GovernoratesResponseModel wrapper =
-          GovernoratesResponseModel.fromJson(extractedData);
-      await success(wrapper);
-    }).catchError((error) {
-      fail(ErrorApiModel.identifyError(error: error));
-    });
+          Map<String, dynamic> extractedData =
+              response.data as Map<String, dynamic>;
+          GovernoratesResponseModel wrapper =
+              GovernoratesResponseModel.fromJson(extractedData);
+          await success(wrapper);
+        })
+        .catchError((error) {
+          fail(ErrorApiModel.identifyError(error: error));
+        });
   }
 }
-

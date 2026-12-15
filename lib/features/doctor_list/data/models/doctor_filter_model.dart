@@ -124,18 +124,17 @@ class DoctorFilterModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        governorate,
-        governorateId,
-        area,
-        areaId,
-        locationMode,
-        gender,
-        minPrice,
-        maxPrice,
-        consultationDate,
-        insuranceCompany,
-        insuranceCompanyId,
-        searchQuery,
-      ];
+    governorate,
+    governorateId,
+    area,
+    areaId,
+    locationMode,
+    gender,
+    minPrice,
+    maxPrice,
+    consultationDate,
+    insuranceCompany,
+    insuranceCompanyId,
+    searchQuery,
+  ];
 }
-

@@ -78,13 +78,10 @@ class DoctorDetailsTabsWidget extends StatelessWidget {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected
-                ? AppColors.colorPrimary
-                : AppColors.textMuted,
+            color: isSelected ? AppColors.colorPrimary : AppColors.textMuted,
           ),
         ),
       ),
     );
   }
 }
-

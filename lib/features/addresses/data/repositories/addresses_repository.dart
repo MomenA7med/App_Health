@@ -25,7 +25,8 @@ class AddressesRepository implements BaseAddressesRepository {
 
   @override
   Future<CreateAddressResponseModel> createUserAddressApi(
-      CreateAddressSendModel sendModel) async {
+    CreateAddressSendModel sendModel,
+  ) async {
     late CreateAddressResponseModel response;
     await addressesApiManager.createUserAddressApi(
       sendModel,
@@ -41,7 +42,8 @@ class AddressesRepository implements BaseAddressesRepository {
 
   @override
   Future<CreateAddressResponseModel> setDefaultAddressApi(
-      String addressId) async {
+    String addressId,
+  ) async {
     late CreateAddressResponseModel response;
     await addressesApiManager.setDefaultAddressApi(
       addressId,
@@ -69,4 +71,3 @@ class AddressesRepository implements BaseAddressesRepository {
     return response;
   }
 }
-

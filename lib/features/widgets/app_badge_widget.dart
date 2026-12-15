@@ -69,10 +69,7 @@ class AppBadgeWidget extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
-            icon!,
-            SizedBox(width: 6.w),
-          ],
+          if (icon != null) ...[icon!, SizedBox(width: 6.w)],
           Text(
             text,
             style: TextStyle(
@@ -86,4 +83,3 @@ class AppBadgeWidget extends StatelessWidget {
     );
   }
 }
-

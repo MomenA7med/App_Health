@@ -10,16 +10,21 @@ class HospitalSortBottomSheetWidget extends StatefulWidget {
   final HospitalSortOption initialSort;
   final ValueChanged<HospitalSortOption> onApply;
 
+  /// Sheet title; defaults to "ترتيب المستشفيات".
+  final String? title;
+
   const HospitalSortBottomSheetWidget({
     super.key,
     required this.initialSort,
     required this.onApply,
+    this.title,
   });
 
   static Future<void> show({
     required BuildContext context,
     required HospitalSortOption currentSort,
     required ValueChanged<HospitalSortOption> onApply,
+    String? title,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -30,6 +35,7 @@ class HospitalSortBottomSheetWidget extends StatefulWidget {
       builder: (context) => HospitalSortBottomSheetWidget(
         initialSort: currentSort,
         onApply: onApply,
+        title: title,
       ),
     );
   }
@@ -148,7 +154,7 @@ class _HospitalSortBottomSheetWidgetState
             ),
             SizedBox(height: 16.h),
             Text(
-              context.translate(LocalizationKeys.sortHospitals),
+              widget.title ?? context.translate(LocalizationKeys.sortHospitals),
               textAlign: TextAlign.start,
               style: TextStyle(
                 fontSize: 18.sp,
